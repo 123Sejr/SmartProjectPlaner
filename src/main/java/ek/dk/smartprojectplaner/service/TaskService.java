@@ -1,4 +1,27 @@
 package ek.dk.smartprojectplaner.service;
 
+import ek.dk.smartprojectplaner.model.Task;
+import ek.dk.smartprojectplaner.repository.TaskRepo;
+import org.springframework.dao.DataAccessException;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.stereotype.Service;
+
+@Service
 public class TaskService {
+    private final TaskRepo repo;
+
+    public TaskService(TaskRepo repo) {
+        this.repo = repo;
+    }
+
+    public void createTask(Task task, int subProjectId){
+        try {
+            repo.createTask(task, subProjectId);
+        } catch (DataIntegrityViolationException e) {
+            throw new RuntimeException("Data-fejl ved oprettelse af opgave. Typisk er fejlen, at id'et allerede eksiterer.");
+        } catch (DataAccessException e) {
+            throw new RuntimeException("Access-fejl. Opgave kunne ikke oprettes");
+        }
+        // RuntimeExceptions bør evt ændres til custom exceptions
+    }
 }
