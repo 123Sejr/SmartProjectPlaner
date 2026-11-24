@@ -1,10 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Projects</title>
 </head>
 <body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<main>
+    <h2>All Projects</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Project name</th>
+            <th>Description</th>
+            <th>Start date</th>
+            <th>End date</th>
+            <th>Post producer ID</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="project : ${projects}">
+            <td th:text="${project.name}"></td>
+            <td th:text="${project.desc}"></td>
+            <td th:text="${project.startDate}"></td>
+            <td th:text="${project.endDate}"></td>
+            <td th:text="${project.postProducerId}"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
 
 </body>
 </html>
