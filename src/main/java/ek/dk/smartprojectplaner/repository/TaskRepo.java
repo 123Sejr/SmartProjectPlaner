@@ -14,16 +14,16 @@ public class TaskRepo {
 
     public void createTask(Task task, int subProjectId){
         String sql = """
-                INSERT INTO task (name, desc, start_date, end_date, subproject_id)
+                INSERT INTO task (name, start_date, end_date, description, subproject_id)
                 VALUES (?, ?, ?, ?, ?)
                 """;
 
         jdbcTemplate.update(
                 sql,
                 task.getName(),
-                task.getDesc(),
                 task.getStartDate(),
                 task.getEndDate(),
+                task.getDesc(),
                 subProjectId);
     }
 
