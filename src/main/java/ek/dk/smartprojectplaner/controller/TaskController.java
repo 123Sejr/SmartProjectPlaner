@@ -17,6 +17,13 @@ public class TaskController {
         this.service = service;
     }
 
+    @GetMapping("task/{taskId}")
+    public String showTask(Model model, @PathVariable int taskId){
+        Task task = service.getTaskFromId(taskId);
+        model.addAttribute(task);
+        return "show-task";
+    }
+
     @GetMapping("{subProjectId}/create-task")
     public String createTask(Model model, @PathVariable int subProjectId){
         model.addAttribute("subProjectId", subProjectId);

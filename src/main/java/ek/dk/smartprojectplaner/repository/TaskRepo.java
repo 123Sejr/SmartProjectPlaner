@@ -17,6 +17,15 @@ public class TaskRepo {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    public Task getTaskFromId(int id){
+        String sql = """
+                SELECT * FROM task
+                WHERE id = ?
+                """;
+
+        return jdbcTemplate.queryForObject(sql, new TaskRowMapper(), id);
+    }
+
     // returnerer alle tasks der hører til et bestemt subproject
     public List<Task> getAllTasksOfSubProject(int subProjectId){
         String sql = """

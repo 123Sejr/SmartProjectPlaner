@@ -13,8 +13,8 @@ public class TaskRowMapper implements RowMapper<Task> {
         return new Task(
                 rs.getInt("id"),
                 rs.getString("name"),
-                rs.getString("desc"),
-                rs.getDate("start_date").toLocalDate(), // Skal der bruges java navn eller sql navn her?
+                rs.getString("description"),
+                rs.getDate("start_date").toLocalDate(),
                 rs.getDate("end_date").toLocalDate());
     }
 }
