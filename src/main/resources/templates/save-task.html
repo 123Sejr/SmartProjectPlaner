@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Opgave gemt!</title>
+</head>
+<body>
+<main>
+    <h2>
+        <span th:text="${task.name}"></span>
+        <span> er nu tilføjet</span>
+    </h2>
+    <a th:href="@{/{projectId}(projectId=${projectId})}">Tilbage til projekt dashboard</a>
+<!--    link virker ikke pt-->
+</main>
+</body>
+</html>

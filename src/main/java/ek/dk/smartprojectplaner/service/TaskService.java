@@ -1,10 +1,14 @@
 package ek.dk.smartprojectplaner.service;
 
+import ek.dk.smartprojectplaner.model.SubProject;
 import ek.dk.smartprojectplaner.model.Task;
 import ek.dk.smartprojectplaner.repository.TaskRepo;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class TaskService {
@@ -12,6 +16,10 @@ public class TaskService {
 
     public TaskService(TaskRepo repo) {
         this.repo = repo;
+    }
+
+    public List<Task> getAllTasksOfSubProject(int subProjectId){
+        return repo.getAllTasksOfSubProject(subProjectId);
     }
 
     public void createTask(Task task, int subProjectId){

@@ -1,0 +1,8 @@
+:root, body {
+    margin: 0;
+    font-family: sans-serif; /*vælg en font*/
+}
+
+textarea {
+    resize: none;
+}

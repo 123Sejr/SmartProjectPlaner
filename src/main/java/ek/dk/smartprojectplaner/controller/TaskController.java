@@ -19,15 +19,15 @@ public class TaskController {
 
     @GetMapping("{subProjectId}/create-task")
     public String createTask(Model model, @PathVariable int subProjectId){
-        model.addAttribute(subProjectId);
+        model.addAttribute("subProjectId", subProjectId);
         // find navnet på subproject og tilføj også det til modelen
         return "create-task";
     }
 
     @PostMapping("{subProjectId}/save-task")
     public String saveTask(Model model, @PathVariable int subProjectId, @ModelAttribute Task task){
-        model.addAttribute(task);
-        model.addAttribute(subProjectId);
+        model.addAttribute("task", task);
+        model.addAttribute("subProjectId", subProjectId);
         service.createTask(task, subProjectId);
         return "save-task";
     }
