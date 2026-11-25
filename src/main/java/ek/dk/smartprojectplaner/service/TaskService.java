@@ -27,7 +27,8 @@ public class TaskService {
             repo.createTask(task, subProjectId);
         } catch (DataIntegrityViolationException e) {
             throw new RuntimeException("Data-fejl ved oprettelse af opgave. Typisk er fejlen, at id'et allerede eksiterer.");
-        } catch (DataAccessException e) {
+        }
+        catch (DataAccessException e) {
             throw new RuntimeException("Access-fejl. Opgave kunne ikke oprettes");
         }
         // RuntimeExceptions bør evt ændres til custom exceptions
