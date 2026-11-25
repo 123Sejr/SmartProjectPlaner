@@ -33,15 +33,13 @@ public class SubProjectRepo {
                 INSERT INTO sub_project (name, description, start_date, end_date, project_id)
                 VALUES (?, ?, ?, ?, ?)
                 """;
-        jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql);
-            ps.setString(1, subProject.getName());
-            ps.setString(2, subProject.getDescription());
-            ps.setObject(3, subProject.getStartDate()); //Er setObject det rigtige at bruge her?
-            ps.setObject(4, subProject.getEndDate());
-            ps.setInt(5, subProject.getProjectId());
-
-            return ps;
-        });
+        jdbcTemplate.update(
+                sql,
+                subProject.getName(),
+                subProject.getDescription(),
+                subProject.getStartDate(),
+                subProject.getEndDate(),
+                subProject.getProjectId()
+        );
     }
 }
