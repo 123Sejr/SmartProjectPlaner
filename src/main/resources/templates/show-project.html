@@ -1,10 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Projekt Dashboard</title>
 </head>
 <body>
+<h1>Projekt Dashboard</h1>
+
+<h2 th:text="${project.name}"></h2>
+<p>Start dato: <span th:text="${project.startDate}"></span></p>
+<p>Slut dato: <span th:text="${project.endDate}"></span></p>
+<p>Beskrivelse: <span th:text="${project.desc}"></span></p>
+<a th:href="@{/{id}/edit-project(id=${project.id})}">Ændre projektet</a>
+<br>
+<a href="/show-all-projects">Tilbage til projekter oversigt</a>
 
 </body>
 </html>

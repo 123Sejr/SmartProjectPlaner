@@ -9,17 +9,21 @@
     <h1>Smart Project Planer</h1>
 </header>
 
-<a>Her kan du tilføje et projekt</a>
+<h2>Her kan du tilføje et projekt</h2>
 
 <form method="post" th:action="@{/add-project}" th:object="${project}">
-    <label for="name">Project name:</label>
-    <input type="text" id="name" th:field="*{name}">
+    <label for="name">Projekt navn:</label>
+    <input type="text" id="name" th:field="*{name}" required>
+    <br>
     <label for="startDate">Start dato:</label>
-    <input type="date" id="startDate" th:field="*{startDate}">
+    <input type="date" id="startDate" th:field="*{startDate}" required>
+    <br>
     <label for="endDate">Slut dato</label>
-    <input type="date" id="endDate" th:field="*{endDate}">
+    <input type="date" id="endDate" th:field="*{endDate}" required>
+    <br>
     <label for="desc">Beskrivelse</label>
     <textarea id="desc" th:field="*{desc}"></textarea>
+    <br>
 
     <label for="postProducer">Vælg Postproducer:</label>
     <select id="postProducer" th:field="*{postProducerId}">
@@ -28,9 +32,11 @@
                 th:text="${user.name}">
         </option>
     </select>
+    <br>
 
     <button type="submit">Tilføj projekt</button>
 </form>
+<a href="show-all-projects">Tilbage til projekter oversigt</a>
 
 </body>
 

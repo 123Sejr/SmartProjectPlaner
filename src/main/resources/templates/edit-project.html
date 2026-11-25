@@ -1,10 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Ændre projektet</title>
 </head>
 <body>
+<h2>Her kan du ændre projektet</h2>
+<form method="post" th:action="@{/{id}/edit-project(id=${project.id})}" th:object="${project}">
+    <label for="name">Projekt navn:</label>
+    <input type="text" id="name" th:field="*{name}" required>
+    <br>
+    <label for="startDate">Start dato:</label>
+    <input type="date" id="startDate" th:field="*{startDate}">
+    <br>
+    <label for="endDate">Slut dato</label>
+    <input type="date" id="endDate" th:field="*{endDate}">
+    <br>
+    <label for="desc">Beskrivelse</label>
+    <textarea id="desc" th:field="*{desc}"></textarea>
+    <br>
+
+    <label for="postProducer">Vælg Postproducer:</label>
+    <select id="postProducer" th:field="*{postProducerId}">
+        <option th:each="user : ${postProducers}"
+                th:value="${user.id}"
+                th:text="${user.name}">
+        </option>
+    </select>
+    <br>
+
+    <button type="submit">Gem ændringer</button>
+</form>
+<a href="/show-all-projects">Gå tilbage uden at gemme noget</a>
 
 </body>
 </html>

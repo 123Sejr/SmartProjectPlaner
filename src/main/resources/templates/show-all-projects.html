@@ -9,7 +9,7 @@
     <h1>Smart Project Planer</h1>
 </header>
 <main>
-    <h2>All Projects</h2>
+    <h2>Projekt oversigt dashboard</h2>
 
     <table>
         <thead>
@@ -24,7 +24,11 @@
 
         <tbody>
         <tr th:each="project : ${projects}">
-            <td th:text="${project.name}"></td>
+            <td>
+                <a th:href="@{/{id}/show-project(id=${project.id})}"
+                   th:text="${project.name}">
+                </a>
+            </td>
             <td th:text="${project.desc}"></td>
             <td th:text="${project.startDate}"></td>
             <td th:text="${project.endDate}"></td>
@@ -32,6 +36,7 @@
         </tr>
         </tbody>
     </table>
+    <a href="add-project">Opret nyt projekt</a>
 </main>
 
 </body>
