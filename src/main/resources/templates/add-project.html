@@ -1,10 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Add Project</title>
 </head>
 <body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+
+<a>Her kan du tilføje et projekt</a>
+
+<form method="post" th:action="@{/add-project}" th:object="${project}">
+    <label for="name">Project name:</label>
+    <input type="text" id="name" th:field="*{name}">
+    <label for="startDate">Start dato:</label>
+    <input type="date" id="startDate" th:field="*{startDate}">
+    <label for="endDate">Slut dato</label>
+    <input type="date" id="endDate" th:field="*{endDate}">
+    <label for="desc">Beskrivelse</label>
+    <textarea id="desc" th:field="*{desc}"></textarea>
+
+    <label for="postProducer">Vælg Postproducer:</label>
+    <select id="postProducer" th:field="*{postProducerId}">
+        <option th:each="user : ${postProducers}"
+                th:value="${user.id}"
+                th:text="${user.name}">
+        </option>
+    </select>
+
+    <button type="submit">Tilføj projekt</button>
+</form>
 
 </body>
+
 </html>
