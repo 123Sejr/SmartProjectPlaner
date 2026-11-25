@@ -1,8 +1,27 @@
 :root, body {
-    margin: 0;
+    margin: 0; /*Fjerner default margin fra body*/
     font-family: sans-serif; /*vælg en font*/
 }
 
+main {
+    padding: 2em;
+}
+
+/*Fjerner resizing af textarea, sætter font da den åbenbart ikke arver den fra root eller body*/
 textarea {
     resize: none;
+    font-family: sans-serif;
 }
+
+/*Skaber lidt afstand mellem label tekst og andre elementer*/
+label {
+    padding-top: 1.5em;
+    padding-bottom: 0.5em;
+}
+
+/*Sætter børnene til at fordele sig vertikalt*/
+.flex-container {
+    display: flex;
+    flex-direction: column;
+}
+
