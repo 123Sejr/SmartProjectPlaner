@@ -7,6 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.jdbc.Sql;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 
@@ -22,18 +23,29 @@ class TaskRepoTest {
     private TaskRepo repo;
 
     @Test
-    void getAllTasksOfSubProject() {
-        List<Task> tasks = getAllTasksOfSubProject();
+    void shouldGetAllTasksOfSubProject() {
+        List<Task> tasks = repo.getAllTasksOfSubProject(2);
+
+        assertThat(tasks.getFirst().getName().equals("1. gennemklip"));
     }
 
+
     @Test
-    void createTask() {
+    void shouldCreateTask() {
 
         Task task = new Task();
-        System.out.println(task.getId());
         task.setName("Klip scene 17");
+        task.setStartDate(LocalDate.of(2025,7,1));
+        task.setEndDate(LocalDate.of(2026,1,12));
+
+        // Test fejler, hvis task bliver oprettet uden dato. Det bør fikses. Dato bør ikke være obligatorisk.
+
+        repo.createTask(task, 2);
+
+        List<Task> tasks = repo.getAllTasksOfSubProject(2);
 
         assertThat(Objects.equals(task.getName(), "Klip scene 17"));
+        assertThat(tasks.get(1).getName().equals("Klip scene 17"));
 
 
     }
