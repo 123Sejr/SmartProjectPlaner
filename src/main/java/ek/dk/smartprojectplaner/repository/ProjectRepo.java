@@ -20,7 +20,7 @@ public class ProjectRepo {
 
     }
 
-    public void addProject(Project project) {
+    public void createProject(Project project) {
         String sql = """
                 INSERT INTO project (name, start_date, end_date, description)
                 VALUES (?, ?, ?, ?)""";

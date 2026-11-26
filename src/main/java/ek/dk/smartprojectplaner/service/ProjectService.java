@@ -15,8 +15,8 @@ public class ProjectService {
         this.repo = repo;
     }
 
-    public void addProject(Project project) {
-        repo.addProject(project);
+    public void createProject(Project project) {
+        repo.createProject(project);
     }
 
     public Project getProjectById(int id) {

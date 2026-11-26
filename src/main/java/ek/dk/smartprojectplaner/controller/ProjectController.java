@@ -19,21 +19,21 @@ public class ProjectController {
         this.service = service;
     }
 
-    @GetMapping("/add-project")
-    public String addProject(Model model, Project project) {
+    @GetMapping("/create-project")
+    public String createProject(Model model, Project project) {
         model.addAttribute("project", project);
-        return "add-project";
+        return "create-project";
     }
 
-    @PostMapping("/add-project")
-    public String addProject(Project project) {
-        service.addProject(project);
-        return "redirect:/add-project-success";
+    @PostMapping("/create-project")
+    public String createProject(Project project) {
+        service.createProject(project);
+        return "redirect:/create-project-success";
     }
 
-    @GetMapping("/add-project-success")
-    public String addProjectSuccess() {
-        return "add-project-success";
+    @GetMapping("/create-project-success")
+    public String createProjectSuccess() {
+        return "create-project-success";
     }
 
     @GetMapping("{id}/edit-project")
