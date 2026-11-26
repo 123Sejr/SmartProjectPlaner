@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Opret delopgave</title>
+</head>
+<body>
+
+<div class="createSubtaskBox" align="center">
+    <h1>Oprettelse af ny delopgave</h1>
+    <form method="post"
+          th:action="@{/{taskId}/saveSubtask(taskId=${taskId})}">
+        <label for="name">Navngiv delopgaven:</label>
+        <input id="name" type="text" name="name" required>
+        <br />
+        <label for="description">En beskrivelse af delopgaven:</label>
+        <textarea id="description" name="description" rows="5" cols="25"></textarea>
+        <br />
+        <label for="startDate">Angiv start dato for delopgaven</label>
+        <input id="startDate" type="date" name="startDate" value="2026-11-16">
+        <br />
+        <label for="endDate">Angiv slut dato for delopgaven</label>
+        <input id="endDate" type="date" name="endDate" value="2026-11-16">
+        <br />
+        <label for="submit"></label>
+        <button id="submit" type="submit">Opret</button>
+    </form>
+</div>
+
+</body>
+</html>
