@@ -11,7 +11,7 @@
 <div class="createSubtaskBox" align="center">
     <h1>Oprettelse af ny delopgave</h1>
     <form method="post"
-          th:action="@{/{taskId}/saveSubtask(taskId=${taskId})}">
+          th:action="@{/{taskId}/save-subtask(taskId=${taskId})}">
         <label for="name">Navngiv delopgaven:</label>
         <input id="name" type="text" name="name" required>
         <br />
