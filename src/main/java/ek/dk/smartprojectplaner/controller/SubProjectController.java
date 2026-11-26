@@ -20,7 +20,7 @@ public class SubProjectController {
 
     //GET-endpoint, der opretter et nyt delprojekt tilknyttet et bestemt projekt
     //Returnere html siden "create-subproject-form"
-    @GetMapping("/{projectId}/createSubproject")
+    @GetMapping("/{projectId}/create-subproject")
     public String createSubproject(@PathVariable int projectId, Model model) {
         model.addAttribute("projectId", projectId);
         return "create-subproject-form";
@@ -28,7 +28,7 @@ public class SubProjectController {
 
     //POST-endpoint, der gemmer det nye delprojekt.
     //Returnere html siden "save-subproject"
-    @PostMapping("/{projectId}/saveSubproject")
+    @PostMapping("/{projectId}/save-subproject")
     public String saveNewSubproject(@PathVariable int projectId, Model model, @ModelAttribute SubProject subProject) {
         model.addAttribute("projectId", projectId);
         model.addAttribute("subProject", subProject);
