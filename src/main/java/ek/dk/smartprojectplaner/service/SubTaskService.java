@@ -6,9 +6,11 @@ import ek.dk.smartprojectplaner.model.SubTask;
 import ek.dk.smartprojectplaner.repository.SubTaskRepo;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class SubTaskService {
     private final SubTaskRepo repo;
 

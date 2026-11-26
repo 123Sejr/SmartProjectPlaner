@@ -3,9 +3,11 @@ package ek.dk.smartprojectplaner.repository;
 import ek.dk.smartprojectplaner.model.SubTask;
 import ek.dk.smartprojectplaner.utility.SubTaskRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+@Repository
 public class SubTaskRepo {
     private final JdbcTemplate jdbcTemplate;
 
