@@ -1,10 +1,10 @@
 package ek.dk.smartprojectplaner.model;
 
 public class AppUser {
-    int id;
-    String name;
-    String password;
-    boolean isAdmin;
+    private int id;
+    private String name;
+    private String password;
+    private boolean isAdmin;
 
     public AppUser(int id, String name, String password, boolean isAdmin){
         this.id = id;
