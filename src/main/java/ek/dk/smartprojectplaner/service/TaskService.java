@@ -31,7 +31,7 @@ public class TaskService {
         try {
             repo.createTask(task, subProjectId);
         } catch (DataIntegrityViolationException e) {
-            throw new DuplicateIdException("Data-fejl ved oprettelse af opgave. Typisk er fejlen, at id'et allerede eksiterer.", e);
+            throw new DuplicateIdException("Data-fejl ved oprettelse af opgave. Typisk er fejlen, at id'et allerede eksisterer.", e);
         } catch (DataAccessException e) {
             throw new DataAccessException("Access-fejl. Opgave kunne ikke oprettes", e) {
             };
