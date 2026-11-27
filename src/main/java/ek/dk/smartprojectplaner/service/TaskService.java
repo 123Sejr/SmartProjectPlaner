@@ -28,6 +28,10 @@ public class TaskService {
         return repo.getAllTasksOfSubProject(subProjectId);
     }
 
+    public List<Task> getAllTasksOfProject(int projectId){
+        return repo.getAllTasksOfProject(projectId);
+    }
+
     public void createTask(Task task, int subProjectId){
         try {
             repo.createTask(task, subProjectId);
