@@ -1,4 +1,41 @@
 package ek.dk.smartprojectplaner.controller;
 
+import ek.dk.smartprojectplaner.model.Task;
+import ek.dk.smartprojectplaner.service.TaskService;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+
+@Controller
 public class TaskController {
+    private final TaskService service;
+
+    public TaskController(TaskService service) {
+        this.service = service;
+    }
+
+    @GetMapping("task/{taskId}")
+    public String showTask(Model model, @PathVariable int taskId){
+        Task task = service.getTaskFromId(taskId);
+        model.addAttribute(task);
+        return "show-task";
+    }
+
+    @GetMapping("{subProjectId}/create-task")
+    public String createTask(Model model, @PathVariable int subProjectId){
+        model.addAttribute("subProjectId", subProjectId);
+        // find navnet på subproject og tilføj også det til modelen
+        return "create-task";
+    }
+
+    @PostMapping("{subProjectId}/save-task")
+    public String saveTask(Model model, @PathVariable int subProjectId, @ModelAttribute Task task){
+        model.addAttribute("task", task);
+        model.addAttribute("subProjectId", subProjectId);
+        service.createTask(task, subProjectId);
+        return "save-task";
+    }
 }

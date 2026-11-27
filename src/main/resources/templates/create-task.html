@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <title>Opret Opgave</title>
+</head>
+<body>
+<main>
+    <form method="post" th:action="@{/{subProjectId}/save-task(subProjectId=${subProjectId})}">
+        <div>
+            <span>Hvilke opgave til du tilføje til</span>
+            <span th:text="${subProjectId}">udskift med subproject navn når muligt</span>
+            <span>?</span>
+        </div>
+        <div class="flex-container">
+<!--            <label for="subprojectid"></label>-->
+<!--            <input id="subprojectid" type="number" th:field="${subProjectId}" hidden>-->
+            <label for="name">Titel</label>
+            <input id="name" type="text" name="name" required>
+            <label for="description">Beskrivelse</label>
+            <textarea id="description" name="description" rows="5" cols="25"></textarea>
+            <label for="startDate">Start Dato</label>
+            <input id="startDate" type="date" name="startDate">
+            <label for="endDate">Slut Dato</label>
+            <input id="endDate" type="date" name="endDate">
+        </div>
+        <label for="submit"></label>
+        <button id="submit" type="submit">Tilføj opgave</button>
+    </form>
+</main>
+</body>
+</html>
