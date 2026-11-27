@@ -15,6 +15,7 @@ public class TaskRowMapper implements RowMapper<Task> {
                 rs.getString("name"),
                 rs.getString("description"),
                 rs.getDate("start_date").toLocalDate(), // wrap eventuelt i if !null
-                rs.getDate("end_date").toLocalDate());
+                rs.getDate("end_date").toLocalDate(),
+                rs.getInt("subproject_id"));
     }
 }

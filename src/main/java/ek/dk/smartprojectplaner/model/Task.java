@@ -5,20 +5,21 @@ import java.time.LocalDate;
 public class Task {
     private int id;
     private String name;
-    private String desc;
+    private String description;
     private LocalDate startDate;
     private LocalDate endDate;
+    private int subProjectId;
 
     // Tom constructor til Spring
-    public Task() {
-    }
+    public Task() {}
 
-    public Task(int id, String name, String desc, LocalDate startDate, LocalDate endDate) {
+    public Task(int id, String name, String description, LocalDate startDate, LocalDate endDate, int subProjectId) {
         this.id = id;
         this.name = name;
-        this.desc = desc;
+        this.description = description;
         this.startDate = startDate;
         this.endDate = endDate;
+        this.subProjectId = subProjectId;
     }
 
     public int getId() {
@@ -38,11 +39,11 @@ public class Task {
     }
 
     public String getDesc() {
-        return desc;
+        return description;
     }
 
-    public void setDesc(String desc) {
-        this.desc = desc;
+    public void setDesc(String description) {
+        this.description = description;
     }
 
     public LocalDate getStartDate() {
@@ -59,5 +60,25 @@ public class Task {
 
     public void setEndDate(LocalDate endDate) {
         this.endDate = endDate;
+    }
+
+    public int getSubProjectId() {
+        return subProjectId;
+    }
+
+    public void setSubProjectId(int subProjectId) {
+        this.subProjectId = subProjectId;
+    }
+
+    @Override
+    public String toString() {
+        return "SubTask{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                ", startDate=" + startDate +
+                ", endDate=" + endDate +
+                ", subProjectId=" + subProjectId +
+                '}';
     }
 }
