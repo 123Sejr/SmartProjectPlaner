@@ -1,8 +1,15 @@
 package ek.dk.smartprojectplaner.service;
 
 
+import ek.dk.smartprojectplaner.exception.DatabaseOperationException;
+import ek.dk.smartprojectplaner.exception.DuplicateIdException;
+import ek.dk.smartprojectplaner.exception.NotFoundException;
 import ek.dk.smartprojectplaner.model.Project;
 import ek.dk.smartprojectplaner.repository.ProjectRepo;
+import org.springframework.dao.DataAccessException;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,11 +23,21 @@ public class ProjectService {
     }
 
     public void createProject(Project project) {
-        repo.createProject(project);
+        try {
+            repo.createProject(project);
+        } catch (DataIntegrityViolationException e) {
+            throw new DuplicateIdException("Id: " + project.getId() + " eksisterer allerede.", e);
+        } catch (DataAccessException e) {
+            throw new DatabaseOperationException("Projekt kunne ikke oprettes.", e);
+        }
     }
 
     public Project getProjectById(int id) {
-        return repo.getProjectById(id);
+        try {
+            return repo.getProjectById(id);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Project not found, stupid!");
+        }
     }
 
     public void editProject(Project project) {
