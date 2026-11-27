@@ -1,5 +1,6 @@
 package ek.dk.smartprojectplaner.service;
 
+import ek.dk.smartprojectplaner.exception.DatabaseOperationException;
 import ek.dk.smartprojectplaner.exception.DuplicateIdException;
 import ek.dk.smartprojectplaner.model.SubProject;
 import ek.dk.smartprojectplaner.model.Task;
@@ -33,7 +34,7 @@ public class TaskService {
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateIdException("Data-fejl ved oprettelse af opgave. Typisk er fejlen, at id'et allerede eksisterer.", e);
         } catch (DataAccessException e) {
-            throw new DataAccessException("Access-fejl. Opgave kunne ikke oprettes", e) {
+            throw new DatabaseOperationException("Access-fejl. Opgave kunne ikke oprettes", e) {
             };
         }
         // RuntimeExceptions bør evt ændres til custom exceptions
