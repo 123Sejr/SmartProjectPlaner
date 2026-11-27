@@ -11,7 +11,7 @@
 
 <h2>Her kan du tilføje et projekt</h2>
 
-<form method="post" th:action="@{/add-project}" th:object="${project}">
+<form method="post" th:action="@{/create-project}" th:object="${project}">
     <label for="name">Projekt navn:</label>
     <input type="text" id="name" th:field="*{name}" required>
     <br>
