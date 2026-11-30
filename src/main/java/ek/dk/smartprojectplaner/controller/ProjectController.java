@@ -1,6 +1,8 @@
 package ek.dk.smartprojectplaner.controller;
 
+import ek.dk.smartprojectplaner.model.AppUser;
 import ek.dk.smartprojectplaner.model.Project;
+import ek.dk.smartprojectplaner.service.AppUserService;
 import ek.dk.smartprojectplaner.service.ProjectService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,14 +16,17 @@ import java.util.List;
 @Controller
 public class ProjectController {
     private final ProjectService service;
+    private final AppUserService appUserService;
 
-    public ProjectController(ProjectService service) {
+    public ProjectController(ProjectService service, AppUserService appUserService) {
         this.service = service;
+        this.appUserService = appUserService;
     }
 
     @GetMapping("/create-project")
     public String createProject(Model model, Project project) {
         model.addAttribute("project", project);
+        model.addAttribute("postProducers", appUserService.getAllPostProducers());
         return "create-project";
     }
 
