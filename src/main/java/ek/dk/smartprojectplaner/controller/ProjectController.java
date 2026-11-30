@@ -56,6 +56,12 @@ public class ProjectController {
         return "show-project";
     }
 
+    @PostMapping("/{id}/delete-project")
+    public String deleteProject(@PathVariable int id) {
+        service.deleteProject(id);
+        return "delete-project-success";
+    }
+
     @GetMapping("/show-all-projects")
     public String getAllProjects(Model model) {
         List<Project> projects = service.getAllProjects();

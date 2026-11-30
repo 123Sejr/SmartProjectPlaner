@@ -7,13 +7,18 @@
 <body>
 <h1>Projekt Dashboard</h1>
 
-<h2 th:text="${project.name}"></h2>
-<p>Start dato: <span th:text="${project.startDate}"></span></p>
-<p>Slut dato: <span th:text="${project.endDate}"></span></p>
-<p>Beskrivelse: <span th:text="${project.desc}"></span></p>
-<a th:href="@{/{id}/edit-project(id=${project.id})}">Ændre projektet</a>
-<br>
-<a href="/show-all-projects">Tilbage til projekter oversigt</a>
+<div>
+    <h2 th:text="${project.name}"></h2>
+    <p>Start dato: <span th:text="${project.startDate}"></span></p>
+    <p>Slut dato: <span th:text="${project.endDate}"></span></p>
+    <p>Beskrivelse: <span th:text="${project.desc}"></span></p>
+    <a th:href="@{/{id}/edit-project(id=${project.id})}">Ændre projektet</a>
+</div>
+<div>
+    <form method="post" th:action="@{/{id}/delete-project(id=${project.id})}">
+        <button type="submit">Slet projektet</button>
+    </form>
+</div>
 
 </body>
 </html>
