@@ -49,4 +49,22 @@ class TaskRepoTest {
 
 
     }
+
+    @Test
+    void shouldEditTask() {
+        Task task = repo.getTaskFromId(2);
+
+        // tjekker startværdi
+        assertThat(task.getDescription().equals("Højt tempo"));
+
+        task.setDescription("wee");
+
+        repo.editTask(task);
+
+        List<Task> tasks = repo.getAllTasksOfSubProject(2);
+
+        // tjekker værdi efter ændring
+        assertThat(Objects.equals(task.getDescription(), "wee"));
+        assertThat(tasks.get(1).getDescription().equals("wee"));
+    }
 }

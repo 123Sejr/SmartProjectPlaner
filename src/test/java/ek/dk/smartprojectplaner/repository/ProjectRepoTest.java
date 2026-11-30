@@ -61,5 +61,4 @@ class ProjectRepoTest {
         assertThat(getAll.get(0).getName()).isEqualTo("Reklame");
         assertThat(getAll.get(1).getName()).isEqualTo("Kort film");
     }
-
 }
