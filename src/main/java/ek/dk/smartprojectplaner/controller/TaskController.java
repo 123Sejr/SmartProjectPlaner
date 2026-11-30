@@ -38,4 +38,26 @@ public class TaskController {
         service.createTask(task, subProjectId);
         return "save-task";
     }
+
+    @GetMapping("task/{taskId}/edit")
+    public String editTask(Model model, @PathVariable int taskId){
+        Task task = service.getTaskFromId(taskId);
+        model.addAttribute("task", task);
+        return "edit-task";
+    }
+
+    @PostMapping("task/{taskId}/update")
+    public String updateTask(Model model, @ModelAttribute Task task){
+        service.editTask(task);
+        model.addAttribute("task", task);
+        return "update-task";
+    }
+
+    @PostMapping("task/{taskId}/delete")
+    public String deleteTask(Model model, @PathVariable int taskId){
+        Task task = service.getTaskFromId(taskId);
+        model.addAttribute("task", task);
+        service.deleteTask(task);
+        return "delete-task";
+    }
 }

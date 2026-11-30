@@ -9,7 +9,7 @@
 <main>
     <form method="post" th:action="@{/{subProjectId}/save-task(subProjectId=${subProjectId})}">
         <div>
-            <span>Hvilke opgave til du tilføje til</span>
+            <span>Hvilke opgave vil du tilføje til</span>
             <span th:text="${subProjectId}">udskift med subproject navn når muligt</span>
             <span>?</span>
         </div>

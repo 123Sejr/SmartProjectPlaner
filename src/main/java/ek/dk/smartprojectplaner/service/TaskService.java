@@ -2,11 +2,13 @@ package ek.dk.smartprojectplaner.service;
 
 import ek.dk.smartprojectplaner.exception.DatabaseOperationException;
 import ek.dk.smartprojectplaner.exception.DuplicateIdException;
+import ek.dk.smartprojectplaner.exception.NotFoundException;
 import ek.dk.smartprojectplaner.model.SubProject;
 import ek.dk.smartprojectplaner.model.Task;
 import ek.dk.smartprojectplaner.repository.TaskRepo;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -41,6 +43,23 @@ public class TaskService {
             throw new DatabaseOperationException("Access-fejl. Opgave kunne ikke oprettes", e) {
             };
         }
-        // RuntimeExceptions bør evt ændres til custom exceptions
+    }
+
+    // catcher fejlen hvis task ikke eksisterer
+    public void editTask(Task task){
+        try {
+            repo.editTask(task);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Opgave ikke fundet.");
+        }
+    }
+
+    // catcher fejlen hvis task ikke eksisterer
+    public void deleteTask(Task task){
+        try {
+            repo.deleteTask(task);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Optave ikke fundet.");
+        }
     }
 }
