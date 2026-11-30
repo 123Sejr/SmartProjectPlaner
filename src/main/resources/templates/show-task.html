@@ -34,6 +34,12 @@
                     <span th:text="${task.endDate}"></span>
                 </div>
             </div>
+            <div>
+                <a th:href="@{/subtask/{subTaskId}/edit(subTaskId=${subTask.id})}">Redigér delopgave</a>
+            </div>
+            <form th:action="@{/subtask/{subTaskId}/delete(subTaskId=${subTask.id})}" method="post">
+                <button class="delete-button" type="submit">Slet delopgave</button>
+            </form>
         </div>
     </div>
 </main>
