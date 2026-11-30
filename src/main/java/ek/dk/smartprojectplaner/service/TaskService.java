@@ -23,7 +23,11 @@ public class TaskService {
     }
 
     public Task getTaskFromId(int id){
-        return repo.getTaskFromId(id);
+        try {
+            return repo.getTaskFromId(id);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Ingen opgave med det id fundet.");
+        }
     }
 
     public List<Task> getAllTasksOfSubProject(int subProjectId){
@@ -59,7 +63,7 @@ public class TaskService {
         try {
             repo.deleteTask(task);
         } catch (EmptyResultDataAccessException e) {
-            throw new NotFoundException("Optave ikke fundet.");
+            throw new NotFoundException("Opgave ikke fundet.");
         }
     }
 }

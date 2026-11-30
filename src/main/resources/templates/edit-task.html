@@ -7,7 +7,7 @@
 </head>
 <body>
 <main>
-    <form method="post" th:action="@{task/{taskId}/save-task(taskId=${task.id})}">
+    <form method="post" th:action="@{/task/{taskId}/update(taskId=${task.id})}">
         <h1 th:text="${task.name}"></h1>
         <label for="id"></label>
         <input id="id" type="number" name="id" th:value="${task.id}" hidden>
