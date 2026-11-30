@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <title>Vis delprojekt</title>
+</head>
+<body>
+<main>
+    <h2 th:text="${subProject.name}"></h2>
+    <div class="dates">
+        <span th:text="${subProject.startDate}"></span>
+        <span> til </span>
+        <span th:text="${subProject.endDate}"></span>
+    </div>
+    <p th:text="${subProject.description}"></p>
+    <a th:href="@{/edit-subproject/{subprojectId}(subprojectId=${subProject.id})}">Rediger delprojekt</a>
+    <br />
+    <a th:href="@{/delete-subproject/{subprojectId}(subprojectId=${subProject.id})}">Slet delprojekt</a>
+    <br />
+    <!--<a th:href="@{}">Tilbage</a>-->
+</main>
+</body>
+</html>

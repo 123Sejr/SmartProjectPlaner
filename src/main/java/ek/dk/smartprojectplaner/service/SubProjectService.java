@@ -4,6 +4,7 @@ package ek.dk.smartprojectplaner.service;
 import ek.dk.smartprojectplaner.exception.DatabaseOperationException;
 import ek.dk.smartprojectplaner.exception.DuplicateIdException;
 import ek.dk.smartprojectplaner.model.SubProject;
+import ek.dk.smartprojectplaner.model.Task;
 import ek.dk.smartprojectplaner.repository.SubProjectRepo;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -31,5 +32,21 @@ public class SubProjectService {
         } catch (DataAccessException e) {
             throw new DatabaseOperationException("Delprojektet kunne ikke oprettes.", e);
         }
+    }
+
+    public SubProject findSubprojectById(int subprojectId) {
+        return repo.findSubprojectById(subprojectId);
+    }
+
+    public void editSubproject(SubProject subProject) {
+        repo.editSubproject(subProject);
+    }
+
+    public void deleteSubproject(int subprojectId) {
+        repo.deleteSubproject(subprojectId);
+    }
+
+    public List<Task> getAllTaskFromSubProject(int subprojectId) {
+        return repo.getAllTaskFromSubProject(subprojectId);
     }
 }
