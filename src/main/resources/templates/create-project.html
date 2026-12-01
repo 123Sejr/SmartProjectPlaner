@@ -26,7 +26,7 @@
     <br>
 
     <label for="postProducer">Vælg Postproducer:</label>
-    <select id="postProducer" th:field="*{postProducerId}">
+    <select id="postProducer" name="post_producer" th:object="${postProducers}">
         <option th:each="user : ${postProducers}"
                 th:value="${user.id}"
                 th:text="${user.name}">

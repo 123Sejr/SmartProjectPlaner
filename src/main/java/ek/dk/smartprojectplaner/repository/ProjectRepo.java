@@ -22,15 +22,16 @@ public class ProjectRepo {
 
     public void createProject(Project project) {
         String sql = """
-                INSERT INTO project (name, start_date, end_date, description)
-                VALUES (?, ?, ?, ?)""";
+                INSERT INTO project (name, start_date, end_date, description, post_producer)
+                VALUES (?, ?, ?, ?, ?)""";
 
         jdbcTemplate.update(
                 sql,
                 project.getName(),
                 project.getStartDate(),
                 project.getEndDate(),
-                project.getDesc()
+                project.getDesc(),
+                project.getPostProducerId()
         );
 
     }
@@ -48,7 +49,8 @@ public class ProjectRepo {
                 SET name = ?,
                 start_date = ?,
                 end_date = ?,
-                description = ?
+                description = ?,
+                post_producer = ?
                 WHERE id = ?""";
 
         jdbcTemplate.update(
@@ -57,7 +59,9 @@ public class ProjectRepo {
                 project.getStartDate(),
                 project.getEndDate(),
                 project.getDesc(),
+                project.getPostProducerId(),
                 project.getId()
+
         );
 
     }
