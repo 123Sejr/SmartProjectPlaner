@@ -102,4 +102,17 @@ public class SubProjectRepo {
                 """;
         return jdbcTemplate.query(sql, new TaskRowMapper(), subprojectId);
     }
+
+    //Henter alle opgave fra alle de delprojekter der er tilknyttet et bestemt projekt.
+    public List<Task> getAllTaskFromSubProjectByProjectId(int projectId) {
+        List<SubProject> allSubprojects = getAllSubProjectsByProjectId(projectId);
+        List<Task> allTasks = List.of();
+
+        for(SubProject subProject : allSubprojects) {
+            allTasks = getAllTaskFromSubProject(subProject.getId());
+        }
+        System.out.println(allTasks);
+
+        return allTasks;
+    }
 }

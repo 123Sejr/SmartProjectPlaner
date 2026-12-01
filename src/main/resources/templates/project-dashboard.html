@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <link rel="stylesheet" th:href="@{/project-dashboard.css}">
+    <title>Projekt dashboard</title>
+</head>
+<body>
+
+<main>
+    <h1 th:text="${project.name}"></h1>
+    <a th:href="@{/{projectId}/create-subproject(projectId=${project.id})}">Opret nyt delprojekt</a>
+
+    <div class="subproject-container">
+        <p th:if="${#lists.isEmpty(subprojects)}">
+            <span>Der er ingen delprojekter knyttet til dette projekt.</span>
+        </p>
+        <div class="subproject-box" th:each="subproject : ${subprojects}">
+            <div>
+                <h2><a th:href="@{/subProject/{subProjectId}(subProjectId=${subproject.id})}">
+                    <p th:text="${subproject.name}"></p>
+                </a></h2>
+
+                <h3>Opgaver:</h3>
+                <a th:href="@{/{subProjectId}/create-task(subProjectId=${subproject.id})}">Opret ny opgave</a>
+                <div class="task-box" th:each="task : ${tasks}">
+                    <div>
+                        <span th:if="${task.subProjectId == subproject.id}">
+                            <h4><a th:href="@{/task/{taskId}(taskId=${task.id})}">
+                                <p th:text="${task.name}"></p>
+                            </a></h4>
+                            <p th:text="${task.description}"></p>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -72,4 +72,12 @@ public class SubProjectService {
         }
 
     }
+
+    public List<Task> getAllTaskFromSubProjectByProjectId(int projectId) {
+        try {
+            return repo.getAllTaskFromSubProjectByProjectId(projectId);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Ingen opgaver blev fundet");
+        }
+    }
 }
