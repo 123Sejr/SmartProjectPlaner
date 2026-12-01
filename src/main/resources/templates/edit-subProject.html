@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <meta charset="UTF-8" th:href="@{/common.css}">
+    <title>Rediger delprojekt</title>
+</head>
+<body>
+
+<div class="editSubprojectBox" align="center">
+    <h1 th:text="${subProject.name}"></h1>
+    <form method="post"
+          th:action="@{/update-subProject}">
+        <label for="id"></label>
+        <input id="id" type="number" name="id" th:value="${subProject.id}" hidden>
+        <label for="name">Navngiv delprojektet:</label>
+        <input id="name" type="text" name="name" th:value="${subProject.name}" required>
+        <br />
+        <label for="description">En beskrivelse af delprojektet:</label>
+        <textarea id="description" name="description" rows="5" cols="25"
+                  th:value="${subProject.description}" th:text="${subProject.description}"></textarea>
+        <br />
+        <label for="startDate">Angiv start dato for delprojektet</label>
+        <input id="startDate" type="date" name="startDate" th:value="${subProject.startDate}">
+        <br />
+        <label for="endDate">Angiv slut dato for delprojektet</label>
+        <input id="endDate" type="date" name="endDate" th:value="${subProject.endDate}">
+        <br />
+        <label for="projectId"></label>
+        <input id="projectId" type="number" name="projectId" th:value="${subProject.projectId}" hidden>
+        <label for="submit"></label>
+        <button id="submit" type="submit">Gem</button>
+    </form>
+</div>
+
+</body>
+</html>

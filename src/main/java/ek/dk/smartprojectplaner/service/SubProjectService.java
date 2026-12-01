@@ -3,10 +3,13 @@ package ek.dk.smartprojectplaner.service;
 
 import ek.dk.smartprojectplaner.exception.DatabaseOperationException;
 import ek.dk.smartprojectplaner.exception.DuplicateIdException;
+import ek.dk.smartprojectplaner.exception.NotFoundException;
 import ek.dk.smartprojectplaner.model.SubProject;
+import ek.dk.smartprojectplaner.model.Task;
 import ek.dk.smartprojectplaner.repository.SubProjectRepo;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,7 +23,11 @@ public class SubProjectService {
     }
 
     public List<SubProject> getAllSubProjectsByProjectId(int projectId) {
-        return repo.getAllSubProjectsByProjectId(projectId);
+        try {
+            return repo.getAllSubProjectsByProjectId(projectId);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Ingen delprojekter med det projekt id blev fundet");
+        }
     }
 
     public void createSubProject(SubProject subProject, int projectId) {
@@ -31,5 +38,38 @@ public class SubProjectService {
         } catch (DataAccessException e) {
             throw new DatabaseOperationException("Delprojektet kunne ikke oprettes.", e);
         }
+    }
+
+    public SubProject findSubprojectById(int subprojectId) {
+        try {
+            return repo.findSubprojectById(subprojectId);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Intet delprojekt med det projekt id blev fundet");
+        }
+    }
+
+    public void editSubproject(SubProject subProject) {
+        try {
+            repo.editSubproject(subProject);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Delprojekt blev ikke fundet");
+        }
+    }
+
+    public void deleteSubproject(int subprojectId) {
+        try {
+            repo.deleteSubproject(subprojectId);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Delprojekt blev ikke fundet");
+        }
+    }
+
+    public List<Task> getAllTaskFromSubProject(int subprojectId) {
+        try {
+            return repo.getAllTaskFromSubProject(subprojectId);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Ingen opgaver tilknyttet det delprojekt blev fundet");
+        }
+
     }
 }

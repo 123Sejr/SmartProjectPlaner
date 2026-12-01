@@ -18,6 +18,16 @@ public class SubProjectController {
         this.service = service;
     }
 
+    //GET-endpoint, der fremviser et bestemt delprojekt
+    //Returnere html siden "show-subproject"
+    @GetMapping("/subProject/{subProjectId}")
+    public String showSubproject(@PathVariable int subProjectId, Model model) {
+        SubProject subProject = service.findSubprojectById(subProjectId);
+        model.addAttribute("subProject", subProject);
+        return "show-subProject";
+    }
+
+
     //GET-endpoint, der opretter et nyt delprojekt tilknyttet et bestemt projekt
     //Returnere html siden "create-subproject-form"
     @GetMapping("/{projectId}/create-subproject")
@@ -35,5 +45,36 @@ public class SubProjectController {
         service.createSubProject(subProject, projectId);
         return "save-subproject";
     }
+
+    //GET-enpointet, til at redigere et delprojekt
+    //Returnere html siden "edit-subproject"
+    @GetMapping("/edit-subproject/{subprojectId}")
+    public String editSubproject(@PathVariable int subprojectId, Model model) {
+        SubProject subProject = service.findSubprojectById(subprojectId);
+        model.addAttribute("subProject", subProject);
+        return "edit-subProject";
+    }
+
+    //POST-endpointet, der gemmer de nye oplysninger fra GET-endpointet "/edit-subproject(/{subprojectId}".
+    //Returnere html-siden "update-subProject"
+    @PostMapping("/update-subProject")
+    public String updateSubproject(Model model, @ModelAttribute("subProject") SubProject subProject) {
+        model.addAttribute("subProject", subProject);
+        service.editSubproject(subProject);
+        return "update-subProject";
+    }
+
+
+    //POST-endpoint, der sletter delprojektet, samt dens opgaver og delopgaver.
+    //Returnere html siden "delete-subproject"
+    @PostMapping("/delete-subproject/{subprojectId}")
+    public String deleteSubproject(@PathVariable int subprojectId, Model model) {
+        SubProject subProject = service.findSubprojectById(subprojectId);
+        model.addAttribute("subProject", subProject);
+        service.deleteSubproject(subprojectId);
+        return "delete-subproject";
+    }
+
+
 
 }
