@@ -45,6 +45,7 @@ public class ProjectController {
     public String editProject(@PathVariable int id, Model model) {
         Project project = service.getProjectById(id);
         model.addAttribute("project", project);
+        model.addAttribute("postProducers", appUserService.getAllPostProducers());
         return "edit-project";
     }
 
