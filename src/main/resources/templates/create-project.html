@@ -2,41 +2,94 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Add Project</title>
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <link rel="stylesheet" th:href="@{/create-project-style.css}">
+    <title>Projects</title>
 </head>
 <body>
 <header>
     <h1>Smart Project Planer</h1>
 </header>
+<main>
+    <div class="dashboard-header">
+        <h2>Her kan du tilføje et projekt</h2>
+    </div>
 
-<h2>Her kan du tilføje et projekt</h2>
 
-<form method="post" th:action="@{/create-project}" th:object="${project}">
-    <label for="name">Projekt navn:</label>
-    <input type="text" id="name" th:field="*{name}" required>
-    <br>
-    <label for="startDate">Start dato:</label>
-    <input type="date" id="startDate" th:field="*{startDate}" required>
-    <br>
-    <label for="endDate">Slut dato</label>
-    <input type="date" id="endDate" th:field="*{endDate}" required>
-    <br>
-    <label for="desc">Beskrivelse</label>
-    <textarea id="desc" th:field="*{desc}"></textarea>
-    <br>
+    <!--
+    Dette html kode er en stærkt modificeret og Thymeleaf tilpasset version af "CSS Multi Step Form" herfra:
+    https://purecss.com/multi-step-form/
+    -->
+    <form method="post" th:action="@{/create-project}" th:object="${project}">
+        <input type="radio" name="step" id="step1" class="msf-radio" checked>
+        <input type="radio" name="step" id="step2" class="msf-radio">
+        <input type="radio" name="step" id="step3" class="msf-radio">
+        <input type="radio" name="step" id="step4" class="msf-radio">
 
-    <label for="postProducer">Vælg Postproducer:</label>
-    <select id="postProducer" th:field="*{postProducerId}" required>
-        <option th:each="user : ${postProducers}"
-                th:value="${user.id}"
-                th:text="${user.name}">
-        </option>
-    </select>
-    <br>
+        <div class="msf-wrap">
+            <div class="msf-progress">
+                <span class="msf-step-label">Projektnavn</span>
+                <span class="msf-step-label">Datoer</span>
+                <span class="msf-step-label">Beskrivelse</span>
+                <span class="msf-step-label">Post Producer</span>
+            </div>
+            <div class="msf-body">
+                <div class="msf-panel msf-panel-1">
+                    <h3>Projektnavn</h3>
+                    <input type="text" id="name" th:field="*{name}" placeholder="Projektnavn" required>
+                    <div class="msf-actions">
+                        <label for="step2" class="msf-btn">Next →</label>
+                    </div>
+                </div>
+                <div class="msf-panel msf-panel-2">
+                    <h3>Datoer</h3>
+                    <input type="date" id="startDate" th:field="*{startDate}" placeholder="Startdato" required>
+                    <input type="date" id="endDate" th:field="*{endDate}" placeholder="Slutdato" required>
+                    <div class="msf-actions">
+                        <label for="step1" class="msf-btn msf-btn-back">← Back</label>
+                        <label for="step3" class="msf-btn">Next →</label>
+                    </div>
+                </div>
+                <div class="msf-panel msf-panel-3">
+                    <h3>Beskrivelse</h3>
+                    <textarea id="desc" th:field="*{desc}" placeholder="Beskrivelse"></textarea>
+                    <div class="msf-actions">
+                        <label for="step2" class="msf-btn msf-btn-back">← Back</label>
+                        <label for="step4" class="msf-btn">Next →</label>
+                    </div>
+                </div>
+                <div class="msf-panel msf-panel-4">
+                    <h3>Post Producer</h3>
+                    <div class="msf-actions">
+                        <select id="postProducer" th:field="*{postProducerId}" required>
+                            <option th:each="user : ${postProducers}"
+                                    th:value="${user.id}"
+                                    th:text="${user.name}">
+                            </option>
+                        </select>
+                    </div>
+                    <div class="msf-actions">
+                        <label for="step3" class="msf-btn msf-btn-back">← Back</label>
+                    </div>
 
-    <button type="submit">Tilføj projekt</button>
-</form>
-<a href="show-all-projects">Tilbage til projekter oversigt</a>
+                    <input type="submit" value="Tilføj projekt">
+                </div>
+
+            </div>
+
+        </div>
+        <div>
+            <a href="show-all-projects">Tilbage til projekter oversigt</a>
+        </div>
+
+        </div>
+
+
+    </form>
+</main>
+
+
+
 
 </body>
 

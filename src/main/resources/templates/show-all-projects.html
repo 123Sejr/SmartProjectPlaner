@@ -11,42 +11,34 @@
     <h1>Smart Project Planer</h1>
 </header>
 <main>
-    <div class="wrapper">
-        <div class="box a">A</div>
-        <div class="box b">B</div>
-        <div class="box c">C</div>
-        <div class="box d">D</div>
-        <div class="box e">E</div>
-        <div class="box f">F</div>
+
+    <div class="dashboard-header">
+        <h2>Projekt oversigt dashboard</h2>
+        <a class="create-button" th:href="@{/create-project}">
+            Opret nyt projekt
+        </a>
     </div>
-    <h2>Projekt oversigt dashboard</h2>
+    <div class="wrapper">
+        <div class="box" th:each="project : ${projects}">
+            <h3 th:text="${project.name}"></h3>
+            <p>
+                <span>Start:</span>
+                <span th:text="${project.startDate}"></span>
+            </p>
 
-    <table>
-        <thead>
-        <tr>
-            <th>Project name</th>
-            <th>Description</th>
-            <th>Start date</th>
-            <th>End date</th>
-            <th>Post producer ID</th>
-        </tr>
-        </thead>
+            <p>
+                <span>Slut:</span>
+                <span th:text="${project.endDate}"></span>
+            </p>
 
-        <tbody>
-        <tr th:each="project : ${projects}">
-            <td>
-                <a th:href="@{/{id}/show-project(id=${project.id})}"
-                   th:text="${project.name}">
-                </a>
-            </td>
-            <td th:text="${project.desc}"></td>
-            <td th:text="${project.startDate}"></td>
-            <td th:text="${project.endDate}"></td>
-            <td th:text="${project.postProducerId}"></td>
-        </tr>
-        </tbody>
-    </table>
-    <a href="create-project">Opret nyt projekt</a>
+            <a th:href="@{/{id}/show-project(id=${project.id})}">
+                View project
+            </a>
+        </div>
+    </div>
+
+
+
 </main>
 
 </body>

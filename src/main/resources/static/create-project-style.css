@@ -1,0 +1,172 @@
+header {
+    background-color: #2764a5;
+    padding: 20px;
+    margin-bottom: 1.5em;
+    border-radius: 6px;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+}
+
+body {
+    margin: 40px;
+    font-family: Arial, sans-serif;
+    background-color: #f5f6f8;
+    color: #333;
+}
+
+form {
+    border-radius: 5px;
+    background-color: #fff;
+    padding: 20px;
+}
+
+label {display: block;}
+
+input[type=text], input[type=date], select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+input[type=submit] {
+    width: 100%;
+    background-color: #2764a5;
+    color: white;
+    padding: 14px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+input[type=submit]:hover {
+    background-color: #263b5e;
+}
+
+/*
+Dette css style er en stærkt modificeret version af "CSS Multi Step Form" herfra:
+https://purecss.com/multi-step-form/
+*/
+.msf-radio {
+    display: none;
+}
+
+.msf-wrap {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #2a2a2d;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.msf-progress {
+    display: flex;
+    background: #ffffff;
+    border-bottom: 1px solid #2a2a2d;
+}
+
+.msf-step-label {
+    flex: 1;
+    padding: .6rem;
+    text-align: center;
+    font-size: .75rem;
+    color: #88888f;
+    font-weight: 500;
+    position: relative;
+    white-space: nowrap;
+}
+
+.msf-body {
+    padding: 5rem;
+}
+
+.msf-panel {
+    display: none;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+.msf-panel h3 {
+    font-size: 1.1rem;
+    margin-bottom: .25rem;
+}
+
+.msf-panel input[type="text"],
+.msf-panel input[type="date"],
+.msf-panel input[type="tel"] {
+    width: 100%;
+    padding: .65rem .9rem;
+    background: #1c1c1e;
+    border: 1px solid #2a2a2d;
+    border-radius: 8px;
+    color: #f0f0f0;
+    font-family: system-ui, sans-serif;
+    font-size: .95rem;
+    outline: none;
+    transition: border-color .2s;
+}
+
+.msf-panel input:focus {
+    border-color: #2764a5;
+}
+
+.msf-actions {
+    display: flex;
+    gap: .5rem;
+    margin-top: .5rem;
+}
+
+.msf-btn {
+    display: inline-block;
+    padding: .6rem 1.2rem;
+    background: #2764a5;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: .9rem;
+    cursor: pointer;
+    text-align: center;
+    user-select: none;
+    transition: opacity .15s;
+}
+
+.msf-btn:hover {
+    opacity: .85;
+}
+
+.msf-btn-back {
+    background: #1c1c1e;
+    color: #f0f0f0;
+    border: 1px solid #2a2a2d;
+}
+
+.msf-success {
+    text-align: center;
+    padding: 1rem 0;
+    color: #57d9a3;
+    font-size: 1rem;
+}
+
+/* Show only the panel whose radio is checked */
+#step1:checked ~ .msf-wrap .msf-panel-1 { display: flex; }
+#step2:checked ~ .msf-wrap .msf-panel-2 { display: flex; }
+#step3:checked ~ .msf-wrap .msf-panel-3 { display: flex; }
+#step4:checked ~ .msf-wrap .msf-panel-4 { display: flex; }
+
+/* Highlight the matching step label */
+#step1:checked ~ .msf-wrap .msf-step-label:nth-child(1),
+#step2:checked ~ .msf-wrap .msf-step-label:nth-child(2),
+#step3:checked ~ .msf-wrap .msf-step-label:nth-child(3),
+#step4:checked ~ .msf-wrap .msf-step-label:nth-child(4) {
+    color: #2764a5;
+    border-bottom: 2px solid #2764a5;
+    margin-bottom: -1px;
+}
