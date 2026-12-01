@@ -27,6 +27,8 @@
         <label for="endDate">Angiv slut dato for delprojektet</label>
         <input id="endDate" type="date" name="endDate" th:value="${subProject.endDate}">
         <br />
+        <label for="projectId"></label>
+        <input id="projectId" type="number" name="projectId" th:value="${subProject.projectId}" hidden>
         <label for="submit"></label>
         <button id="submit" type="submit">Gem</button>
     </form>
