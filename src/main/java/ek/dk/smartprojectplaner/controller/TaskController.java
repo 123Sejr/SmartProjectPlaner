@@ -1,6 +1,8 @@
 package ek.dk.smartprojectplaner.controller;
 
+import ek.dk.smartprojectplaner.model.SubTask;
 import ek.dk.smartprojectplaner.model.Task;
+import ek.dk.smartprojectplaner.service.SubTaskService;
 import ek.dk.smartprojectplaner.service.TaskService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -9,18 +11,24 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import java.util.List;
+
 @Controller
 public class TaskController {
     private final TaskService service;
+    private final SubTaskService subTaskService;
 
-    public TaskController(TaskService service) {
+    public TaskController(TaskService service, SubTaskService subTaskService) {
         this.service = service;
+        this.subTaskService = subTaskService;
     }
 
     @GetMapping("task/{taskId}")
     public String showTask(Model model, @PathVariable int taskId){
         Task task = service.getTaskFromId(taskId);
         model.addAttribute(task);
+        List<SubTask> subTasks = subTaskService.getAllSubTasksByTaskId(taskId);
+        model.addAttribute("subTasks", subTasks);
         return "show-task";
     }
 
@@ -37,5 +45,27 @@ public class TaskController {
         model.addAttribute("subProjectId", subProjectId);
         service.createTask(task, subProjectId);
         return "save-task";
+    }
+
+    @GetMapping("task/{taskId}/edit")
+    public String editTask(Model model, @PathVariable int taskId){
+        Task task = service.getTaskFromId(taskId);
+        model.addAttribute("task", task);
+        return "edit-task";
+    }
+
+    @PostMapping("task/{taskId}/update")
+    public String updateTask(Model model, @ModelAttribute Task task){
+        service.editTask(task);
+        model.addAttribute("task", task);
+        return "update-task";
+    }
+
+    @PostMapping("task/{taskId}/delete")
+    public String deleteTask(Model model, @PathVariable int taskId){
+        Task task = service.getTaskFromId(taskId);
+        model.addAttribute("task", task);
+        service.deleteTask(task);
+        return "delete-task";
     }
 }

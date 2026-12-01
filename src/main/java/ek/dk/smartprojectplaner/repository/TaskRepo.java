@@ -12,9 +12,11 @@ import java.util.List;
 @Repository
 public class TaskRepo {
     private final JdbcTemplate jdbcTemplate;
+    private final SubTaskRepo subTaskRepo;
 
-    public TaskRepo(JdbcTemplate jdbcTemplate){
+    public TaskRepo(JdbcTemplate jdbcTemplate, SubTaskRepo subTaskRepo){
         this.jdbcTemplate = jdbcTemplate;
+        this.subTaskRepo = subTaskRepo;
     }
 
     public Task getTaskFromId(int id){
@@ -47,6 +49,7 @@ public class TaskRepo {
         return jdbcTemplate.query(sql, new TaskRowMapper(), projectId);
     }
 
+    // oprette task. id sættes automatisk af databasen
     public void createTask(Task task, int subProjectId){
         String sql = """
                 INSERT INTO task (name, start_date, end_date, description, subproject_id)
@@ -58,8 +61,37 @@ public class TaskRepo {
                 task.getName(),
                 task.getStartDate(),
                 task.getEndDate(),
-                task.getDesc(),
+                task.getDescription(),
                 subProjectId);
+    }
+
+    // Sætter alle parametre (pånær id'er) i task til værdier modtaget
+    public void editTask(Task task){
+        String sql = """
+                UPDATE task
+                SET name = ?,
+                description = ?,
+                start_date = ?,
+                end_date = ?
+                WHERE id = ?
+                """;
+
+        jdbcTemplate.update(sql,
+                task.getName(),
+                task.getDescription(),
+                task.getStartDate(),
+                task.getEndDate(),
+                task.getId());
+    }
+
+    // Tager imod en task of sletter den
+    public void deleteTask(Task task){
+
+        // Sletter alle subtasks associeret med task
+        jdbcTemplate.update("DELETE FROM sub_task WHERE task_id = ?", task.getId());
+
+        // Sletter task
+        jdbcTemplate.update("DELETE FROM task WHERE id = ?", task.getId());
     }
 
 }

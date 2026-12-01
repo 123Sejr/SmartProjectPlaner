@@ -11,7 +11,7 @@
 <div class="createSubprojectBox" align="center">
     <h1>Oprettelse af nyt delprojekt</h1>
     <form method="post"
-          th:action="@{/{projectId}/saveSubproject(projectId=${projectId})}">
+          th:action="@{/{projectId}/save-subproject(projectId=${projectId})}">
         <label for="name">Navngiv delprojektet:</label>
         <input id="name" type="text" name="name" required>
         <br />
