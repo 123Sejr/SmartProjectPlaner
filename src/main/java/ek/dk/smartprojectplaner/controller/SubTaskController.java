@@ -1,6 +1,7 @@
 package ek.dk.smartprojectplaner.controller;
 
 import ek.dk.smartprojectplaner.model.SubTask;
+import ek.dk.smartprojectplaner.model.Task;
 import ek.dk.smartprojectplaner.service.SubTaskService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -33,5 +34,28 @@ public class SubTaskController {
         model.addAttribute("subTask", subTask);
         service.createSubTask(subTask, taskId);
         return "save-subtask";
+    }
+
+    //tilgås fra show-task.html
+    @GetMapping("/subtask/{subTaskId}/edit")
+    public String editSubTask(Model model, @PathVariable int subTaskId){
+        SubTask subTask = service.getSubTaskById(subTaskId);
+        model.addAttribute("subTask", subTask);
+        return "edit-subtask";
+    }
+
+    @PostMapping("/subtask/{subTaskId}/update")
+    public String updateSubTask(Model model, @ModelAttribute SubTask subTask){
+        service.editSubTask(subTask);
+        model.addAttribute("subTask", subTask);
+        return "update-subtask";
+    }
+
+    @PostMapping("subtask/{subTaskId}/delete")
+    public String deleteTask(Model model, @PathVariable int subTaskId){
+        SubTask subTask = service.getSubTaskById(subTaskId);
+        model.addAttribute("subTask", subTask);
+        service.deleteTask(subTask);
+        return "delete-subtask";
     }
 }

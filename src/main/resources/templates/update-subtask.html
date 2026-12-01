@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <meta http-equiv="refresh" content="5 ; http://localhost:8080/1/show-project"> <!--Dette skal være til en anden side-->
+    <title>Opdateret!</title>
+</head>
+<body>
+<main>
+    <div>
+        <span th:text="${subTask.name}"></span>
+        <span> blev opdateret!</span>
+    </div>
+    <p>Du vil blive ført tilbage til oversigt om få sekunder...</p>
+</main>
+</body>
+</html>

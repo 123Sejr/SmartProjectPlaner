@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <title th:text="${subTask.name}"></title>
+</head>
+<body>
+<main>
+    <form method="post" th:action="@{/subtask/{subTaskId}/update(subTaskId=${subTask.id})}">
+        <h1 th:text="${subTask.name}"></h1>
+        <label for="id"></label>
+        <input id="id" type="number" name="id" th:value="${subTask.id}" hidden>
+        <div class="flex-container">
+            <label for="name">Titel</label>
+            <input id="name" type="text" name="name" th:value="${subTask.name}" required>
+            <label for="description">Beskrivelse</label>
+            <textarea id="description" name="description" rows="5" cols="25"
+                      th:value="${subTask.description}" th:text="${subTask.description}"></textarea>
+            <label for="startDate">Start Dato</label>
+            <input id="startDate" type="date" name="startDate" th:value="${subTask.startDate}">
+            <label for="endDate">Slut Dato</label>
+            <input id="endDate" type="date" name="endDate" th:value="${subTask.endDate}">
+        </div>
+        <label for="taskId"></label>
+        <input id="taskId" type="number" name="taskId" th:value="${subTask.taskId}" hidden>
+        <label for="submit"></label>
+        <button id="submit" type="submit">Gem ændringer</button>
+    </form>
+</main>
+</body>
+</html>
