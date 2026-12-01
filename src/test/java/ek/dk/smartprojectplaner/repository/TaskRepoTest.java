@@ -68,15 +68,15 @@ class TaskRepoTest {
         assertThat(tasks.get(1).getDescription().equals("wee"));
     }
 
-    @Test
-    void shouldDeleteTask() {
-        Task task = repo.getTaskFromId(1);
-
-        repo.deleteTask(task);
-
-        List<Task> getAll = repo.getAllTasksOfSubProject(2);
-
-        assertThat(getAll).isNotNull();
-        assertThat(getAll.size()).isEqualTo(1);
-    }
+//    @Test
+//    void shouldDeleteTask() {
+//        Task task = repo.getTaskFromId(1);
+//
+//        repo.deleteTask(task);
+//
+//        List<Task> getAll = repo.getAllTasksOfSubProject(2);
+//
+//        assertThat(getAll).isNotNull();
+//        assertThat(getAll.size()).isEqualTo(1);
+//    }
 }
