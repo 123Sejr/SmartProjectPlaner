@@ -70,7 +70,7 @@ public class Project {
         return postProducerId;
     }
 
-    public void setPostProducer(int postProducerId) {
+    public void setPostProducerId(int postProducerId) {
         this.postProducerId = postProducerId;
     }
 

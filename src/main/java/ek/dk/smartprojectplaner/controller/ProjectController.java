@@ -31,7 +31,7 @@ public class ProjectController {
     }
 
     @PostMapping("/create-project")
-    public String createProject(Project project) {
+    public String createProject(@ModelAttribute("project") Project project) {
         service.createProject(project);
         return "redirect:/create-project-success";
     }
