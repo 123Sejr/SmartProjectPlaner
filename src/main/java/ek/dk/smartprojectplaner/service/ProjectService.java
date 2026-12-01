@@ -41,11 +41,19 @@ public class ProjectService {
     }
 
     public void editProject(Project project) {
-        repo.editProject(project);
+        try {
+            repo.editProject(project);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Projekt ikke fundet");
+        }
     }
 
     public void deleteProject(int id) {
-        repo.deleteProject(id);
+        try {
+            repo.deleteProject(id);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Projekt ikke fundet.");
+        }
     }
 
     public List<Project> getAllProjects() {

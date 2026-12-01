@@ -62,4 +62,16 @@ class ProjectRepoTest {
         assertThat(getAll.get(1).getName()).isEqualTo("Kort film");
     }
 
+    //Lige nu failer den test fordi der ikke eksisterer en delete subproject methode endnu
+    @Test
+    void shouldDeleteProject() {
+        List<Project> getAll = repo.getAllProjects();
+
+        repo.deleteProject(getAll.get(0).getId());
+
+        List<Project> getAll2 = repo.getAllProjects();
+
+        assertThat(getAll2.size()).isEqualTo(1);
+    }
+
 }
