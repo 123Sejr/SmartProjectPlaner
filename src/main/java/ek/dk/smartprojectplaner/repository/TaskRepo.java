@@ -12,9 +12,11 @@ import java.util.List;
 @Repository
 public class TaskRepo {
     private final JdbcTemplate jdbcTemplate;
+    private final SubTaskRepo subTaskRepo;
 
-    public TaskRepo(JdbcTemplate jdbcTemplate){
+    public TaskRepo(JdbcTemplate jdbcTemplate, SubTaskRepo subTaskRepo){
         this.jdbcTemplate = jdbcTemplate;
+        this.subTaskRepo = subTaskRepo;
     }
 
     public Task getTaskFromId(int id){
@@ -84,6 +86,11 @@ public class TaskRepo {
 
     // Tager imod en task of sletter den
     public void deleteTask(Task task){
+
+        // Sletter alle subtasks associeret med task
+        jdbcTemplate.update("DELETE FROM sub_task WHERE task_id = ?", task.getId());
+
+        // Sletter task
         jdbcTemplate.update("DELETE FROM task WHERE id = ?", task.getId());
     }
 
