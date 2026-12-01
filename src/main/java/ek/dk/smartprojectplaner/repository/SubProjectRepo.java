@@ -82,6 +82,7 @@ public class SubProjectRepo {
         List<Task> allTasks = getAllTaskFromSubProject(subprojectId);
 
         if(subProject != null) {
+            //Går igennem alle de opgaver der er tilknyttet delprojektet og sletter deres delopgaver
             for(Task task : allTasks) {
                 jdbcTemplate.update("DELETE FROM sub_task WHERE task_id = ?", task.getId());
             }
