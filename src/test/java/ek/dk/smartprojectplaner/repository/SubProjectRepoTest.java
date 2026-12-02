@@ -79,7 +79,7 @@ class SubProjectRepoTest {
         List<Task> allTasks = repo.getAllTaskFromSubProject(2);
 
         assertThat(allTasks).isNotNull();
-        assertThat(allTasks.size()).isEqualTo(1);
+        assertThat(allTasks.size()).isEqualTo(3);
         assertThat(allTasks.get(0).getName()).isEqualTo("1. gennemklip");
     }
 

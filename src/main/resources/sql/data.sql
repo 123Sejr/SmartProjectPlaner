@@ -51,15 +51,14 @@ VALUES (1, 'Dan', 'Klipper'),
        (8, 'Rune', 'Colorist');
 
 
-INSERT INTO staff (person_id, project_id)
-VALUES (1, 1),
-       (5, 1),
-       (8, 1),
-       (4, 2),
-       (2, 2),
-       (3, 3),
-       (7, 3),
-       (5, 3);
+INSERT INTO staff (person_id, project_id, work_hours, weeks_hired)
+VALUES (1, 1, 37, 4),
+       (5, 1, 37,4),
+       (4, 2, 20, 10),
+       (2, 2, 16, 10),
+       (3, 3, 37, 14),
+       (7, 3, 37, 20),
+       (5, 3, 37, 20);
 
 INSERT INTO task_assignee (person_id, task_id)
 VALUES (1, 1),
