@@ -9,6 +9,7 @@ public class Project {
     private String desc;
     private LocalDate startDate;
     private LocalDate endDate;
+    private float rawMaterial;
     private int postProducerId;
 
     public Project() {
@@ -16,12 +17,13 @@ public class Project {
     }
 
 
-    public Project(int id, String name, String desc, LocalDate startDate, LocalDate endDate, int postProducerId) {
+    public Project(int id, String name, String desc, LocalDate startDate, LocalDate endDate, float rawMaterial, int postProducerId) {
         this.id = id;
         this.name = name;
         this.desc = desc;
         this.startDate = startDate;
         this.endDate = endDate;
+        this.rawMaterial = rawMaterial;
         this.postProducerId = postProducerId;
     }
 
@@ -64,6 +66,14 @@ public class Project {
 
     public void setEndDate(LocalDate endDate) {
         this.endDate = endDate;
+    }
+
+    public float getRawMaterial(){
+        return this.rawMaterial;
+    }
+
+    public void setRawMaterial(float rawMaterial){
+        this.rawMaterial = rawMaterial;
     }
 
     public int getPostProducerId() {

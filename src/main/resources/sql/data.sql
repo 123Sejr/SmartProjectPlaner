@@ -1,10 +1,15 @@
 INSERT INTO app_user (id, name, is_admin, password_hash)
 VALUES (1,'Jakob', true, 123456),
-       (2, 'Post Producer', false, 654321);
+       (2, 'Stine', false, 654321),
+       (3, 'Clara', false, 654321),
+       (4, 'Ilena', false, 654321);
 
 
-INSERT INTO project (id, name, start_date, end_date, description, post_producer)
-VALUES (1,'Reklame', '2027-01-20', '2027-06-01', 'Dette er en detaljeret beskrivelse af projektet.', 2);
+    INSERT INTO project (id, name, start_date, end_date, description, raw_material, post_producer)
+VALUES (1,'Kagemix Reklame', '2026-12-01', '2027-06-01', 'En hjertevarm reklame for kagemix.', 15, 2),
+       (2,'1. Dan', '2027-04-05', '2027-09-11', 'En kortfilm om Dans rejse til 1. dan graden i karate.',0, 3),
+       (3,'Agent 67', '2027-11-28', '2028-10-12', 'Børnefilm om den uheldige agent 67 og hans eventyr.', 0, 2),
+       (4,'Hoplittens rejse', '2028-11-02', '2029-02-04', 'Spillefilm om en hoplits rejse til Troja..', 0, 4);
 
 
 INSERT INTO sub_project (id, name, start_date, end_date, description, project_id)
@@ -27,5 +32,5 @@ INSERT INTO person (id, name, role)
 VALUES (1,'Dan', 'Klipper');
 
 
-INSERT INTO staff (person_id, task_id)
+INSERT INTO staff (person_id, staff.project_id)
 VALUES (1, 1);

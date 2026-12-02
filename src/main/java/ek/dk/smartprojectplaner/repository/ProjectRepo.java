@@ -22,8 +22,8 @@ public class ProjectRepo {
 
     public void createProject(Project project) {
         String sql = """
-                INSERT INTO project (name, start_date, end_date, description, post_producer)
-                VALUES (?, ?, ?, ?, ?)""";
+                INSERT INTO project (name, start_date, end_date, description, raw_material, post_producer)
+                VALUES (?, ?, ?, ?, ?, ?)""";
 
         jdbcTemplate.update(
                 sql,
@@ -31,6 +31,7 @@ public class ProjectRepo {
                 project.getStartDate(),
                 project.getEndDate(),
                 project.getDesc(),
+                project.getRawMaterial(),
                 project.getPostProducerId()
         );
 
