@@ -10,19 +10,21 @@ public class Project {
     private LocalDate startDate;
     private LocalDate endDate;
     private int postProducerId;
+    private float rawMaterial;
 
     public Project() {
 
     }
 
 
-    public Project(int id, String name, String desc, LocalDate startDate, LocalDate endDate, int postProducerId) {
+    public Project(int id, String name, String desc, LocalDate startDate, LocalDate endDate, int postProducerId, float rawMaterial) {
         this.id = id;
         this.name = name;
         this.desc = desc;
         this.startDate = startDate;
         this.endDate = endDate;
         this.postProducerId = postProducerId;
+        this.rawMaterial = rawMaterial;
     }
 
 
@@ -74,6 +76,13 @@ public class Project {
         this.postProducerId = postProducerId;
     }
 
+    public float getRawMaterial() {
+        return rawMaterial;
+    }
+
+    public void setRawMaterial(float rawMaterial) {
+        this.rawMaterial = rawMaterial;
+    }
 
     @Override
     public String toString() {
@@ -83,7 +92,8 @@ public class Project {
                 ", desc='" + desc + '\'' +
                 ", startDate=" + startDate +
                 ", endDate=" + endDate +
-                ", postProducer='" + postProducerId + '\'' +
+                ", postProducerId=" + postProducerId +
+                ", rawMaterial=" + rawMaterial +
                 '}';
     }
 }
