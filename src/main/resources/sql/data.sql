@@ -16,7 +16,9 @@ VALUES (1, 'Optagelser', '2027-02-01', '2027-02-07', 'Dette er en beskrivelse af
 
 
 INSERT INTO task (id, name, start_date, end_date, description, subproject_id)
-VALUES (1,'1. gennemklip', '2027-02-08',  '2027-02-14', 'Dette er første gennemklip', 2);
+VALUES (1,'1. gennemklip', '2027-02-08',  '2027-02-14', 'Dette er første gennemklip', 2),
+       (2,'2. gennemklip', '2027-02-15',  '2027-02-28', 'Dette er anden gennemklip', 2),
+       (3,'Første dag med optagelser', '2027-01-08',  '2027-02-05', 'Så skal der optages!', 1);
 
 
 INSERT INTO sub_task (name, start_date, end_date, description, task_id)

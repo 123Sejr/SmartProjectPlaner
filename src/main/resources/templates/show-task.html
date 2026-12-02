@@ -17,6 +17,9 @@
     <div>
         <a th:href="@{/task/{taskId}/edit(taskId=${task.id})}">Redigér opgave</a>
     </div>
+    <div>
+        <a th:href="@{/{taskId}/create-subtask(taskId=${task.id})}">Opret ny delopgave</a>
+    </div>
     <form th:action="@{/task/{taskId}/delete(taskId=${task.id})}" method="post">
         <button class="delete-button" type="submit">Slet opgave</button>
     </form>
