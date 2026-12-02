@@ -68,7 +68,7 @@ public class ProjectController {
         return "delete-project-success";
     }
 
-    @GetMapping("/show-all-projects")
+    @GetMapping("/")
     public String getAllProjects(Model model) {
         List<Project> projects = service.getAllProjects();
         model.addAttribute("projects", projects);
