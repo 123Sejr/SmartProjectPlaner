@@ -39,7 +39,7 @@ public class ProjectController {
         model.addAttribute("subprojects", subProjectService.getAllSubProjectsByProjectId(id));
         model.addAttribute("tasks", taskService.getAllTasksOfProject(id));
         float totalWorkHours = 600; // skal kalde en metode der lægger workHours * weeksHired for alle staff sammen
-        model.addAttribute(totalWorkHours);
+        model.addAttribute("totalWorkHours", totalWorkHours);
         boolean feasible = true; // skal kalde på metode der sammenligner rawmMterial med totalWorkHours (workHours * weeksHired)
         model.addAttribute("feasible", feasible);
         return "project-dashboard";
