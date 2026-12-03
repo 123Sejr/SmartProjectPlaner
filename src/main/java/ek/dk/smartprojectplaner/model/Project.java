@@ -9,22 +9,22 @@ public class Project {
     private String desc;
     private LocalDate startDate;
     private LocalDate endDate;
-    private int postProducerId;
     private float rawMaterial;
+    private int postProducerId;
 
     public Project() {
 
     }
 
 
-    public Project(int id, String name, String desc, LocalDate startDate, LocalDate endDate, int postProducerId, float rawMaterial) {
+    public Project(int id, String name, String desc, LocalDate startDate, LocalDate endDate, float rawMaterial, int postProducerId) {
         this.id = id;
         this.name = name;
         this.desc = desc;
         this.startDate = startDate;
         this.endDate = endDate;
-        this.postProducerId = postProducerId;
         this.rawMaterial = rawMaterial;
+        this.postProducerId = postProducerId;
     }
 
 

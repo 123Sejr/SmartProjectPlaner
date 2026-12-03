@@ -55,6 +55,19 @@ public class ProjectController {
         return "edit-project-success";
     }
 
+    @GetMapping("{id}/update-raw-material")
+    public String updateRawMaterial(@PathVariable int id, Model model) {
+        Project project = service.getProjectById(id);
+        model.addAttribute("project", project);
+        return "update-raw-material";
+    }
+
+    @PostMapping("{id}/update-raw-material")
+    public String updateRawMaterial(@ModelAttribute("project") Project project) {
+        service.updateRawMaterial(project);
+        return "update-raw-material-success";
+    }
+
 
     @GetMapping("{id}/show-project")
     public String getProjectById(@PathVariable int id, Model model) {

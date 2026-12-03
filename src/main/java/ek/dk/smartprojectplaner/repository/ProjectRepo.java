@@ -22,8 +22,8 @@ public class ProjectRepo {
 
     public void createProject(Project project) {
         String sql = """
-                INSERT INTO project (name, start_date, end_date, description, post_producer)
-                VALUES (?, ?, ?, ?, ?)""";
+                INSERT INTO project (name, start_date, end_date, description, raw_material, post_producer)
+                VALUES (?, ?, ?, ?, ?, ?)""";
 
         jdbcTemplate.update(
                 sql,
@@ -31,6 +31,7 @@ public class ProjectRepo {
                 project.getStartDate(),
                 project.getEndDate(),
                 project.getDesc(),
+                project.getRawMaterial(),
                 project.getPostProducerId()
         );
 
@@ -42,6 +43,8 @@ public class ProjectRepo {
         return jdbcTemplate.queryForObject(sql, rowMapper, id);
 
     }
+
+
 
     public void editProject(Project project) {
         String sql = """
@@ -64,6 +67,20 @@ public class ProjectRepo {
 
         );
 
+    }
+
+    public void updateRawMaterial(Project project) {
+        String sql = """
+                UPDATE project
+                SET raw_material = raw_material + ?
+                WHERE id = ?""";
+
+        jdbcTemplate.update(
+                sql,
+                project.getRawMaterial(),
+                project.getId()
+
+        );
     }
 
     public void deleteProject(int id) {

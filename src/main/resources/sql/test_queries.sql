@@ -1,1 +1,2 @@
-SELECT * FROM sub_project;
+SELECT * FROM project
+WHERE id = 1;

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Opdater råmateriale</title>
+</head>
+<body>
+
+
+
+<div class="box" align="center">
+    <h1 th:text="${project.name}"></h1>
+    <form method="post"
+          th:action="@{/{id}/update-raw-material(id=${project.id})}">
+        <label for="id"></label>
+        <input id="id" type="number" name="id" th:value="${project.id}" hidden>
+        <label for="raw_material">Indtast de antal timers råmateriale der skal tilføjes til projektet:</label>
+        <input id="raw_material" type="number" name="raw_material" required>
+
+        <label for="submit"></label>
+        <button id="submit" type="submit">Opdater</button>
+    </form>
+</div>
+
+</body>
+</html>
