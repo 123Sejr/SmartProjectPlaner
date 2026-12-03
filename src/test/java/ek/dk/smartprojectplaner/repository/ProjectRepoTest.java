@@ -30,7 +30,7 @@ class ProjectRepoTest {
                 "Dette er den fedeste film ever",
                 LocalDate.of(2027,2,1),
                 LocalDate.of(2027,2,7),
-                10,
+                Float.valueOf("10"),
                 1);
         repo.createProject(project);
 
@@ -39,6 +39,7 @@ class ProjectRepoTest {
         assertThat(project.getId()).isEqualTo(3);
         assertThat(project.getStartDate()).isEqualTo(LocalDate.of(2027,2,1));
         assertThat(project.getEndDate()).isEqualTo(LocalDate.of(2027,2,7));
+        assertThat(project.getRawMaterial()).isEqualTo(Float.valueOf("10"));
         assertThat(project.getPostProducerId()).isEqualTo(1);
     }
 

@@ -48,9 +48,9 @@ public class ProjectService {
         }
     }
 
-    public void updateRawMaterial(Project project) {
+    public void updateRawMaterial(Project project, Float addedMaterial) {
         try {
-            repo.updateRawMaterial(project);
+            repo.updateRawMaterial(project, addedMaterial);
         } catch (EmptyResultDataAccessException e) {
             throw new NotFoundException("Projekt ikke fundet");
         }

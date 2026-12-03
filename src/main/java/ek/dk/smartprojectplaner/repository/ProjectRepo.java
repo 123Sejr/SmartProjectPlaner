@@ -69,7 +69,7 @@ public class ProjectRepo {
 
     }
 
-    public void updateRawMaterial(Project project) {
+    public void updateRawMaterial(Project project, Float addedMaterial) {
         String sql = """
                 UPDATE project
                 SET raw_material = raw_material + ?
@@ -77,9 +77,8 @@ public class ProjectRepo {
 
         jdbcTemplate.update(
                 sql,
-                project.getRawMaterial(),
+                addedMaterial,
                 project.getId()
-
         );
     }
 
