@@ -2,14 +2,6 @@ DROP DATABASE IF EXISTS smart_project_planner;
 CREATE DATABASE smart_project_planner;
 USE smart_project_planner;
 
-DROP TABLE IF EXISTS app_user;
-DROP TABLE IF EXISTS project;
-DROP TABLE IF EXISTS sub_project;
-DROP TABLE IF EXISTS task;
-DROP TABLE IF EXISTS sub_task;
-DROP TABLE IF EXISTS person;
-DROP TABLE IF EXISTS staff;
-
 CREATE TABLE IF NOT EXISTS app_user
 (
     id INT AUTO_INCREMENT PRIMARY KEY,

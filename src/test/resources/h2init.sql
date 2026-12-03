@@ -1,3 +1,4 @@
+-- pga foreign keys skal tabeller droppes i omvendt rækkefølge af oprettelse
 DROP TABLE IF EXISTS subtask_assignee;
 DROP TABLE IF EXISTS task_assignee;
 DROP TABLE IF EXISTS staff;
