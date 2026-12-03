@@ -29,6 +29,7 @@ public class TaskController {
         model.addAttribute(task);
         List<SubTask> subTasks = subTaskService.getAllSubTasksByTaskId(taskId);
         model.addAttribute("subTasks", subTasks);
+        model.addAttribute("assignee", service.getAssignee(taskId));
         return "show-task";
     }
 
