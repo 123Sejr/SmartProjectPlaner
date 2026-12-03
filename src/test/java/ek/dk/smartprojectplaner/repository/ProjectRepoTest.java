@@ -76,4 +76,14 @@ class ProjectRepoTest {
         assertThat(getAll2.size()).isEqualTo(1);
     }
 
+    @Test
+    void shouldUpdateRawMaterial() {
+        Project project = repo.getProjectById(1);
+        assertThat(project.getRawMaterial().equals(10F));
+
+        repo.updateRawMaterial(project, 5F);
+
+        assertThat(project.getRawMaterial().equals(15F));
+    }
+
 }
