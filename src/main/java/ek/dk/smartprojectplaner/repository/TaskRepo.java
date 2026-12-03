@@ -97,14 +97,17 @@ public class TaskRepo {
 
 
     //Henter de personer der er assigned til en bestemt task/opgave
-    public List<Person> getAssignee() {
+    public List<Person> getAssignee(int taskId) {
         String sql = """
-                SELECT person.id, person.name, role
-                FROM person
+                SELECT person.id, person.name, person.role, task.name, task.id
+                FROM task_assignee
+                JOIN person
+                ON task_assignee.person_id = person.id
                 JOIN task
-                ON ##Hvad skal de joine på?
+                ON task_assignee.task_id = task.id
+                WHERE task_id = ?
                 """;
-        return jdbcTemplate.query(sql, new PersonRowMapper());
+        return jdbcTemplate.query(sql, new PersonRowMapper(), taskId);
     }
 
 }
