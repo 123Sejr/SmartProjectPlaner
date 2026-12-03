@@ -26,8 +26,9 @@ CREATE TABLE IF NOT EXISTS project
     start_date DATE,
     end_date DATE,
     description TEXT(1000),
+    raw_material FLOAT,
     post_producer INT,
-    FOREIGN KEY(post_producer) REFERENCES app_user(id) #Hvis is_admin er false?
+    FOREIGN KEY(post_producer) REFERENCES app_user(id)
 );
 
 CREATE TABLE IF NOT EXISTS sub_project
@@ -74,8 +75,28 @@ CREATE TABLE IF NOT EXISTS person
 CREATE TABLE IF NOT EXISTS staff
 (
     person_id INT,
+    project_id INT,
+    work_hours FLOAT,
+    weeks_hired FLOAT,
+    PRIMARY KEY (person_id, project_id),
+    FOREIGN KEY (person_id) REFERENCES person(id),
+    FOREIGN KEY (project_id) REFERENCES project(id)
+);
+
+CREATE TABLE IF NOT EXISTS  task_assignee
+(
+    person_id INT,
     task_id INT,
     PRIMARY KEY (person_id, task_id),
     FOREIGN KEY (person_id) REFERENCES person(id),
     FOREIGN KEY (task_id) REFERENCES task(id)
+);
+
+CREATE TABLE IF NOT EXISTS  subtask_assignee
+(
+    person_id INT,
+    subtask_id INT,
+    PRIMARY KEY (person_id, subtask_id),
+    FOREIGN KEY (person_id) REFERENCES person(id),
+    FOREIGN KEY (subtask_id) REFERENCES sub_task(id)
 );

@@ -19,6 +19,7 @@ public class ProjectRowMapper implements RowMapper<Project> {
                 rs.getString("description"),
                 rs.getDate("start_date").toLocalDate(),
                 rs.getDate("end_date").toLocalDate(),
+                rs.getFloat("raw_material"),
                 rs.getInt("post_producer"));
     }
 }

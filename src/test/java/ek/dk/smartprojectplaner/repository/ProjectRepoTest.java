@@ -30,6 +30,7 @@ class ProjectRepoTest {
                 "Dette er den fedeste film ever",
                 LocalDate.of(2027,2,1),
                 LocalDate.of(2027,2,7),
+                10,
                 1);
         repo.createProject(project);
 
