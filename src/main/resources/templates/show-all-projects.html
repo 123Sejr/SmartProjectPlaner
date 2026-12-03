@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <link rel="stylesheet" th:href="@{/show-all-projects-style.css}">
+    <title>Projects</title>
+</head>
+<body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<main>
+
+    <div class="dashboard-header">
+        <h2>Projekt oversigt dashboard</h2>
+        <a class="create-button" th:href="@{/create-project}">
+            Opret nyt projekt
+        </a>
+    </div>
+    <div class="wrapper">
+        <div class="box" th:each="project : ${projects}">
+            <h3 th:text="${project.name}"></h3>
+            <p>
+                <span>Start:</span>
+                <span th:text="${project.startDate}"></span>
+            </p>
+
+            <p>
+                <span>Slut:</span>
+                <span th:text="${project.endDate}"></span>
+            </p>
+
+            <a th:href="@{/{id}/show-project(id=${project.id})}">
+                View project
+            </a>
+        </div>
+    </div>
+
+
+
+</main>
+
+</body>
+</html>

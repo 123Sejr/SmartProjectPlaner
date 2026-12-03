@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <title>Vis opgave</title>
+</head>
+<body>
+<main>
+    <h2 th:text="${task.name}"></h2>
+    <div class="dates">
+        <span th:text="${task.startDate}"></span>
+        <span> til </span>
+        <span th:text="${task.endDate}"></span>
+    </div>
+    <p th:text="${task.description}"></p>
+    <div>
+        <a th:href="@{/task/{taskId}/edit(taskId=${task.id})}">Redigér opgave</a>
+    </div>
+    <div>
+        <a th:href="@{/{taskId}/create-subtask(taskId=${task.id})}">Opret ny delopgave</a>
+    </div>
+    <form th:action="@{/task/{taskId}/delete(taskId=${task.id})}" method="post">
+        <button class="delete-button" type="submit">Slet opgave</button>
+    </form>
+    <div class="subtask-container">
+        <p th:if="${#lists.isEmpty(subTasks)}">
+            <span>Der er ingen delopgaver knyttet til denne opgave.</span>
+        </p>
+        <div th:each="subTask : ${subTasks}">
+            <div>
+                <p th:text="${subTask.name}"></p>
+                <p th:text="${subTask.description}"></p>
+                <div class="dates">
+                    <span th:text="${task.startDate}"></span>
+                    <span> til </span>
+                    <span th:text="${task.endDate}"></span>
+                </div>
+            </div>
+            <div>
+                <a th:href="@{/subtask/{subTaskId}/edit(subTaskId=${subTask.id})}">Redigér delopgave</a>
+            </div>
+            <form th:action="@{/subtask/{subTaskId}/delete(subTaskId=${subTask.id})}" method="post">
+                <button class="delete-button" type="submit">Slet delopgave</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>
