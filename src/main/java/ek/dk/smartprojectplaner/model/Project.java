@@ -68,6 +68,14 @@ public class Project {
         this.endDate = endDate;
     }
 
+    public float getRawMaterial(){
+        return this.rawMaterial;
+    }
+
+    public void setRawMaterial(float rawMaterial){
+        this.rawMaterial = rawMaterial;
+    }
+
     public int getPostProducerId() {
         return postProducerId;
     }

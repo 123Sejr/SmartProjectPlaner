@@ -11,6 +11,7 @@ VALUES (1, 'Kagemix Reklame', '2026-12-01', '2027-01-12', 'En hjertevarm reklame
        (3, 'Agent 67', '2027-06-28', '2028-10-12', 'Børnefilm om den uheldige agent 67 og hans eventyr.', 0, 2),
        (4, 'Hoplittens rejse', '2028-06-02', '2029-02-04', 'Spillefilm om en hoplits rejse til Troja.', 0, 4);
 
+
 INSERT INTO sub_project (id, name, start_date, end_date, description, project_id)
 VALUES (1, 'Optagelser', '2026-12-01', '2026-12-21', 'Optagelser i december.', 1),
        (2, 'Klip', '2026-12-08', '2027-01-02', 'Hyggeligt, low-key vibe.', 1),
@@ -28,6 +29,7 @@ VALUES (1, 'Optagelser', '2026-12-01', '2026-12-21', 'Optagelser i december.', 1
        (14, 'Color grading', '2029-01-13', '2029-02-01', 'Beskrivelse af Color grading perioden', 3),
        (15, 'Klip', '2028-06-22', '2029-01-29', '', 3);
 
+
 INSERT INTO task (id, name, start_date, end_date, description, subproject_id)
 VALUES (1, '1. gennemklip', '2026-12-08', '2027-01-14', 'Dette er første gennemklip', 2),
        (2, 'Klip car chase sekvens', '2027-07-08', '2027-09-12', 'Vigtigt at bilmærket er tydeligt pga sponsorship deal', 10),
@@ -36,6 +38,7 @@ VALUES (1, '1. gennemklip', '2026-12-08', '2027-01-14', 'Dette er første gennem
 
 INSERT INTO sub_task (name, start_date, end_date, description, task_id)
 VALUES ('Delopgave til første gennemklip', '2026-12-08', '2027-01-14', 'Beskrivelse af delopgave', 1);
+
 
 INSERT INTO person (id, name, role)
 VALUES (1, 'Dan', 'Klipper'),
@@ -46,6 +49,7 @@ VALUES (1, 'Dan', 'Klipper'),
        (6, 'Vibeke', 'VFX artist'),
        (7, 'Findus', 'Klipper'),
        (8, 'Rune', 'Colorist');
+
 
 INSERT INTO staff (person_id, project_id, work_hours, weeks_hired)
 VALUES (1, 1, 37, 4),

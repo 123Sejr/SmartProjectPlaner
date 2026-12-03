@@ -16,11 +16,15 @@
         <span th:text="${subProject.endDate}"></span>
     </div>
     <p th:text="${subProject.description}"></p>
-    <a th:href="@{/edit-subproject/{subprojectId}(subprojectId=${subProject.id})}">Rediger delprojekt</a>
-    <br />
-    <a th:href="@{/delete-subproject/{subprojectId}(subprojectId=${subProject.id})}">Slet delprojekt</a>
-    <br />
-    <!--<a th:href="@{}">Tilbage</a>-->
+    <div>
+        <a th:href="@{/edit-subproject/{subprojectId}(subprojectId=${subProject.id})}">Rediger delprojekt</a>
+    </div>
+    <!--<div>
+        <a th:href="@{/{id}/project-dashboard(id=${subProject.projectId})}">Tilbage</a>
+    </div>-->
+    <form th:action="@{/delete-subproject/{subprojectId}(subprojectId=${subProject.id})}" method="post">
+        <button class="delete-button" type="submit">Slet delprojekt</button>
+    </form>
 </main>
 </body>
 </html>

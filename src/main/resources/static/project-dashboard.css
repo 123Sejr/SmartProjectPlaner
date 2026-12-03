@@ -1,0 +1,11 @@
+.subproject-box {
+    background-color: gray;
+    border-radius: 5px;
+}
+
+.task-box {
+    background-color: lightgray;
+    border-radius: 5px;
+    margin-left: 15px;
+    margin-right: 55em;
+}

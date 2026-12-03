@@ -2,8 +2,12 @@ package ek.dk.smartprojectplaner.controller;
 
 import ek.dk.smartprojectplaner.model.AppUser;
 import ek.dk.smartprojectplaner.model.Project;
+import ek.dk.smartprojectplaner.model.SubProject;
+import ek.dk.smartprojectplaner.model.Task;
 import ek.dk.smartprojectplaner.service.AppUserService;
 import ek.dk.smartprojectplaner.service.ProjectService;
+import ek.dk.smartprojectplaner.service.SubProjectService;
+import ek.dk.smartprojectplaner.service.TaskService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,10 +21,25 @@ import java.util.List;
 public class ProjectController {
     private final ProjectService service;
     private final AppUserService appUserService;
+    private final SubProjectService subProjectService;
+    private final TaskService taskService;
 
-    public ProjectController(ProjectService service, AppUserService appUserService) {
+    public ProjectController(ProjectService service, AppUserService appUserService, SubProjectService subProjectService,
+                             TaskService taskService) {
         this.service = service;
         this.appUserService = appUserService;
+        this.subProjectService = subProjectService;
+        this.taskService = taskService;
+
+    }
+
+    @GetMapping("/{id}/project-dashboard")
+    public String showProjectDashboard(@PathVariable int id, Model model) {
+        model.addAttribute("project", service.getProjectById(id));
+        model.addAttribute("subprojects", subProjectService.getAllSubProjectsByProjectId(id));
+        model.addAttribute("tasks", taskService.getAllTasksOfProject(id));
+
+        return "project-dashboard";
     }
 
     @GetMapping("/create-project")
@@ -81,7 +100,7 @@ public class ProjectController {
         return "delete-project-success";
     }
 
-    @GetMapping("/show-all-projects")
+    @GetMapping("/")
     public String getAllProjects(Model model) {
         List<Project> projects = service.getAllProjects();
         model.addAttribute("projects", projects);

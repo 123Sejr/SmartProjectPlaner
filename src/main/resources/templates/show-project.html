@@ -2,6 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
     <title>Projekt Dashboard</title>
 </head>
 <body>
@@ -16,10 +17,14 @@
 </div>
 <div>
     <form method="post" th:action="@{/{id}/delete-project(id=${project.id})}">
-        <button type="submit">Slet projektet</button>
+        <button class="delete-button" type="submit">Slet projektet</button>
     </form>
 </div>
-<a href="show-all-projects">Tilbage til projekter oversigt</a>
+<div>
+    <a class="create-button" th:href="@{/}">
+        Tilbage til projekter oversigt
+    </a>
+</div>
 
 </body>
 </html>
