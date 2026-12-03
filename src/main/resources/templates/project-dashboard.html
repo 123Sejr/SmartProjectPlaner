@@ -9,32 +9,49 @@
     <title>Projekt dashboard</title>
 </head>
 <body>
-
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
 <main>
     <h1 th:text="${project.name}"></h1>
-    <a th:href="@{/{projectId}/create-subproject(projectId=${project.id})}">Opret nyt delprojekt</a>
-
+    <div>
+        <h3>
+            <span>Nuværende råmateriale:</span>
+            <span th:text="${project.rawMaterial}"></span>
+        </h3>
+        <p>
+            <span>Med det nuværende råmateriale på</span>
+            <span th:text="${project.rawMaterial}"></span>
+            <span> timer, og et hold med sammenlagt </span>
+            <span th:text="${totalWorkHours}"></span>
+            <span> arbejdstimer,</span>
+            <span th:if="${feasible} == true"> kan I godt nå det.</span>
+            <span th:if="${feasible} == false"> får I svært ved at nå det.</span>
+        </p>
+    </div>
+    <div class="dashboard-header">
+        <h2>Delprojekter</h2>
+        <a class="create-button" th:href="@{/{projectId}/create-subproject(projectId=${project.id})}">Opret nyt delprojekt</a>
+    </div>
     <div class="subproject-container">
         <p th:if="${#lists.isEmpty(subprojects)}">
             <span>Der er ingen delprojekter knyttet til dette projekt.</span>
         </p>
         <div class="subproject-box" th:each="subproject : ${subprojects}">
-            <div>
-                <h2><a th:href="@{/subProject/{subProjectId}(subProjectId=${subproject.id})}">
-                    <p th:text="${subproject.name}"></p>
-                </a></h2>
-
-                <h3>Opgaver:</h3>
-                <a th:href="@{/{subProjectId}/create-task(subProjectId=${subproject.id})}">Opret ny opgave</a>
-                <div class="task-box" th:each="task : ${tasks}">
-                    <div>
-                        <span th:if="${task.subProjectId == subproject.id}">
-                            <h4><a th:href="@{/task/{taskId}(taskId=${task.id})}">
-                                <p th:text="${task.name}"></p>
-                            </a></h4>
-                            <p th:text="${task.description}"></p>
+            <div class="dashboard-header">
+                <a th:href="@{/subProject/{subProjectId}(subProjectId=${subproject.id})}">
+                    <h2 th:text="${subproject.name}"></h2>
+                </a>
+                <a class="create-button" th:href="@{/{subProjectId}/create-task(subProjectId=${subproject.id})}">Opret ny opgave</a>
+            </div>
+            <div class="task-box" th:each="task : ${tasks}">
+                <div th:if="${task.subProjectId == subproject.id}">
+                        <span>
+                            <a th:href="@{/task/{taskId}(taskId=${task.id})}">
+                                <h3 th:text="${task.name}"></h3>
+                            </a>
                         </span>
-                    </div>
+                    <p th:text="${task.description}"></p>
                 </div>
             </div>
         </div>
