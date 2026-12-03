@@ -15,10 +15,14 @@
 <main>
     <h1 th:text="${project.name}"></h1>
     <div>
-        <h3>
-            <span>Nuværende råmateriale:</span>
-            <span th:text="${project.rawMaterial}"></span>
-        </h3>
+        <div class="rawmaterial">
+            <h3>
+                <span>Nuværende råmateriale:</span>
+                <span th:text="${project.rawMaterial}"></span>
+                <span>timer</span>
+            </h3>
+            <a th:href="@{/{id}/update-raw-material(id=${project.id})}">Opdater råmateriale</a>
+        </div>
         <p>
             <span>Med det nuværende råmateriale på</span>
             <span th:text="${project.rawMaterial}"></span>
