@@ -69,6 +69,8 @@ public class ProjectRepo {
 
     }
 
+
+    //Opdatere antal timer af råmateriale for et bestemt projekt
     public void updateRawMaterial(Project project, Float addedMaterial) {
         String sql = """
                 UPDATE project
