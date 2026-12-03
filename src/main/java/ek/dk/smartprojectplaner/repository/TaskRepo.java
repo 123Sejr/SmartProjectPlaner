@@ -1,6 +1,7 @@
 package ek.dk.smartprojectplaner.repository;
 
 import ek.dk.smartprojectplaner.model.*;
+import ek.dk.smartprojectplaner.utility.PersonRowMapper;
 import ek.dk.smartprojectplaner.utility.TaskRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -92,6 +93,18 @@ public class TaskRepo {
 
         // Sletter task
         jdbcTemplate.update("DELETE FROM task WHERE id = ?", task.getId());
+    }
+
+
+    //Henter de personer der er assigned til en bestemt task/opgave
+    public List<Person> getAssignee() {
+        String sql = """
+                SELECT person.id, person.name, role
+                FROM person
+                JOIN task
+                ON ##Hvad skal de joine på?
+                """;
+        return jdbcTemplate.query(sql, new PersonRowMapper());
     }
 
 }
