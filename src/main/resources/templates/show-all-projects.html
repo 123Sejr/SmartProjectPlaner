@@ -2,6 +2,8 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <link rel="stylesheet" th:href="@{/show-all-projects-style.css}">
     <title>Projects</title>
 </head>
 <body>
@@ -9,34 +11,34 @@
     <h1>Smart Project Planer</h1>
 </header>
 <main>
-    <h2>Projekt oversigt dashboard</h2>
 
-    <table>
-        <thead>
-        <tr>
-            <th>Project name</th>
-            <th>Description</th>
-            <th>Start date</th>
-            <th>End date</th>
-            <th>Post producer ID</th>
-        </tr>
-        </thead>
+    <div class="dashboard-header">
+        <h2>Projekt oversigt dashboard</h2>
+        <a class="create-button" th:href="@{/create-project}">
+            Opret nyt projekt
+        </a>
+    </div>
+    <div class="wrapper">
+        <div class="box" th:each="project : ${projects}">
+            <h3 th:text="${project.name}"></h3>
+            <p>
+                <span>Start:</span>
+                <span th:text="${project.startDate}"></span>
+            </p>
 
-        <tbody>
-        <tr th:each="project : ${projects}">
-            <td>
-                <a th:href="@{/{id}/show-project(id=${project.id})}"
-                   th:text="${project.name}">
-                </a>
-            </td>
-            <td th:text="${project.desc}"></td>
-            <td th:text="${project.startDate}"></td>
-            <td th:text="${project.endDate}"></td>
-            <td th:text="${project.postProducerId}"></td>
-        </tr>
-        </tbody>
-    </table>
-    <a href="create-project">Opret nyt projekt</a>
+            <p>
+                <span>Slut:</span>
+                <span th:text="${project.endDate}"></span>
+            </p>
+
+            <a th:href="@{/{id}/show-project(id=${project.id})}">
+                View project
+            </a>
+        </div>
+    </div>
+
+
+
 </main>
 
 </body>
