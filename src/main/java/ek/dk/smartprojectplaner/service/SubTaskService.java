@@ -3,6 +3,7 @@ package ek.dk.smartprojectplaner.service;
 import ek.dk.smartprojectplaner.exception.DatabaseOperationException;
 import ek.dk.smartprojectplaner.exception.DuplicateIdException;
 import ek.dk.smartprojectplaner.exception.NotFoundException;
+import ek.dk.smartprojectplaner.model.Person;
 import ek.dk.smartprojectplaner.model.SubTask;
 import ek.dk.smartprojectplaner.model.Task;
 import ek.dk.smartprojectplaner.repository.SubTaskRepo;
@@ -60,6 +61,14 @@ public class SubTaskService {
             repo.deleteSubTask(subTask);
         } catch (EmptyResultDataAccessException e) {
             throw new NotFoundException("Delopgave ikke fundet.");
+        }
+    }
+
+    public List<Person> getAssignee(int subtaskId){
+        try {
+            return repo.getAssignee(subtaskId);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Ingen mennesker er tilknyttet opgaver.");
         }
     }
 }

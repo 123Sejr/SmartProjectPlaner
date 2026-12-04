@@ -1,7 +1,9 @@
 package ek.dk.smartprojectplaner.repository;
 
+import ek.dk.smartprojectplaner.model.Person;
 import ek.dk.smartprojectplaner.model.SubTask;
 import ek.dk.smartprojectplaner.model.Task;
+import ek.dk.smartprojectplaner.utility.PersonRowMapper;
 import ek.dk.smartprojectplaner.utility.SubTaskRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -75,5 +77,19 @@ public class SubTaskRepo {
     // Tager imod en subtask of sletter den
     public void deleteSubTask(SubTask subTask){
         jdbcTemplate.update("DELETE FROM sub_task WHERE id = ?", subTask.getId());
+    }
+
+    //Henter de personer der er assigned til en bestemt subtask/delopgave
+    public List<Person> getAssignee(int subtaskId) {
+        String sql = """
+                SELECT person.id, person.name, person.role, sub_task.name, sub_task.id
+                FROM subtask_assignee
+                JOIN person
+                ON subtask_assignee.person_id = person.id
+                JOIN sub_task
+                ON subtask_assignee.subtask_id = sub_task.id
+                WHERE sub_task.id = ?
+                """;
+        return jdbcTemplate.query(sql, new PersonRowMapper(), subtaskId);
     }
 }

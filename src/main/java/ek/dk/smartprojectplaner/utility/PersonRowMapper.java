@@ -14,9 +14,7 @@ public class PersonRowMapper implements RowMapper<Person> {
         return new Person(
                 rs.getInt("id"),
                 rs.getString("name"),
-                rs.getString("role"),
-                rs.getDouble("weeks_hired"),
-                rs.getDouble("work_hours")
+                rs.getString("role")
         );
 
     }
