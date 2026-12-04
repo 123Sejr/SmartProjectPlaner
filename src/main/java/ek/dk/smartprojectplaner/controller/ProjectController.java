@@ -7,7 +7,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Controller
 public class ProjectController {
@@ -34,10 +37,22 @@ public class ProjectController {
         model.addAttribute("tasks", taskService.getAllTasksOfProject(id));
         double totalWorkHours = calculator.calculateTotalWorkingHoursPerProject(id);
         model.addAttribute("totalWorkHours", totalWorkHours);
-        List<Staff> staffMembers = calculator.getAllStaffOnProjectById(id);
-        model.addAttribute("staffMembers", staffMembers);
-        boolean feasible = true; // skal kalde på metode der sammenligner rawmMterial med totalWorkHours (workHours * weeksHired)
-        model.addAttribute("feasible", feasible);
+
+        List<Staff> staffList = calculator.getAllStaffOnProjectById(id);
+        List<Map<String, Object>> staffData = new ArrayList<>();
+
+        for (Staff staff : staffList) {
+            Map<String, Object> data = new HashMap<>();
+            data.put("name", service.getPersonNameById(staff.getPerson_id()));
+            data.put("staff", staff);
+            data.put("workHours", staff.getTotalWorkHours());
+            data.put("requiredHours", calculator.calculateRequiredWorkingHoursPerPerson(staff));
+            data.put("remainingHours", calculator.calculateRemainingWorkingHours(staff));
+            staffData.add(data);
+        }
+
+        model.addAttribute("staffData", staffData);
+
         return "project-dashboard";
     }
 

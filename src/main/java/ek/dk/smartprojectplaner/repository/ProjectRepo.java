@@ -137,4 +137,13 @@ public class ProjectRepo {
         return jdbcTemplate.query(sql, staffRowMapper, projectId);
     }
 
-}
+    public String getPersonNameById(int id) {
+        String sql = """
+                SELECT name
+                FROM person
+                WHERE id = ?
+                """;
+
+        return jdbcTemplate.queryForObject(sql, String.class, id);
+    }
+    }

@@ -29,7 +29,7 @@ public class CalculatorTest {
     void shouldCalculateRequiredWorkingHoursPerPerson() {
         Staff staff = calculator.getStaffMemberByProject(1, 1);
 
-        double result = calculator.calculateRequiredWorkingHoursPerPerson(staff, 1);
+        double result = calculator.calculateRequiredWorkingHoursPerPerson(staff);
 
         assertEquals(40.0, result);
     }
@@ -38,7 +38,7 @@ public class CalculatorTest {
     void shouldCalculateRemainingWorkingHours() {
         Staff staff = calculator.getStaffMemberByProject(1, 1);
 
-        double result = calculator.calculateRemainingWorkingHours(staff, 1);
+        double result = calculator.calculateRemainingWorkingHours(staff);
 
         assertEquals(60.0, result);
     }

@@ -15,12 +15,12 @@ public class Calculator {
         this.repo = repo;
     }
 
-    // henter en person, der er medlem af et bestemt projects staff (et Staff object)
+    // henter en person, der er medlem af et bestemt projects staff (et Staff object). Burde måske ligger i ProjectService i stedet.
     public Staff getStaffMemberByProject(int projectId, int personId) {
         return repo.getStaffMemberByProject(projectId, personId);
     }
 
-    // henter en liste af det fulde staff på et bestemt project
+    // henter en liste af det fulde staff på et bestemt project. Burde måske ligge i ProjectService i stedet.
     public List<Staff> getAllStaffOnProjectById(int projectId){
         return repo.getAllStaffOnProjectById(projectId);
     }
@@ -29,7 +29,6 @@ public class Calculator {
         Staff staffMember = getStaffMemberByProject(projectId, personId);
 
         return staffMember.getWeeksHired() * staffMember.getWorkHours();
-
     }
 
     // Kalder calculateTotalWorkingHoursPerPerson for hvert staffmember på et projekt og lægger dem sammen.
@@ -45,8 +44,8 @@ public class Calculator {
         return hours;
     }
 
-    public double calculateRequiredWorkingHoursPerPerson(Staff staff, int id) {
-        Project project = repo.getProjectById(id);
+    public double calculateRequiredWorkingHoursPerPerson(Staff staff) {
+        Project project = repo.getProjectById(staff.getProject_id());
 
         double result = 0;
         if (staff.getRole().equals("Klippeassistent")) {
@@ -57,13 +56,9 @@ public class Calculator {
         return result;
     }
 
-    public double calculateRemainingWorkingHours(Staff staff, int id) {
+    public double calculateRemainingWorkingHours(Staff staff) {
 
-        return calculateTotalWorkingHoursPerPerson(id, staff.getPerson_id()) - calculateRequiredWorkingHoursPerPerson(staff, id);
+        return calculateTotalWorkingHoursPerPerson(staff.getProject_id(), staff.getPerson_id()) - calculateRequiredWorkingHoursPerPerson(staff);
 
     }
-
-
-
-
 }
