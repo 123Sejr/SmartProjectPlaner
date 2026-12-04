@@ -1,6 +1,8 @@
 package ek.dk.smartprojectplaner.repository;
 
+import ek.dk.smartprojectplaner.model.Person;
 import ek.dk.smartprojectplaner.model.Project;
+import ek.dk.smartprojectplaner.utility.PersonRowMapper;
 import ek.dk.smartprojectplaner.utility.ProjectRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -11,12 +13,14 @@ import java.util.List;
 public class ProjectRepo {
 
     private final JdbcTemplate jdbcTemplate;
-    private final ProjectRowMapper rowMapper;
+    private final ProjectRowMapper projectRowMapper;
+    private final PersonRowMapper personRowMapper;
 
 
-    public ProjectRepo(JdbcTemplate jdbcTemplate, ProjectRowMapper rowMapper) {
+    public ProjectRepo(JdbcTemplate jdbcTemplate, ProjectRowMapper projectRowMapper, PersonRowMapper personRowMapper) {
         this.jdbcTemplate = jdbcTemplate;
-        this.rowMapper = rowMapper;
+        this.projectRowMapper = projectRowMapper;
+        this.personRowMapper = personRowMapper;
 
     }
 
@@ -40,9 +44,11 @@ public class ProjectRepo {
     public Project getProjectById(int id) {
         String sql = "SELECT * FROM project WHERE id = ?";
 
-        return jdbcTemplate.queryForObject(sql, rowMapper, id);
+        return jdbcTemplate.queryForObject(sql, projectRowMapper, id);
 
     }
+
+
 
     public void editProject(Project project) {
         String sql = """
@@ -67,6 +73,21 @@ public class ProjectRepo {
 
     }
 
+
+    //Opdatere antal timer af råmateriale for et bestemt projekt
+    public void updateRawMaterial(Project project, Float addedMaterial) {
+        String sql = """
+                UPDATE project
+                SET raw_material = raw_material + ?
+                WHERE id = ?""";
+
+        jdbcTemplate.update(
+                sql,
+                addedMaterial,
+                project.getId()
+        );
+    }
+
     public void deleteProject(int id) {
         String sql = "DELETE FROM project WHERE id = ?";
         jdbcTemplate.update(sql, id);
@@ -77,10 +98,28 @@ public class ProjectRepo {
     public List<Project> getAllProjects() {
             String sql = "SELECT * FROM project";
 
-            return jdbcTemplate.query(sql, rowMapper);
+            return jdbcTemplate.query(sql, projectRowMapper);
 
     }
 
+    public Person getPersonAssignmentByProject(int projectId, int personId) {
+        String sql = """
+                SELECT
+                person.id,
+                person.name,
+                person.role,
+                staff.weeks_hired,
+                staff.work_hours
+                FROM staff
+                INNER JOIN person
+                    ON staff.person_id = person.id
+                    WHERE staff.project_id= ?
+                    AND person.id = ?;
+                """;
 
+        return jdbcTemplate.queryForObject(sql, personRowMapper, projectId, personId);
+
+
+    }
 
 }

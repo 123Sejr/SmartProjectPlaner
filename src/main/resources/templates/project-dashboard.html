@@ -12,6 +12,13 @@
 
 <main>
     <h1 th:text="${project.name}"></h1>
+    <p>Råmateriale:
+        <span th:text="${project.getRawMaterial}"></span>
+        <span>timer. </span>
+        <span>
+            <a th:href="@{/{id}/update-raw-material(id=${project.id})}">Opdater råmateriale</a>
+        </span>
+    </p>
     <a th:href="@{/{projectId}/create-subproject(projectId=${project.id})}">Opret nyt delprojekt</a>
 
     <div class="subproject-container">

@@ -10,10 +10,7 @@ import ek.dk.smartprojectplaner.service.SubProjectService;
 import ek.dk.smartprojectplaner.service.TaskService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -72,6 +69,25 @@ public class ProjectController {
     public String editProject(@ModelAttribute("project") Project project) {
         service.editProject(project);
         return "edit-project-success";
+    }
+
+    //GET-endpoint, til at opdatere antal timer af råmateriale på et bestemt projekt
+    //Returnere html siden "update-raw-material"
+    @GetMapping("{id}/update-raw-material")
+    public String updateRawMaterial(@PathVariable int id, Model model) {
+        Project project = service.getProjectById(id);
+        model.addAttribute("project", project);
+        model.addAttribute("addedMaterial", project.getRawMaterial());
+        return "update-raw-material";
+    }
+
+    //POST-endpointet, der gemmer de nye oplysninger fra GET-endpointet "{id}/update-raw-material"
+    // og lægger dem til de allerede eksisterende værdier fra projektets råmateriale.
+    //Returnere html-siden "update-raw-material-success"
+    @PostMapping("{id}/update-raw-material")
+    public String updateRawMaterial(@ModelAttribute("project") Project project, @RequestParam(required = false) Float raw_material) {
+        service.updateRawMaterial(project, raw_material);
+        return "update-raw-material-success";
     }
 
 
