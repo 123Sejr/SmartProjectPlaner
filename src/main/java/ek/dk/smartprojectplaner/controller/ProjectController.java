@@ -1,13 +1,8 @@
 package ek.dk.smartprojectplaner.controller;
 
-import ek.dk.smartprojectplaner.model.AppUser;
 import ek.dk.smartprojectplaner.model.Project;
-import ek.dk.smartprojectplaner.model.SubProject;
-import ek.dk.smartprojectplaner.model.Task;
-import ek.dk.smartprojectplaner.service.AppUserService;
-import ek.dk.smartprojectplaner.service.ProjectService;
-import ek.dk.smartprojectplaner.service.SubProjectService;
-import ek.dk.smartprojectplaner.service.TaskService;
+import ek.dk.smartprojectplaner.model.Staff;
+import ek.dk.smartprojectplaner.service.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -20,13 +15,15 @@ public class ProjectController {
     private final AppUserService appUserService;
     private final SubProjectService subProjectService;
     private final TaskService taskService;
+    private final Calculator calculator;
 
     public ProjectController(ProjectService service, AppUserService appUserService, SubProjectService subProjectService,
-                             TaskService taskService) {
+                             TaskService taskService, Calculator calculator) {
         this.service = service;
         this.appUserService = appUserService;
         this.subProjectService = subProjectService;
         this.taskService = taskService;
+        this.calculator = calculator;
 
     }
 
@@ -35,8 +32,10 @@ public class ProjectController {
         model.addAttribute("project", service.getProjectById(id));
         model.addAttribute("subprojects", subProjectService.getAllSubProjectsByProjectId(id));
         model.addAttribute("tasks", taskService.getAllTasksOfProject(id));
-        float totalWorkHours = 600; // skal kalde en metode der lægger workHours * weeksHired for alle staff sammen
+        double totalWorkHours = calculator.calculateTotalWorkingHoursPerProject(id);
         model.addAttribute("totalWorkHours", totalWorkHours);
+        List<Staff> staffMembers = calculator.getAllStaffOnProjectById(id);
+        model.addAttribute("staffMembers", staffMembers);
         boolean feasible = true; // skal kalde på metode der sammenligner rawmMterial med totalWorkHours (workHours * weeksHired)
         model.addAttribute("feasible", feasible);
         return "project-dashboard";

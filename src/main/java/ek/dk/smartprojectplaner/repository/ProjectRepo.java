@@ -1,9 +1,7 @@
 package ek.dk.smartprojectplaner.repository;
 
-import ek.dk.smartprojectplaner.model.Person;
 import ek.dk.smartprojectplaner.model.Project;
 import ek.dk.smartprojectplaner.model.Staff;
-import ek.dk.smartprojectplaner.utility.PersonRowMapper;
 import ek.dk.smartprojectplaner.utility.ProjectRowMapper;
 import ek.dk.smartprojectplaner.utility.StaffRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -104,7 +102,7 @@ public class ProjectRepo {
 
     }
 
-    public Staff getPersonAssignmentByProject(int projectId, int personId) {
+    public Staff getStaffMemberByProject(int projectId, int personId) {
         String sql = """
                 SELECT
                 person.id,
@@ -123,6 +121,20 @@ public class ProjectRepo {
 
         return jdbcTemplate.queryForObject(sql, staffRowMapper, projectId, personId);
 
+    }
+
+    public List<Staff> getAllStaffOnProjectById(int projectId){
+        String sql = """
+                SELECT
+                person.id, person.name, person.role,
+                staff.person_id, staff.project_id, staff.weeks_hired, staff.work_hours
+                FROM staff
+                INNER JOIN person
+                    ON staff.person_id = person.id
+                    WHERE staff.project_id= ?
+                """;
+
+        return jdbcTemplate.query(sql, staffRowMapper, projectId);
     }
 
 }

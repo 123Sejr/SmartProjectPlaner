@@ -136,7 +136,8 @@ VALUES (1, 'Dan', 'Klipper'),
 
 
 INSERT INTO staff (person_id, project_id, work_hours, weeks_hired)
-VALUES (1, 1, 20, 5);
+VALUES (1, 1, 20, 5),
+       (2, 1, 37,4);
 
 INSERT INTO task_assignee (person_id, task_id)
 VALUES (1, 1),
