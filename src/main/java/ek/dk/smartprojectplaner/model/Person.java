@@ -6,6 +6,10 @@ public class Person {
     private String name;
     private String role;
 
+    public Person() {
+
+    }
+
     public Person(int id, String name, String role) {
         this.id = id;
         this.name = name;
@@ -35,6 +39,7 @@ public class Person {
     public void setRole(String role) {
         this.role = role;
     }
+
 
     @Override
     public String toString() {

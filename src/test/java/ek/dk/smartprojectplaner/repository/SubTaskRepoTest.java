@@ -1,5 +1,6 @@
 package ek.dk.smartprojectplaner.repository;
 
+import ek.dk.smartprojectplaner.model.Person;
 import ek.dk.smartprojectplaner.model.SubTask;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.context.ActiveProfiles;
@@ -47,5 +48,13 @@ class SubTaskRepoTest {
         assertThat(getAll.get(0).getStartDate()).isEqualTo(LocalDate.of(2027,2,9));
         assertThat(getAll.get(1).getName()).isEqualTo("Delopgave nr.2");
         assertThat(getAll.get(1).getStartDate()).isEqualTo(LocalDate.of(2027,4,10));
+    }
+
+    @Test
+    void shouldGetAssignee() {
+        List<Person> allAssignee = repo.getAssignee(1);
+
+        assertThat(allAssignee).isNotNull();
+        assertThat(allAssignee.get(0).getName()).isEqualTo("Dan");
     }
 }
