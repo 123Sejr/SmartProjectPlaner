@@ -30,7 +30,7 @@ class ProjectRepoTest {
                 "Dette er den fedeste film ever",
                 LocalDate.of(2027,2,1),
                 LocalDate.of(2027,2,7),
-                10,
+                10F,
                 1);
         repo.createProject(project);
 
@@ -39,6 +39,7 @@ class ProjectRepoTest {
         assertThat(project.getId()).isEqualTo(3);
         assertThat(project.getStartDate()).isEqualTo(LocalDate.of(2027,2,1));
         assertThat(project.getEndDate()).isEqualTo(LocalDate.of(2027,2,7));
+        assertThat(project.getRawMaterial()).isEqualTo(10F);
         assertThat(project.getPostProducerId()).isEqualTo(1);
     }
 
@@ -48,7 +49,6 @@ class ProjectRepoTest {
       Project project = repo.getProjectById(1);
 
         assertThat(project.getName()).isEqualTo("Reklame");
-
 
     }
 
@@ -74,5 +74,15 @@ class ProjectRepoTest {
 //
 //        assertThat(getAll2.size()).isEqualTo(1);
 //    }
+
+    @Test
+    void shouldUpdateRawMaterial() {
+        Project project = repo.getProjectById(1);
+        assertThat(project.getRawMaterial().equals(10F));
+
+        repo.updateRawMaterial(project, 5F);
+
+        assertThat(project.getRawMaterial().equals(15F));
+    }
 
 }

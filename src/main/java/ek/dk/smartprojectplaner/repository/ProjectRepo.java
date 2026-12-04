@@ -48,6 +48,8 @@ public class ProjectRepo {
 
     }
 
+
+
     public void editProject(Project project) {
         String sql = """
                 UPDATE project
@@ -69,6 +71,21 @@ public class ProjectRepo {
 
         );
 
+    }
+
+
+    //Opdatere antal timer af råmateriale for et bestemt projekt
+    public void updateRawMaterial(Project project, Float addedMaterial) {
+        String sql = """
+                UPDATE project
+                SET raw_material = raw_material + ?
+                WHERE id = ?""";
+
+        jdbcTemplate.update(
+                sql,
+                addedMaterial,
+                project.getId()
+        );
     }
 
     public void deleteProject(int id) {
