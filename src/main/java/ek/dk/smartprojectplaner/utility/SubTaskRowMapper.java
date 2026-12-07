@@ -13,8 +13,6 @@ public class SubTaskRowMapper implements RowMapper<SubTask> {
                 rs.getInt("id"),
                 rs.getString("name"),
                 rs.getString("description"),
-                rs.getDate("start_date").toLocalDate(), //Ligesom for Task skal de her dates evt wrappes i et if statement, så den ikke mapper noget, hvis dataen er null / tom
-                rs.getDate("end_date").toLocalDate(),
                 rs.getInt("task_id")
         );
     }
