@@ -3,6 +3,7 @@ package ek.dk.smartprojectplaner.model;
 public class Staff {
     private int person_id;
     private int project_id;
+    private String name;
     private double weeksHired;
     private double workHours;
     private String role;
@@ -11,9 +12,10 @@ public class Staff {
 
     }
 
-    public Staff(int person_id, int project_id, double weeksHired, double workHours, String role) {
+    public Staff(int person_id, int project_id, String name, double weeksHired, double workHours, String role) {
         this.person_id = person_id;
         this.project_id = project_id;
+        this.name = name;
         this.weeksHired = weeksHired;
         this.workHours = workHours;
         this.role = role;
@@ -33,6 +35,14 @@ public class Staff {
 
     public void setProject_id(int project_id) {
         this.project_id = project_id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public double getWeeksHired() {

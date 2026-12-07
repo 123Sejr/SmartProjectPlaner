@@ -43,7 +43,7 @@
         </thead>
         <tbody>
         <tr th:each="data : ${staffData}">
-            <td th:text="${data.name}"></td>
+            <td th:text="${data.staff.name}"></td>
             <td th:text="${data.staff.role}"></td>
             <td th:text="${data.workHours}"></td>
             <td th:text="${data.requiredHours}"></td>

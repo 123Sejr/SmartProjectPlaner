@@ -14,6 +14,7 @@ public class StaffRowMapper implements RowMapper<Staff> {
         return new Staff(
                 rs.getInt("person_id"),
                 rs.getInt("project_id"),
+                rs.getString("name"),
                 rs.getDouble("weeks_hired"),
                 rs.getDouble("work_hours"),
                 rs.getString("role")
