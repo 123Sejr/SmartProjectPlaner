@@ -9,17 +9,23 @@
     <title>Projekt dashboard</title>
 </head>
 <body>
-
+<header>
+    <h1>Smart Project Planner</h1>
+</header>
 <main>
-    <h1 th:text="${project.name}"></h1>
-    <p>Råmateriale:
-        <span th:text="${project.getRawMaterial}"></span>
-        <span>timer. </span>
-        <span>
+
+    <div class="dashboard-header">
+        <h2 th:text="${project.name}"></h2>
+        <p>Råmateriale:
+            <span th:text="${project.getRawMaterial}"></span>
+            <span>timer. </span>
+            <span>
             <a th:href="@{/{id}/update-raw-material(id=${project.id})}">Opdater råmateriale</a>
         </span>
-    </p>
-    <a th:href="@{/{projectId}/create-subproject(projectId=${project.id})}">Opret nyt delprojekt</a>
+        </p>
+        <a class="create-button" th:href="@{/{projectId}/create-subproject(projectId=${project.id})}">
+            Opret nyt delprojekt</a>
+    </div>
 
     <div class="subproject-container">
         <p th:if="${#lists.isEmpty(subprojects)}">
