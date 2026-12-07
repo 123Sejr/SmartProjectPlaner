@@ -43,7 +43,6 @@ public class ProjectController {
 
         for (Staff staff : staffList) {
             Map<String, Object> data = new HashMap<>();
-            data.put("name", service.getPersonNameById(staff.getPerson_id()));
             data.put("staff", staff);
             data.put("workHours", staff.getTotalWorkHours());
             data.put("requiredHours", calculator.calculateRequiredWorkingHoursPerPerson(staff));

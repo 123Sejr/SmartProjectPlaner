@@ -45,7 +45,6 @@ public class ProjectRepo {
         String sql = "SELECT * FROM project WHERE id = ?";
 
         return jdbcTemplate.queryForObject(sql, projectRowMapper, id);
-
     }
 
 
