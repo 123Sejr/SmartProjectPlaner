@@ -4,11 +4,14 @@
 >
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
     <title>Opdater råmateriale</title>
 </head>
 <body>
-
-<div class="box" align="center">
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<div class="box">
     <h1 th:text="${project.name}"></h1>
     <form method="post"
           th:action="@{/{id}/update-raw-material(id=${project.id})}">

@@ -3,15 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/common.css}">
+    <meta th:with="url=@{/show-all-projects}" http-equiv="refresh" th:content="|5; url=${url}|">
+<!--    <meta th:with="url=@{/{projectId}/project-dashboard(projectId=${project.id})}" -->
+<!--          http-equiv="refresh" -->
+<!--          th:content="|5; url=${url}|">-->
+<!--  Hvis der skal redirectes til det nyligt oprettede project, skal det (eller dets id) tilføjes til modellen.
+      Jeg er ikke sikker på hvordan man gør det for den pågældende struktur.-->
+    <link rel="stylesheet" th:href="@{/common.css}">
     <title>Du har oprettet projektet!</title>
 </head>
-<h1>Du har oprettet projektet!</h1>
 <body>
-<div>
-    <a class="create-button" th:href="@{/}">
-        Tilbage til projekter oversigt
-    </a>
-</div>
-
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<main>
+    <h1>Du har oprettet projektet!</h1>
+    <div>
+        <a class="create-button" th:href="@{/}">
+            Tilbage til projekter oversigt
+        </a>
+    </div>
+</main>
 </body>
 </html>

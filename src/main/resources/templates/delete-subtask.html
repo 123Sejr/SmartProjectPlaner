@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/common.css}">
-    <meta http-equiv="refresh" content="5 ; http://localhost:8080/1/project-dashboard"> <!--Projekt id skal kunne ændres-->
+    <meta th:with="url=@{/{taskId}/task(taskId=${subTask.id})}" http-equiv="refresh" th:content="|5; url=${url}|">
     <title>Slettet</title>
 </head>
 <body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
 <main>
-    <div>
+    <h1>
         <span th:text="${subTask.name}"></span>
         <span> blev slettet!</span>
-    </div>
+    </h1>
     <p>Du vil blive ført tilbage til oversigt om få sekunder...</p>
 </main>
 </body>

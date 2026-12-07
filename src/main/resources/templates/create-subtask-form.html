@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en"
-      xmlns:th="http://www.thymeleaf.org"
->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
     <title>Opret delopgave</title>
 </head>
 <body>
-
-<div class="createSubtaskBox" align="center">
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<main class="createSubtaskBox">
     <h1>Oprettelse af ny delopgave</h1>
     <form method="post"
           th:action="@{/{taskId}/save-subtask(taskId=${taskId})}">
@@ -27,7 +28,7 @@
         <label for="submit"></label>
         <button id="submit" type="submit">Opret</button>
     </form>
-</div>
+</main>
 
 </body>
 </html>

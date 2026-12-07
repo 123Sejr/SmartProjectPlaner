@@ -6,25 +6,28 @@
     <title>Projekt Dashboard</title>
 </head>
 <body>
-<h1>Projekt Dashboard</h1>
-
-<div>
-    <h2 th:text="${project.name}"></h2>
-    <p>Start dato: <span th:text="${project.startDate}"></span></p>
-    <p>Slut dato: <span th:text="${project.endDate}"></span></p>
-    <p>Beskrivelse: <span th:text="${project.desc}"></span></p>
-    <a th:href="@{/{id}/edit-project(id=${project.id})}">Ændre projektet</a>
-</div>
-<div>
-    <form method="post" th:action="@{/{id}/delete-project(id=${project.id})}">
-        <button class="delete-button" type="submit">Slet projektet</button>
-    </form>
-</div>
-<div>
-    <a class="create-button" th:href="@{/}">
-        Tilbage til projekter oversigt
-    </a>
-</div>
-
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<main>
+    <h1>Projekt Dashboard</h1>
+    <div>
+        <h2 th:text="${project.name}"></h2>
+        <p>Start dato: <span th:text="${project.startDate}"></span></p>
+        <p>Slut dato: <span th:text="${project.endDate}"></span></p>
+        <p>Beskrivelse: <span th:text="${project.desc}"></span></p>
+        <a th:href="@{/{id}/edit-project(id=${project.id})}">Ændre projektet</a>
+    </div>
+    <div>
+        <form method="post" th:action="@{/{id}/delete-project(id=${project.id})}">
+            <button class="delete-button" type="submit">Slet projektet</button>
+        </form>
+    </div>
+    <div>
+        <a class="create-button" th:href="@{/}">
+            Tilbage til projekter oversigt
+        </a>
+    </div>
+</main>
 </body>
 </html>

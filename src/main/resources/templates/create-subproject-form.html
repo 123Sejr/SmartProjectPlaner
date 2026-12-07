@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en"
-      xmlns:th="http://www.thymeleaf.org"
->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
     <title>Opret delprojekt</title>
 </head>
 <body>
-
-<div class="createSubprojectBox" align="center">
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<div class="createSubprojectBox">
     <h1>Oprettelse af nyt delprojekt</h1>
     <form method="post"
           th:action="@{/{projectId}/save-subproject(projectId=${projectId})}">

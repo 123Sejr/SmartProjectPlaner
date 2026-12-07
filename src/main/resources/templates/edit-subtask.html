@@ -6,6 +6,9 @@
     <title th:text="${subTask.name}"></title>
 </head>
 <body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
 <main>
     <form method="post" th:action="@{/subtask/{subTaskId}/update(subTaskId=${subTask.id})}">
         <h1 th:text="${subTask.name}"></h1>

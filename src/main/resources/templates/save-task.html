@@ -2,18 +2,29 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-<!--    <meta http-equiv="refresh" th:attr="content=${'5; url=https://example.com/api/response?id=' + id}" />-->
-<!--    <meta http-equiv="refresh" th:attr="content=${'5 url=https://localhost:8080/task/taskId?id' + task.id}">-->
-    <meta http-equiv="refresh" th:content='|5; url=th:href=@{/task/{taskId}(taskId=${task.id})}|'>
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <meta th:with="url=@{/{taskId}/task(taskId=${task.id})}" http-equiv="refresh" th:content="|5; url=${url}|">
     <title>Opgave gemt!</title>
 </head>
 <body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
 <main>
     <h2>
         <span th:text="${task.name}"></span>
         <span> er nu tilføjet</span>
     </h2>
-<!--    <a th:href="@{/{projectId}(projectId=${projectId})}">Tilbage til projekt dashboard</a>-->
+    <p>Du vil blive ført tilbage til oversigt om få sekunder...</p>
+    <div class="confirmation-box">
+        <h2 th:text="${task.name}"></h2>
+        <div class="dates">
+            <span th:text="${task.startDate}"></span>
+            <span> til </span>
+            <span th:text="${task.endDate}"></span>
+        </div>
+        <p th:text="${task.description}"></p>
+    </div>
 </main>
 </body>
 </html>
