@@ -31,13 +31,12 @@ class SubTaskRepoTest {
         assertThat(getAll).isNotNull();
         assertThat(getAll.size()).isEqualTo(1);
         assertThat(getAll.get(0).getName()).isEqualTo("Delopgave til første gennemklip");
-        assertThat(getAll.get(0).getStartDate()).isEqualTo(LocalDate.of(2027,2,9));
     }
 
     //Tester at en ny delopgave, tilknyttet en bestemt opgave, kan oprettes og hentes.
     @Test
     void shouldCreateSubTask() {
-        SubTask newSubtask = new SubTask(2, "Delopgave nr.2", "Dybdegående beskrivelse", LocalDate.of(2027,4,10), LocalDate.of(2027,10,10), 1);
+        SubTask newSubtask = new SubTask(2, "Delopgave nr.2", "Dybdegående beskrivelse", 1);
         repo.createSubTask(newSubtask, 1);
 
         List<SubTask> getAll = repo.getAllSubTasksByTaskId(1);
@@ -45,9 +44,7 @@ class SubTaskRepoTest {
         assertThat(getAll).isNotNull();
         assertThat(getAll.size()).isEqualTo(2);
         assertThat(getAll.get(0).getName()).isEqualTo("Delopgave til første gennemklip");
-        assertThat(getAll.get(0).getStartDate()).isEqualTo(LocalDate.of(2027,2,9));
         assertThat(getAll.get(1).getName()).isEqualTo("Delopgave nr.2");
-        assertThat(getAll.get(1).getStartDate()).isEqualTo(LocalDate.of(2027,4,10));
     }
 
     @Test
