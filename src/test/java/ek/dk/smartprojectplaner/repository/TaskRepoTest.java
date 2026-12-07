@@ -1,5 +1,6 @@
 package ek.dk.smartprojectplaner.repository;
 
+import ek.dk.smartprojectplaner.model.Person;
 import ek.dk.smartprojectplaner.model.Task;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -79,4 +80,12 @@ class TaskRepoTest {
 //        assertThat(getAll).isNotNull();
 //        assertThat(getAll.size()).isEqualTo(1);
 //    }
+
+    @Test
+    void shouldGetAssignee() {
+        List<Person> allAssignee = repo.getAssignee(1);
+
+        assertThat(allAssignee).isNotNull();
+        assertThat(allAssignee.get(0).getName()).isEqualTo("Dan");
+    }
 }

@@ -1,6 +1,6 @@
 package ek.dk.smartprojectplaner.service;
 
-import ek.dk.smartprojectplaner.model.Person;
+import ek.dk.smartprojectplaner.model.Staff;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -27,19 +27,26 @@ public class CalculatorTest {
 
     @Test
     void shouldCalculateRequiredWorkingHoursPerPerson() {
-        Person person = calculator.getPersonAssignmentByProject(1, 1);
+        Staff staff = calculator.getStaffMemberByProject(1, 1);
 
-        double result = calculator.calculateRequiredWorkingHoursPerPerson(person, 1);
+        double result = calculator.calculateRequiredWorkingHoursPerPerson(staff);
 
         assertEquals(40.0, result);
     }
 
     @Test
     void shouldCalculateRemainingWorkingHours() {
-        Person person = calculator.getPersonAssignmentByProject(1, 1);
+        Staff staff = calculator.getStaffMemberByProject(1, 1);
 
-        double result = calculator.calculateRemainingWorkingHours(person, 1);
+        double result = calculator.calculateRemainingWorkingHours(staff);
 
         assertEquals(60.0, result);
+    }
+
+    @Test
+    void shouldCalculateTotalWorkingHoursPerProject(){
+        double result = calculator.calculateTotalWorkingHoursPerProject(1);
+
+        assertEquals(248.0, result);
     }
 }

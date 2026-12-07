@@ -11,8 +11,7 @@ header {
 }
 
 p, h1, h2, h3 {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-inline: 12px;
 }
 
 p {
@@ -132,4 +131,17 @@ label {
     margin-bottom: 25px;
 }
 
+th, td {
+    padding-inline: 0.5em;
+    border: #1d4e82 1px solid;
+}
 
+table {
+    border-collapse: collapse;
+    margin: auto;
+}
+
+thead {
+    background-color: #1d4e82;
+    color: white;
+}
