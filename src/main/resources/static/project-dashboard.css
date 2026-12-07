@@ -1,11 +1,18 @@
 .subproject-box {
-    background-color: gray;
+    background-color: #8bbbff;
     border-radius: 5px;
+    margin: 10px;
 }
 
 .task-box {
-    background-color: lightgray;
+    background-color: #b9ddff;
     border-radius: 5px;
     margin-left: 15px;
     margin-right: 55em;
+}
+
+.rawmaterial{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }

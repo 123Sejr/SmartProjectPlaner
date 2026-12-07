@@ -59,6 +59,10 @@ public class Staff {
         this.role = role;
     }
 
+    public double getTotalWorkHours() {
+        return workHours * weeksHired;
+    }
+
     @Override
     public String toString() {
         return "Staff{" +
