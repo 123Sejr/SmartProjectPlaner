@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="5 ; http://localhost:8080/1/project-dashboard"> <!--Dette skal være et link til projektets dashboard-->
+<!--    <meta http-equiv="refresh" th:attr="content=${'5; url=https://example.com/api/response?id=' + id}" />-->
+<!--    <meta http-equiv="refresh" th:attr="content=${'5 url=https://localhost:8080/task/taskId?id' + task.id}">-->
+    <meta http-equiv="refresh" th:content='|5; url=th:href=@{/task/{taskId}(taskId=${task.id})}|'>
     <title>Opgave gemt!</title>
 </head>
 <body>

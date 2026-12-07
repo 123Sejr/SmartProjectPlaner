@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/common.css}">
-    <meta http-equiv="refresh" content="5 ; http://localhost:8080/1/project-dashboard"> <!--Projekt id skal kunne ændres-->
+    <meta http-equiv="refresh" th:content='|5; url=th:href=@{/task/{taskId}(taskId=${task.id})}|'>
+<!--    <meta http-equiv="refresh" th:content="5" th:href="@{/task/{taskId}(taskId=${task.id})}">-->
     <title>Slettet</title>
 </head>
 <body>
