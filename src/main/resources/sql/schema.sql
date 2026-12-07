@@ -50,8 +50,6 @@ CREATE TABLE IF NOT EXISTS sub_task
 (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
-    start_date DATE,
-    end_date DATE,
     description TEXT(1000),
     task_id INT,
     FOREIGN KEY (task_id) REFERENCES task(id)
