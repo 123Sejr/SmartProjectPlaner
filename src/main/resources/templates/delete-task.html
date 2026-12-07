@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/common.css}">
-    <meta http-equiv="refresh" th:content='|5; url=th:href=@{/task/{taskId}(taskId=${task.id})}|'>
-<!--    <meta http-equiv="refresh" th:content="5" th:href="@{/task/{taskId}(taskId=${task.id})}">-->
+    <meta th:with="url=@{/{projectId}/project-dashboard(projectId=${projectId})}" http-equiv="refresh" th:content="|5; url=${url}|">
     <title>Slettet</title>
 </head>
 <body>

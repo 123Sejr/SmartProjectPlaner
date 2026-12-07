@@ -75,4 +75,8 @@ public class TaskService {
             throw new NotFoundException("Ingen mennesker er tilknyttet opgaver.");
         }
     }
+
+    public int getProjectIdByTaskId(int taskId){
+        return repo.getProjectIdByTaskId(taskId);
+    }
 }

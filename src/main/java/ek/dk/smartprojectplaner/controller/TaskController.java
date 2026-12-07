@@ -1,7 +1,9 @@
 package ek.dk.smartprojectplaner.controller;
 
+import ek.dk.smartprojectplaner.model.SubProject;
 import ek.dk.smartprojectplaner.model.SubTask;
 import ek.dk.smartprojectplaner.model.Task;
+import ek.dk.smartprojectplaner.repository.ProjectRepo;
 import ek.dk.smartprojectplaner.service.SubTaskService;
 import ek.dk.smartprojectplaner.service.TaskService;
 import org.springframework.stereotype.Controller;
@@ -17,10 +19,12 @@ import java.util.List;
 public class TaskController {
     private final TaskService service;
     private final SubTaskService subTaskService;
+    private final ProjectRepo projectRepo;
 
-    public TaskController(TaskService service, SubTaskService subTaskService) {
+    public TaskController(TaskService service, SubTaskService subTaskService, ProjectRepo projectRepo) {
         this.service = service;
         this.subTaskService = subTaskService;
+        this.projectRepo = projectRepo;
     }
 
     @GetMapping("task/{taskId}")
@@ -64,9 +68,11 @@ public class TaskController {
 
     @PostMapping("task/{taskId}/delete")
     public String deleteTask(Model model, @PathVariable int taskId){
+        model.addAttribute("projectId", service.getProjectIdByTaskId(taskId));
         Task task = service.getTaskFromId(taskId);
         model.addAttribute("task", task);
         service.deleteTask(task);
+
         return "delete-task";
     }
 }
