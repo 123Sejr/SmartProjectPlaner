@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/common.css}">
-    <meta th:with="url=@{/{taskId}/task(taskId=${subTask.id})}" http-equiv="refresh" th:content="|5; url=${url}|">
+    <meta th:with="url=@{/task/{taskId}(taskId=${subTask.taskId})}" http-equiv="refresh" th:content="|5; url=${url}|">
     <title>Gem nye delopgave</title>
 </head>
 <body>

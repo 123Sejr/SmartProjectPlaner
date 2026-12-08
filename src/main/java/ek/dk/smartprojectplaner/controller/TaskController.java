@@ -4,6 +4,7 @@ import ek.dk.smartprojectplaner.model.SubProject;
 import ek.dk.smartprojectplaner.model.SubTask;
 import ek.dk.smartprojectplaner.model.Task;
 import ek.dk.smartprojectplaner.repository.ProjectRepo;
+import ek.dk.smartprojectplaner.service.SubProjectService;
 import ek.dk.smartprojectplaner.service.SubTaskService;
 import ek.dk.smartprojectplaner.service.TaskService;
 import org.springframework.stereotype.Controller;
@@ -19,12 +20,12 @@ import java.util.List;
 public class TaskController {
     private final TaskService service;
     private final SubTaskService subTaskService;
-    private final ProjectRepo projectRepo;
+    private final SubProjectService subProjectService;
 
-    public TaskController(TaskService service, SubTaskService subTaskService, ProjectRepo projectRepo) {
+    public TaskController(TaskService service, SubTaskService subTaskService, SubProjectService subProjectService) {
         this.service = service;
         this.subTaskService = subTaskService;
-        this.projectRepo = projectRepo;
+        this.subProjectService = subProjectService;
     }
 
     @GetMapping("task/{taskId}")
@@ -44,10 +45,11 @@ public class TaskController {
         return "create-task";
     }
 
+    // virker ikke, da den ikke kan få fat i nogle id
     @PostMapping("{subProjectId}/save-task")
     public String saveTask(Model model, @PathVariable int subProjectId, @ModelAttribute Task task){
         model.addAttribute("task", task);
-        model.addAttribute("subProjectId", subProjectId);
+        model.addAttribute("projectId", subProjectService.getProjectIdBySubProjectId(task.getSubProjectId()));
         service.createTask(task, subProjectId);
         return "save-task";
     }

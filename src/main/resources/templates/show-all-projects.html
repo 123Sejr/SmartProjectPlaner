@@ -20,6 +20,9 @@
     </div>
     <div class="wrapper">
         <div class="box" th:each="project : ${projects}">
+            <div class="edit-symbol">
+                <a class="edit-symbol" th:href="@{/{id}/show-project(id=${project.id})}">...</a>
+            </div>
             <h3 th:text="${project.name}"></h3>
             <p>
                 <span>Start:</span>
