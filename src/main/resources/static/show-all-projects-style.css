@@ -23,4 +23,14 @@
     text-decoration: underline;
 }
 
+.edit-symbol {
+    display: flex;
+    justify-content: flex-end;
+
+    a {
+        margin: 0;
+        text-align: right;
+    }
+}
+
 

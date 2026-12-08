@@ -110,4 +110,18 @@ public class TaskRepo {
         return jdbcTemplate.query(sql, new PersonRowMapper(), taskId);
     }
 
+    public int getProjectIdByTaskId(int taskId){
+
+        String sql = """
+                SELECT project.id
+                FROM sub_project
+                JOIN project
+                ON project.id = sub_project.project_id
+                JOIN task
+                ON task.subproject_id = sub_project.id
+                WHERE task.id = ?
+                """;
+
+        return jdbcTemplate.queryForObject(sql, Integer.class, taskId);
+    }
 }

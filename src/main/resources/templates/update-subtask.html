@@ -3,10 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/common.css}">
-    <meta http-equiv="refresh" content="5 ; http://localhost:8080/1/project-dashboard"> <!--Projekt id skal kunne ændres-->
+    <meta th:with="url=@{/task/{taskId}(taskId=${subTask.taskId})}" http-equiv="refresh" th:content="|5; url=${url}|">
     <title>Opdateret!</title>
 </head>
 <body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
 <main>
     <div>
         <span th:text="${subTask.name}"></span>

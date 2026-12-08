@@ -80,4 +80,12 @@ public class SubProjectService {
             throw new NotFoundException("Ingen opgaver blev fundet");
         }
     }
+
+    public int getProjectIdBySubProjectId(int subProjectId) {
+        try {
+            return repo.getProjectIdBySubProjectId(subProjectId);
+        } catch (NullPointerException e) {
+            throw new NotFoundException("Problem med konvertering fra Integer til int når int er null");
+        }
+    }
 }

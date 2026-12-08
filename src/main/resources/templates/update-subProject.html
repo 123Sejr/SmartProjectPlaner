@@ -3,15 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/common.css}">
-    <meta http-equiv="refresh" content="5 ; http://localhost:8080/1/project-dashboard"> <!--Projekt id skal kunne ændres-->
+    <meta th:with="url=@{/{projectId}/project-dashboard(projectId=${subProject.projectId})}"
+          http-equiv="refresh"
+          th:content="|5; url=${url}|">
     <title>Opdater delprojekt</title>
 </head>
 <body>
-
-<div class="confirmation-box" align="center">
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<main>
     <h2>Delprojektet er nu opdateret og gemt</h2>
-    <span>Du vil blive ført tilbage til oversigt om få sekunder...</span>
-</div>
-
+    <p>Du vil blive ført tilbage til oversigt om få sekunder...</p>
+    <div class="confirmation-box">
+        <h2 th:text="${subProject.name}"></h2>
+        <div class="dates">
+            <span th:text="${subProject.startDate}"></span>
+            <span> til </span>
+            <span th:text="${subProject.endDate}"></span>
+        </div>
+        <p th:text="${subProject.description}"></p>
+    </div>
+</main>
 </body>
 </html>

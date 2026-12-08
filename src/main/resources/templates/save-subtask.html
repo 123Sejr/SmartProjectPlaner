@@ -2,15 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="5 ; http://localhost:8080/1/project-dashboard"> <!--Dette skal være til en anden side-->
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <meta th:with="url=@{/task/{taskId}(taskId=${subTask.taskId})}" http-equiv="refresh" th:content="|5; url=${url}|">
     <title>Gem nye delopgave</title>
 </head>
 <body>
-
-<div class="confirmation-box" align="center">
-    <h2>Delopgaven er nu oprettet og gemt</h2>
-    <span>Du vil blive ført tilbage til oversigt om få sekunder...</span>
-</div>
-
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<main>
+    <h2>
+        <span th:text="${subTask.name}"></span>
+        <span> er nu tilføjet</span>
+    </h2>
+    <p>Du vil blive ført tilbage til oversigt om få sekunder...</p>
+    <div class="confirmation-box">
+        <h2 th:text="${subTask.name}"></h2>
+        <p th:text="${subTask.description}"></p>
+    </div>
+</main>
 </body>
 </html>
