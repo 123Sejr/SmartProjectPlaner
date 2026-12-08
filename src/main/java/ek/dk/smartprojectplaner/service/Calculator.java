@@ -25,10 +25,8 @@ public class Calculator {
         return repo.getAllStaffOnProjectById(projectId);
     }
 
-    public double calculateTotalWorkingHoursPerPerson(int projectId, int personId) {
-        Staff staffMember = getStaffMemberByProject(projectId, personId);
-
-        return staffMember.getWeeksHired() * staffMember.getWorkHours();
+    public double calculateTotalWorkingHoursPerPerson(Staff staff) {
+        return staff.getWeeksHired() * staff.getWorkHours();
     }
 
     // Kalder calculateTotalWorkingHoursPerPerson for hvert staffmember på et projekt og lægger dem sammen.
@@ -38,7 +36,7 @@ public class Calculator {
         double hours = 0;
 
         for (Staff staff : fullStaff){
-            hours += calculateTotalWorkingHoursPerPerson(projectId, staff.getPerson_id());
+            hours += calculateTotalWorkingHoursPerPerson(staff);
         }
 
         return hours;
@@ -50,7 +48,7 @@ public class Calculator {
         double result = 0;
         if (staff.getRole().equals("Klippeassistent")) {
             result = project.getRawMaterial() * 2;
-        } else if (staff.getRole().equals("Klipper")) {
+        } else if (staff.getRole().equals("Klipper")) { // 1 times råmateriale = 4 timers arbejde krævet
             result = project.getRawMaterial() * 4;
         }
         return result;
@@ -58,7 +56,18 @@ public class Calculator {
 
     public double calculateRemainingWorkingHours(Staff staff) {
 
-        return calculateTotalWorkingHoursPerPerson(staff.getProject_id(), staff.getPerson_id()) - calculateRequiredWorkingHoursPerPerson(staff);
+        return calculateTotalWorkingHoursPerPerson(staff) - calculateRequiredWorkingHoursPerPerson(staff);
 
+    }
+
+    public double calculateWorkingHourCapacity(Staff staff) {
+        // henter det totale antal timer, en freelancer er hyret til arbejde på et bestemt projekt
+        double hoursHired = calculateTotalWorkingHoursPerPerson(staff);
+
+        // henter det antal timer, en freelancer skal bruge for at nå alt arbejdet ud fra mængden af rawMaterial
+        double hoursRequired = calculateRequiredWorkingHoursPerPerson(staff);
+
+        // udregner hvor stor en procentdel af arbejdstimer, der er hyret arbejdskraft til
+        return (hoursRequired / hoursHired) * 100;
     }
 }
