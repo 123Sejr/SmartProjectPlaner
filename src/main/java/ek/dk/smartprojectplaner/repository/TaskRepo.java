@@ -110,4 +110,32 @@ public class TaskRepo {
         return jdbcTemplate.query(sql, new PersonRowMapper(), taskId);
     }
 
+    //Henter den staff der er tilknyttet et bestemt projekt
+    public List<Person> getStaffFromProject(int projectId) {
+        String sql = """
+                SELECT person.name, person.role, project.name, person_id, project_id, work_hours, weeks_hired, project.id
+                FROM staff
+                JOIN person
+                ON staff.person_id = person.id
+                JOIN project
+                ON staff.project_id = project.id
+                WHERE project_id = ?
+                ORDER BY person.name
+                """;
+        return jdbcTemplate.query(sql, new PersonRowMapper(), projectId);
+    }
+
+    //Tilføjer staff til en opgave
+    public void addStaffToTaskAssignee(TaskAssignee taskAssignee) {
+        String sql = """
+                INSERT INTO task_assignee (person_id, task_id)
+                VALUES (?, ?)
+                """;
+        jdbcTemplate.update(
+                sql,
+                taskAssignee.getPersonId(),
+                taskAssignee.getTaskId()
+        );
+    }
+
 }

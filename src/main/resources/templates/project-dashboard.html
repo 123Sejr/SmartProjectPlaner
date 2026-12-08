@@ -20,9 +20,23 @@
             <span th:text="${project.getRawMaterial}"></span>
             <span>timer. </span>
             <span>
-            <a th:href="@{/{id}/update-raw-material(id=${project.id})}">Opdater råmateriale</a>
-        </span>
+                <a th:href="@{/{id}/update-raw-material(id=${project.id})}">Opdater råmateriale</a>
+            </span>
         </p>
+
+        <div class="staff-container">
+            <span>Staff:</span>
+            <p th:if="${#lists.isEmpty(staff)}">
+                <span>Intet staff er tilknyttet dette projekt</span>
+            </p>
+            <div class="staff" th:each="s : ${staff}">
+                <span th:text="${s.name}"></span>
+                <span>, </span>
+                <span th:text="${s.role}"></span>
+            </div>
+            <a th:href="@{/{id}/add-person-to-project-staff(id=${project.id})}">Tilføj person til staff</a>
+        </div>
+
         <a class="create-button" th:href="@{/{projectId}/create-subproject(projectId=${project.id})}">
             Opret nyt delprojekt</a>
     </div>

@@ -4,7 +4,9 @@ package ek.dk.smartprojectplaner.service;
 import ek.dk.smartprojectplaner.exception.DatabaseOperationException;
 import ek.dk.smartprojectplaner.exception.DuplicateIdException;
 import ek.dk.smartprojectplaner.exception.NotFoundException;
+import ek.dk.smartprojectplaner.model.Person;
 import ek.dk.smartprojectplaner.model.Project;
+import ek.dk.smartprojectplaner.model.Staff;
 import ek.dk.smartprojectplaner.repository.ProjectRepo;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -68,12 +70,25 @@ public class ProjectService {
         return repo.getAllProjects();
     }
 
+    public void addPersonToProjectStaff(Staff staff) {
+        try {
+            repo.addPersonToProjectStaff(staff);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Personen blev ikke fundet");
+        } catch (DataIntegrityViolationException e) {
+            throw new DuplicateIdException("Person med id: " + staff.getPerson_id() + " er allerede tilføjet.", e);
+        }
+    }
 
+    public List<Person> getAllPersons() {
+        return repo.getAllPersons();
+    }
 
+    public List<Person> getStaff(int projectId) {
+        return repo.getStaff(projectId);
+    }
 
-
-
-
-
-
+    public List<Person> getRemainingPersons(int projectId) {
+        return repo.getRemainingPersons(projectId);
+    }
 }

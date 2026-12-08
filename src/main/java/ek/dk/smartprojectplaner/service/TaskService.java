@@ -6,6 +6,7 @@ import ek.dk.smartprojectplaner.exception.NotFoundException;
 import ek.dk.smartprojectplaner.model.Person;
 import ek.dk.smartprojectplaner.model.SubProject;
 import ek.dk.smartprojectplaner.model.Task;
+import ek.dk.smartprojectplaner.model.TaskAssignee;
 import ek.dk.smartprojectplaner.repository.TaskRepo;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -73,6 +74,24 @@ public class TaskService {
             return repo.getAssignee(taskId);
         } catch (EmptyResultDataAccessException e) {
             throw new NotFoundException("Ingen mennesker er tilknyttet opgaver.");
+        }
+    }
+
+    public List<Person> getStaffFromProject(int projectId) {
+        try {
+            return repo.getStaffFromProject(projectId);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Ingen mennesker er tilknyttet opgaver.");
+        }
+    }
+
+    public void addStaffToTaskAssignee(TaskAssignee taskAssignee) {
+        try {
+            repo.addStaffToTaskAssignee(taskAssignee);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Task assignee blev ikke fundet");
+        } catch (DataIntegrityViolationException e) {
+            throw new DuplicateIdException("Task assignee med id: " + taskAssignee.getPersonId() + " er allerede tilføjet.", e);
         }
     }
 }

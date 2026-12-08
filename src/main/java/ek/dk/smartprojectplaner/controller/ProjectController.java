@@ -1,9 +1,6 @@
 package ek.dk.smartprojectplaner.controller;
 
-import ek.dk.smartprojectplaner.model.AppUser;
-import ek.dk.smartprojectplaner.model.Project;
-import ek.dk.smartprojectplaner.model.SubProject;
-import ek.dk.smartprojectplaner.model.Task;
+import ek.dk.smartprojectplaner.model.*;
 import ek.dk.smartprojectplaner.service.AppUserService;
 import ek.dk.smartprojectplaner.service.ProjectService;
 import ek.dk.smartprojectplaner.service.SubProjectService;
@@ -35,7 +32,7 @@ public class ProjectController {
         model.addAttribute("project", service.getProjectById(id));
         model.addAttribute("subprojects", subProjectService.getAllSubProjectsByProjectId(id));
         model.addAttribute("tasks", taskService.getAllTasksOfProject(id));
-
+        model.addAttribute("staff", service.getStaff(id));
         return "project-dashboard";
     }
 
@@ -110,5 +107,25 @@ public class ProjectController {
         return "show-all-projects";
     }
 
+    //GET-endpoint, der tilføjer en eksisterende person til et projekt
+    //Returnere html siden "add-person-to-project-staff"
+    @GetMapping("/{id}/add-person-to-project-staff")
+    public String addPersonToProjectStaff(@PathVariable int id, Model model) {
+        model.addAttribute("projectId", id);
+        model.addAttribute("persons", service.getRemainingPersons(id));
+        System.out.println(service.getRemainingPersons(id));
+        System.out.println(service.getStaff(id));
+        return "add-person-to-project-staff";
+    }
+
+    //POST-endpoint, der gemmer den nytilføjet person til projektets staff
+    //Returnere html siden "save-person-to-project-staff"
+    @PostMapping("/{id}/save-person-to-project-staff")
+    public String savePersonToProjectStaff(@PathVariable int id, Model model, @ModelAttribute Staff staff) {
+        model.addAttribute("projectId", id);
+        model.addAttribute("staff", staff);
+        service.addPersonToProjectStaff(staff);
+        return "save-person-to-project-staff";
+    }
 
 }

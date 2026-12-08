@@ -2,6 +2,7 @@ package ek.dk.smartprojectplaner.controller;
 
 import ek.dk.smartprojectplaner.model.SubTask;
 import ek.dk.smartprojectplaner.model.Task;
+import ek.dk.smartprojectplaner.model.TaskAssignee;
 import ek.dk.smartprojectplaner.service.SubTaskService;
 import ek.dk.smartprojectplaner.service.TaskService;
 import org.springframework.stereotype.Controller;
@@ -30,6 +31,7 @@ public class TaskController {
         List<SubTask> subTasks = subTaskService.getAllSubTasksByTaskId(taskId);
         model.addAttribute("subTasks", subTasks);
         model.addAttribute("assignee", service.getAssignee(taskId));
+        //Skal tilføje projectId her, da den skal bruges til "/{projectId}/add-staff-to-task-assignee"
         return "show-task";
     }
 
@@ -69,4 +71,26 @@ public class TaskController {
         service.deleteTask(task);
         return "delete-task";
     }
+
+    //GET-endpoint, der tilføjer project staff til en bestemt task/opgave
+    //Returnere html siden "add-staff-to-task-assignee"
+    @GetMapping("/{projectId}/add-staff-to-task-assignee")
+    public String addStaffToTaskAssignee(@PathVariable int projectId, Model model) {
+        model.addAttribute("projectId", projectId);
+        model.addAttribute("staff", service.getStaffFromProject(projectId));
+        System.out.println(service.getStaffFromProject(1));
+        return "add-staff-to-task-assignee";
+    }
+
+    //POST-endpoint, der gemmer staff som en task_assignee
+    //Returnere html siden "save-staff-to-task-assignee"
+    @PostMapping("/{projectId}/save-staff-to-task-assignee")
+    public String saveStaffToTaskAssignee(@PathVariable int projectId, Model model, @ModelAttribute TaskAssignee taskAssignee) {
+        model.addAttribute("projectId", projectId);
+        model.addAttribute("taskAssignee", taskAssignee);
+        service.addStaffToTaskAssignee(taskAssignee);
+        return "save-staff-to-task-assignee";
+    }
+
+
 }

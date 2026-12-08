@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tilføj person til projekt staff</title>
+</head>
+<body>
+
+<div class="addPersonToStaff" align="center">
+    <h1>Tilføj person til staff</h1>
+    <span>Vælg en person fra listen</span>
+    <form method="post"
+          th:action="@{/{id}/save-person-to-project-staff(id=${projectId})}">
+        <label for="dropdown">
+            <select id="dropdown" class="dropdown" name="person_id">
+                <option th:each="person : ${persons}"
+                        th:value="${person.id}"
+                        th:text="${person.name}">
+                </option>
+            </select>
+        </label>
+        <br />
+        <label for="project_id">Indtast projektets id: </label>
+        <input id="project_id" type="number" name="project_id" required>
+        <br />
+        <label for="work_hours">Indtast personens arbejdstimer: </label>
+        <input id="work_hours" type="number" name="work_hours" required>
+        <br />
+        <label for="weeks_hired">Indtast mange uger personen er hyret: </label>
+        <input id="weeks_hired" type="number" name="weeks_hired" required>
+        <br />
+        <label for="submit"></label>
+        <button id="submit" type="submit">Gem</button>
+    </form>
+</div>
+
+<!--person_id, project_id, work_hours, weeks_hired-->
+
+</body>
+</html>
