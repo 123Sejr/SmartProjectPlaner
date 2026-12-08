@@ -145,3 +145,10 @@ thead {
     background-color: #1d4e82;
     color: white;
 }
+
+.dates {
+    p {
+        opacity: 80%;
+        font-style: italic;
+    }
+}

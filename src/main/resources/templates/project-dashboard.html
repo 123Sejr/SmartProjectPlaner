@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/common.css}">
     <link rel="stylesheet" th:href="@{/project-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/chart-style.css}">
     <title>Projekt dashboard</title>
 </head>
 <body>
@@ -13,15 +14,24 @@
     <h1>Smart Project Planer</h1>
 </header>
 <main>
-    <h1 th:text="${project.name}"></h1>
     <div>
+        <h1 th:text="${project.name}"></h1>
+        <p class="dates">
+            <span th:text="${project.startDate}"></span>
+            <span> - </span>
+            <span th:text="${project.endDate}"></span>
+        </p>
+        <p th:text="${project.desc}"></p>
+    </div>
+    <div>
+        <h2>Estimater</h2>
         <div class="rawmaterial">
             <h3>
                 <span>Nuværende råmateriale:</span>
                 <span th:text="${project.rawMaterial}"></span>
                 <span>timer</span>
             </h3>
-            <a th:href="@{/{id}/update-raw-material(id=${project.id})}">Opdater råmateriale</a>
+            <a class="create-button" th:href="@{/{id}/update-raw-material(id=${project.id})}">Opdater råmateriale</a>
         </div>
         <p>
             <span>Til sammenligning med det nuværende råmateriale på</span>
@@ -31,26 +41,32 @@
             <span> arbejdstimer.</span>
         </p>
     </div>
-    <table th:unless="${#lists.isEmpty(staffData)}">
-        <thead>
-        <tr>
-            <th>Navn</th>
-            <th>Rolle</th>
-            <th>Timer hyret</th>
-            <th>Nødvendige arbejdstimer</th>
-            <th>Resterende arbejdstimer</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="data : ${staffData}">
-            <td th:text="${data.staff.name}"></td>
-            <td th:text="${data.staff.role}"></td>
-            <td th:text="${data.workHours}"></td>
-            <td th:text="${data.requiredHours}"></td>
-            <td th:text="${data.remainingHours}"></td>
-        </tr>
-        </tbody>
-    </table>
+    <div class="chart-row" th:each="data : ${staffData}">
+        <div class="chart-label">
+            <span th:text="${data.staff.name}"></span>
+            <span>(</span>
+            <span th:text="${data.staff.role}"></span>
+            <span>)</span>
+        </div>
+        <div class="chart-track">
+            <div class="chart-bar" th:style="${data.percentVar}">
+                <span th:unless="${project.rawMaterial} == 0" class="bar-text" th:text="${data.percent}"></span>
+            </div>
+        </div>
+        <div class="chart-values">
+            <div>
+                <span>Nødvendige timer: </span>
+                <span th:text="${data.hoursRequired}"></span>
+            </div>
+            <div>
+                <span>Tilgængelige timer: </span>
+                <span th:text="${data.hoursAvailable}"></span>
+            </div>
+        </div>
+    </div>
+
+<!--    <table th:unless="${#lists.isEmpty(staffData)}">-->
+
     <div class="dashboard-header">
         <h2>Delprojekter</h2>
         <a class="create-button" th:href="@{/{projectId}/create-subproject(projectId=${project.id})}">Opret nyt

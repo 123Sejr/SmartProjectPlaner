@@ -38,15 +38,34 @@ public class ProjectController {
         double totalWorkHours = calculator.calculateTotalWorkingHoursPerProject(id);
         model.addAttribute("totalWorkHours", totalWorkHours);
 
+        // opretter en liste af staff, der er tilknyttet projektet (har det som foreign key)
         List<Staff> staffList = calculator.getAllStaffOnProjectById(id);
+
+        // I et enkelt thymeleaf for each loop, skal der bruges data både fra staff objekterne
+        // og fra udregninger, der relaterer sig både til det staff objekt og til projects rawMaterial
+        // For at kunne loopes igennem denne data, oprettes en liste af Maps, hvor både staff objekter
+        // og relaterede udregninger ligger
+
+        // Opretter en tom liste af Maps
         List<Map<String, Object>> staffData = new ArrayList<>();
 
+        // opretter en Map for hver staff i den staffList, vi oprettede foroven.
+        // Derefter tilføjes data til den nyoprettede Map.
+        // Hver map indeholder således et Staff objekt og resultaterne af relaterede udregninger
         for (Staff staff : staffList) {
             Map<String, Object> data = new HashMap<>();
             data.put("staff", staff);
-            data.put("workHours", staff.getTotalWorkHours());
-            data.put("requiredHours", calculator.calculateRequiredWorkingHoursPerPerson(staff));
-            data.put("remainingHours", calculator.calculateRemainingWorkingHours(staff));
+
+            // antal timer en freelancer er hyret til pt (ugentlige arbejdstimer * uger hyret)
+            data.put("hoursAvailable", calculator.calculateTotalWorkingHoursPerPerson(staff));
+
+            // det antal timer en freelancer skal bruger, for at udføre sit arbejde, baseret på mængden af råmateriale
+            data.put("hoursRequired", calculator.calculateRequiredWorkingHoursPerPerson(staff));
+
+            data.put("percent", calculator.calculateWorkingHourCapacity(staff) + "%");
+
+            // en String, som skal bruges som en procent value, der sætter bredden (--w er for width) af en bar
+            data.put("percentVar", "--w:" + calculator.calculateWorkingHourCapacity(staff) + "%");
             staffData.add(data);
         }
 
