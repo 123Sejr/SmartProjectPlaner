@@ -1,9 +1,7 @@
 package ek.dk.smartprojectplaner.controller;
 
-import ek.dk.smartprojectplaner.model.SubProject;
 import ek.dk.smartprojectplaner.model.SubTask;
 import ek.dk.smartprojectplaner.model.Task;
-import ek.dk.smartprojectplaner.repository.ProjectRepo;
 import ek.dk.smartprojectplaner.service.SubProjectService;
 import ek.dk.smartprojectplaner.service.SubTaskService;
 import ek.dk.smartprojectplaner.service.TaskService;
