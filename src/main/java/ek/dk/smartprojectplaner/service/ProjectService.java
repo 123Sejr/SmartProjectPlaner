@@ -10,7 +10,6 @@ import ek.dk.smartprojectplaner.model.Staff;
 import ek.dk.smartprojectplaner.repository.ProjectRepo;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.dao.DuplicateKeyException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 
@@ -70,6 +69,9 @@ public class ProjectService {
         return repo.getAllProjects();
     }
 
+    public String getPersonNameById(int id) {
+        return repo.getPersonNameById(id);
+    }
     public void addPersonToProjectStaff(Staff staff) {
         try {
             repo.addPersonToProjectStaff(staff);

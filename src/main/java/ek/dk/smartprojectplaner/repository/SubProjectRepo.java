@@ -115,4 +115,14 @@ public class SubProjectRepo {
 
         return allTasks;
     }
+
+    public int getProjectIdBySubProjectId(int subProjectId) {
+        String sql = """
+                    SELECT project_id
+                    FROM sub_project
+                    WHERE id = ?
+                    """;
+
+        return jdbcTemplate.queryForObject(sql, Integer.class, subProjectId);
+    }
 }

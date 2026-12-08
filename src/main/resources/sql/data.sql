@@ -36,8 +36,8 @@ VALUES (1, '1. gennemklip', '2026-12-08', '2027-01-14', 'Dette er første gennem
        (3, 'Flashback scener i sort/hvid', '2027-04-07', '2027-04-12', '',8),
        (4, 'Klargøring af første materiale', '2026-12-08', '2026-12-10', 'Forbered det første råmateriale til klipperen', 2);
 
-INSERT INTO sub_task (name, start_date, end_date, description, task_id)
-VALUES ('Delopgave til første gennemklip', '2026-12-08', '2027-01-14', 'Beskrivelse af delopgave', 1);
+INSERT INTO sub_task (name, description, task_id)
+VALUES ('Delopgave til første gennemklip', 'Beskrivelse af delopgave', 1);
 
 
 INSERT INTO person (id, name, role)

@@ -1,5 +1,8 @@
 package ek.dk.smartprojectplaner.controller;
 
+import ek.dk.smartprojectplaner.model.Project;
+import ek.dk.smartprojectplaner.model.Staff;
+import ek.dk.smartprojectplaner.service.*;
 import ek.dk.smartprojectplaner.model.*;
 import ek.dk.smartprojectplaner.service.AppUserService;
 import ek.dk.smartprojectplaner.service.ProjectService;
@@ -9,7 +12,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Controller
 public class ProjectController {
@@ -17,13 +23,15 @@ public class ProjectController {
     private final AppUserService appUserService;
     private final SubProjectService subProjectService;
     private final TaskService taskService;
+    private final Calculator calculator;
 
     public ProjectController(ProjectService service, AppUserService appUserService, SubProjectService subProjectService,
-                             TaskService taskService) {
+                             TaskService taskService, Calculator calculator) {
         this.service = service;
         this.appUserService = appUserService;
         this.subProjectService = subProjectService;
         this.taskService = taskService;
+        this.calculator = calculator;
 
     }
 
@@ -32,6 +40,23 @@ public class ProjectController {
         model.addAttribute("project", service.getProjectById(id));
         model.addAttribute("subprojects", subProjectService.getAllSubProjectsByProjectId(id));
         model.addAttribute("tasks", taskService.getAllTasksOfProject(id));
+        double totalWorkHours = calculator.calculateTotalWorkingHoursPerProject(id);
+        model.addAttribute("totalWorkHours", totalWorkHours);
+
+        List<Staff> staffList = calculator.getAllStaffOnProjectById(id);
+        List<Map<String, Object>> staffData = new ArrayList<>();
+
+        for (Staff staff : staffList) {
+            Map<String, Object> data = new HashMap<>();
+            data.put("staff", staff);
+            data.put("workHours", staff.getTotalWorkHours());
+            data.put("requiredHours", calculator.calculateRequiredWorkingHoursPerPerson(staff));
+            data.put("remainingHours", calculator.calculateRemainingWorkingHours(staff));
+            staffData.add(data);
+        }
+
+        model.addAttribute("staffData", staffData);
+
         model.addAttribute("staff", service.getStaff(id));
         return "project-dashboard";
     }

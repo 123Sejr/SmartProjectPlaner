@@ -3,11 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/common.css}">
-    <meta http-equiv="refresh" content="5 ; http://localhost:8080/1/project-dashboard">
+    <meta th:with="url=@{/{projectId}/project-dashboard(projectId=${project.id})}"
+          http-equiv="refresh"
+          th:content="|3; url=${url}|">
     <title>Råmateriale opdateret</title>
 </head>
 <body>
-<div class="confirmation-box" align="center">
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<div class="confirmation-box">
     <h2>Råmaterialets timer er nu opdateret og gemt</h2>
     <span>Du vil blive ført tilbage til oversigt om få sekunder...</span>
 </div>

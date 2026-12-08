@@ -6,6 +6,9 @@
     <title>Vis opgave</title>
 </head>
 <body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
 <main>
     <h2 th:text="${task.name}"></h2>
     <div class="dates">
@@ -56,12 +59,6 @@
                         </div>
                     </div>
                     <a th:href="@{/{projectId}/add-staff-to-task-assignee(projectId=${projectId})}">Tilføj staff</a>
-                </div>
-
-                <div class="dates">
-                    <span th:text="${task.startDate}"></span>
-                    <span> til </span>
-                    <span th:text="${task.endDate}"></span>
                 </div>
             </div>
             <div>

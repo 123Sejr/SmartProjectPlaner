@@ -24,7 +24,7 @@ public class TaskService {
         this.repo = repo;
     }
 
-    public Task getTaskFromId(int id){
+    public Task getTaskFromId(int id) {
         try {
             return repo.getTaskFromId(id);
         } catch (EmptyResultDataAccessException e) {
@@ -32,15 +32,15 @@ public class TaskService {
         }
     }
 
-    public List<Task> getAllTasksOfSubProject(int subProjectId){
+    public List<Task> getAllTasksOfSubProject(int subProjectId) {
         return repo.getAllTasksOfSubProject(subProjectId);
     }
 
-    public List<Task> getAllTasksOfProject(int projectId){
+    public List<Task> getAllTasksOfProject(int projectId) {
         return repo.getAllTasksOfProject(projectId);
     }
 
-    public void createTask(Task task, int subProjectId){
+    public void createTask(Task task, int subProjectId) {
         try {
             repo.createTask(task, subProjectId);
         } catch (DataIntegrityViolationException e) {
@@ -52,7 +52,7 @@ public class TaskService {
     }
 
     // catcher fejlen hvis task ikke eksisterer
-    public void editTask(Task task){
+    public void editTask(Task task) {
         try {
             repo.editTask(task);
         } catch (EmptyResultDataAccessException e) {
@@ -61,7 +61,7 @@ public class TaskService {
     }
 
     // catcher fejlen hvis task ikke eksisterer
-    public void deleteTask(Task task){
+    public void deleteTask(Task task) {
         try {
             repo.deleteTask(task);
         } catch (EmptyResultDataAccessException e) {
@@ -69,11 +69,19 @@ public class TaskService {
         }
     }
 
-    public List<Person> getAssignee(int taskId){
+    public List<Person> getAssignee(int taskId) {
         try {
             return repo.getAssignee(taskId);
         } catch (EmptyResultDataAccessException e) {
             throw new NotFoundException("Ingen mennesker er tilknyttet opgaver.");
+        }
+    }
+
+    public int getProjectIdByTaskId(int taskId) {
+        try {
+            return repo.getProjectIdByTaskId(taskId);
+        } catch (NullPointerException e) {
+            throw new NotFoundException("Problem med konvertering fra Integer til int når int er null");
         }
     }
 
