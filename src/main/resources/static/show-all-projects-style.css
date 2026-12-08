@@ -24,7 +24,8 @@
 }
 
 .edit-symbol {
-    display: inline-flex;
+    display: flex;
+    justify-content: flex-end;
 
     a {
         margin: 0;
