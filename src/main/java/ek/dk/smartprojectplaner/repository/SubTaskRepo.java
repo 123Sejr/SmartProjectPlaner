@@ -31,7 +31,7 @@ public class SubTaskRepo {
     //Metode der henter alle delopgaver, der er tilknyttet til et bestemt opgave/opgaveId
     public List<SubTask> getAllSubTasksByTaskId(int taskId) {
         String sql = """
-                SELECT id, name, description, start_date, end_date, task_id
+                SELECT id, name, description, task_id
                 FROM sub_task
                 WHERE task_id = ?
                 """;
@@ -41,15 +41,13 @@ public class SubTaskRepo {
     //Opretter en ny delopgave, der er tilknyttet en bestemt opgave
     public void createSubTask(SubTask subTask, int taskId) {
         String sql = """
-                INSERT INTO sub_task (name, description, start_date, end_date, task_id)
-                VALUES (?, ?, ?, ?, ?)
+                INSERT INTO sub_task (name, description, task_id)
+                VALUES (?, ?, ?)
                 """;
         jdbcTemplate.update(
                 sql,
                 subTask.getName(),
                 subTask.getDescription(),
-                subTask.getStartDate(),
-                subTask.getEndDate(),
                 subTask.getTaskId()
         );
     }
@@ -59,9 +57,7 @@ public class SubTaskRepo {
         String sql = """
                 UPDATE sub_task
                 SET name = ?,
-                description = ?,
-                start_date = ?,
-                end_date = ?
+                description = ?
                 WHERE id = ?
                 """;
 
@@ -69,8 +65,6 @@ public class SubTaskRepo {
                 sql,
                 subTask.getName(),
                 subTask.getDescription(),
-                subTask.getStartDate(),
-                subTask.getEndDate(),
                 subTask.getId());
     }
 
