@@ -70,6 +70,7 @@ public class SubTaskRepo {
 
     // Tager imod en subtask of sletter den
     public void deleteSubTask(SubTask subTask){
+        jdbcTemplate.update("DELETE FROM subtask_assignee WHERE subtask_id = ?", subTask.getId());
         jdbcTemplate.update("DELETE FROM sub_task WHERE id = ?", subTask.getId());
     }
 
