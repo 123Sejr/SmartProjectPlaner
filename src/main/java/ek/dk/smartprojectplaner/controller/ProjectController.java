@@ -62,10 +62,19 @@ public class ProjectController {
             // det antal timer en freelancer skal bruger, for at udføre sit arbejde, baseret på mængden af råmateriale
             data.put("hoursRequired", calculator.calculateRequiredWorkingHoursPerPerson(staff));
 
-            data.put("percent", calculator.calculateWorkingHourCapacity(staff) + "%");
+            // den procent hoursRequired udgør af hoursAvailable
+            data.put("percent", calculator.calculateWorkingHourCapacity(staff));
 
-            // en String, som skal bruges som en procent value, der sætter bredden (--w er for width) af en bar
+            // variabel der indeholder procentudregningen foroven sammen med den nødvendige formatering
+            // til at sætte bredden af en bar (--w er variablen for width, der bruges a stylesheet'et)
             data.put("percentVar", "--w:" + calculator.calculateWorkingHourCapacity(staff) + "%");
+
+            // hoursRequired som bredde variabel
+            data.put("pixelRequired", "--w:" + calculator.calculateRequiredWorkingHoursPerPerson(staff) + "px");
+
+            // hoursAvailable som bredde variabel
+            data.put("pixelAvailable", "--w:" + calculator.calculateTotalWorkingHoursPerPerson(staff) + "px");
+
             staffData.add(data);
         }
 

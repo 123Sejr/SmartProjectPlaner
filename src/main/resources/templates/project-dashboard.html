@@ -38,17 +38,48 @@
     </div>
     <div class="chart-row" th:each="data : ${staffData}">
         <div class="chart-label">
-            <span th:text="${data.staff.name}"></span>
-            <span>(</span>
+            <h3 th:text="${data.staff.name}"></h3>
+            <span>Job: </span>
             <span th:text="${data.staff.role}"></span>
-            <span>)</span>
         </div>
-        <div class="chart-track">
+        <div class="chart-track" th:unless="${data.percent} > 94">
             <div class="chart-bar" th:style="${data.percentVar}">
-                <span th:unless="${project.rawMaterial} == 0" class="bar-text" th:text="${data.percent}"></span>
+                <div th:unless="${project.rawMaterial} < 1" class="bar-text">
+                    <span th:text="${data.percent}"></span>
+                    <span>%</span>
+                </div>
             </div>
         </div>
-        <div class="chart-values">
+        <div th:if="${data.percent > 94 && data.percent < 100}">
+            <p class="warning-text">OBS: Nødvendige timer nærmer sig tilgængelige timer.</p>
+            <div class="warning-track" >
+                <div class="warning-bar" th:style="${data.percentVar}">
+                    <div class="bar-text">
+                        <span th:text="${data.percent}"></span>
+                        <span>%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-container" th:if="${data.percent} >= 100">
+            <p class="warning-text">ADVARSEL! Nødvendige timer overstiger tilgængelige timer!</p>
+            <div class="over-capacity-container">
+                <div id="over-capacity-bar" class="over-capacity-bar" th:style="${data.pixelRequired}"></div>
+                <label for="capacity-bar">
+                    <span th:text="${data.hoursRequired}"></span>
+                    <span> arbejdstimers nødvendige</span>
+                </label>
+            </div>
+            <div class="over-capacity-container">
+                <div id="capacity-bar" class="capacity-bar" th:style="${data.pixelAvailable}"></div>
+                <label for="capacity-bar">
+                    <span th:text="${data.hoursAvailable}"></span>
+                    <span> arbejdstimer tilgængelige</span>
+                </label>
+            </div>
+        </div>
+        <div class="chart-values" th:unless="${data.percent} >= 100">
             <div>
                 <span>Nødvendige timer: </span>
                 <span th:text="${data.hoursRequired}"></span>

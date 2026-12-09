@@ -23,8 +23,27 @@
 .chart-row {
     display: grid;
     margin-block: 2rem;
-    margin-inline: 1rem;
     gap: 7px;
+    margin-inline: 12px;
+
+    h3 {
+        padding: 0;
+    }
+}
+
+.chart-label {
+    margin: 0;
+    padding: 0;
+
+    h3 {
+        padding-block: 0;
+        margin-block: 10px;
+    }
+
+    span {
+        padding-block: 0;
+        margin-block: 0;
+    }
 }
 
 .chart-track {
@@ -53,19 +72,80 @@
 
 .bar-text {
     font-size: 80%;
+    font-weight: bold;
     color: white;
-    opacity: 75%;
+    opacity: 85%;
 }
 
 .chart-values {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-block: 10px;
 }
 
-/* Hver farve bliver gemt i variable --bar-bg til brug i de tre forskellige elementer, der deler farve
-   Starter fra child 3, da de første par børn af chart-row ikke er en del baren, men af label tekst*/
-.chart-row:nth-child(3) { --bar-bg: #078c62}
-.chart-row:nth-child(4) { --bar-bg: #6e33d2}
-.chart-row:nth-child(5) { --bar-bg: #c32659}
-.chart-row:nth-child(6) { --bar-bg: #0168d9}
+.warning-track {
+    height: 2rem;
+    border-radius: 1rem;
+    background: #f59090;
+    overflow: hidden;
+    outline: #7e1a24 5px solid;
+    outline-offset: -1px;
+    box-sizing: border-box;
+}
+
+.warning-bar {
+    width: var(--w);
+    height: 100%;
+    border-radius: 1rem;
+    background: #da1d1d;
+    transform-origin: left;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.warning-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #bf1515;
+    text-align: center;
+    margin: 10px;
+    padding: 0;
+}
+
+.over-capacity-container {
+    margin-inline: 2rem;
+    display: flex;
+    justify-content: start;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.over-capacity-bar {
+    width: var(--w);
+    height: 1rem;
+    border-radius: 1rem;
+    background: #da1d1d;
+    transform-origin: left;
+    display: flex;
+    box-sizing: border-box;
+
+}
+
+.capacity-bar {
+    width: var(--w);
+    height: 1rem;
+    border-radius: 1rem;
+    background: var(--bar-bg);
+    transform-origin: left;
+    display: flex;
+    box-sizing: border-box;
+
+}
+
+/* Hver farve bliver gemt i variable --bar-bg til brug i de tre forskellige elementer, der deler farve*/
+.chart-row:nth-child(4) { --bar-bg: #078c62}
+.chart-row:nth-child(5) { --bar-bg: #6e33d2}
+.chart-row:nth-child(6) { --bar-bg: #c32659}
+.chart-row:nth-child(7) { --bar-bg: #0168d9}

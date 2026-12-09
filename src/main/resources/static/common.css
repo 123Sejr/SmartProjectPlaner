@@ -41,7 +41,7 @@ h2 {
 }
 
 h3 {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     color: #263b5e;
 }
 
@@ -119,7 +119,7 @@ label {
 }
 
 .delete-button:hover {
-    background-color: #7e1a24;
+    background-color: #bf1515;
     transform: translateY(-3px);
     box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
 
