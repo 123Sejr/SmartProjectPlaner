@@ -9,7 +9,7 @@ public class Project {
     private String desc;
     private LocalDate startDate;
     private LocalDate endDate;
-    private Float rawMaterial;
+    private Float rawMaterial = 0f; //Definerer rawMaterial til 0 hvis intet rawMaterial er givet. Brugt til at oprette et projekt med 0 rawMaterial timer.
     private int postProducerId;
 
     public Project() {

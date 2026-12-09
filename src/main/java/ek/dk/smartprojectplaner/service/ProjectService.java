@@ -21,14 +21,16 @@ public class ProjectService {
         this.repo = repo;
     }
 
-    public void createProject(Project project) {
+    public int createProject(Project project) {
+        int projectId;
         try {
-            repo.createProject(project);
+            projectId = repo.createProject(project);
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateIdException("Id: " + project.getId() + " eksisterer allerede.", e);
         } catch (DataAccessException e) {
             throw new DatabaseOperationException("Projekt kunne ikke oprettes.", e);
         }
+        return projectId;
     }
 
     public Project getProjectById(int id) {

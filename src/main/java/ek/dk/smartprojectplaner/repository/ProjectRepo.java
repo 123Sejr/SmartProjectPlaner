@@ -5,8 +5,12 @@ import ek.dk.smartprojectplaner.model.Staff;
 import ek.dk.smartprojectplaner.utility.ProjectRowMapper;
 import ek.dk.smartprojectplaner.utility.StaffRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
+import java.sql.PreparedStatement;
+import java.sql.Statement;
 import java.util.List;
 
 @Repository
@@ -24,20 +28,29 @@ public class ProjectRepo {
 
     }
 
-    public void createProject(Project project) {
+    public int createProject(Project project) {
         String sql = """
                 INSERT INTO project (name, start_date, end_date, description, raw_material, post_producer)
                 VALUES (?, ?, ?, ?, ?, ?)""";
 
-        jdbcTemplate.update(
-                sql,
-                project.getName(),
-                project.getStartDate(),
-                project.getEndDate(),
-                project.getDesc(),
-                project.getRawMaterial(),
-                project.getPostProducerId()
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+
+        jdbcTemplate.update(connection -> {
+                    PreparedStatement ps = connection.prepareStatement(
+                            sql, Statement.RETURN_GENERATED_KEYS
+                    );
+                    ps.setString(1, project.getName());
+                    ps.setDate(2, java.sql.Date.valueOf(project.getStartDate()));
+                    ps.setDate(3, java.sql.Date.valueOf(project.getEndDate()));
+                    ps.setString(4, project.getDesc());
+                    ps.setFloat(5, project.getRawMaterial());
+                    ps.setInt(6, project.getPostProducerId());
+                    return ps;
+                },
+                keyHolder
         );
+        Number key = keyHolder.getKey();
+        return key.intValue();
 
     }
 
