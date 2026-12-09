@@ -1,6 +1,7 @@
 package ek.dk.smartprojectplaner.repository;
 
 import ek.dk.smartprojectplaner.model.Project;
+import ek.dk.smartprojectplaner.model.Staff;
 import ek.dk.smartprojectplaner.service.ProjectService;
 import org.junit.jupiter.api.Test;
 
@@ -83,6 +84,19 @@ class ProjectRepoTest {
         repo.updateRawMaterial(project, 5F);
 
         assertThat(project.getRawMaterial().equals(15F));
+    }
+
+    @Test
+    void shouldRemovePersonFromProjectStaff() {
+        Staff staff = repo.getStaffMemberByProject(1, 1);
+
+        repo.removePersonFromProjectStaff(staff);
+
+        List<Staff> allStaff = repo.getAllStaffOnProjectById(1);
+
+        assertThat(allStaff).isNotNull();
+        assertThat(allStaff.size()).isEqualTo(1);
+        assertThat(allStaff.get(0).getPerson_id()).isEqualTo(2);
     }
 
 }
