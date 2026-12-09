@@ -69,6 +69,10 @@ public class ProjectService {
         return repo.getAllProjects();
     }
 
+    public List<Staff> getAllStaffOnProjectById(int projectId) {
+        return repo.getAllStaffOnProjectById(projectId);
+    }
+
     public String getPersonNameById(int id) {
         return repo.getPersonNameById(id);
     }
@@ -82,12 +86,16 @@ public class ProjectService {
         }
     }
 
-    public List<Person> getAllPersons() {
-        return repo.getAllPersons();
+    public void removePersonFromProjectStaff(Staff staff) {
+        try {
+            repo.removePersonFromProjectStaff(staff);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Staff blev ikke fundet");
+        }
     }
 
-    public List<Person> getStaff(int projectId) {
-        return repo.getStaff(projectId);
+    public List<Person> getAllPersons() {
+        return repo.getAllPersons();
     }
 
     public List<Person> getRemainingPersons(int projectId) {

@@ -3,7 +3,6 @@ package ek.dk.smartprojectplaner.controller;
 import ek.dk.smartprojectplaner.model.Project;
 import ek.dk.smartprojectplaner.model.Staff;
 import ek.dk.smartprojectplaner.service.*;
-import ek.dk.smartprojectplaner.model.*;
 import ek.dk.smartprojectplaner.service.AppUserService;
 import ek.dk.smartprojectplaner.service.ProjectService;
 import ek.dk.smartprojectplaner.service.SubProjectService;
@@ -57,7 +56,7 @@ public class ProjectController {
 
         model.addAttribute("staffData", staffData);
 
-        model.addAttribute("staff", service.getStaff(id));
+        //model.addAttribute("staff", service.getStaff(id));
         return "project-dashboard";
     }
 
@@ -135,11 +134,10 @@ public class ProjectController {
     //GET-endpoint, der tilføjer en eksisterende person til et projekt
     //Returnere html siden "add-person-to-project-staff"
     @GetMapping("/{id}/add-person-to-project-staff")
-    public String addPersonToProjectStaff(@PathVariable int id, Model model) {
+    public String addPersonToProjectStaff(@PathVariable int id, Model model, Staff staff) {
         model.addAttribute("projectId", id);
         model.addAttribute("persons", service.getRemainingPersons(id));
-        System.out.println(service.getRemainingPersons(id));
-        System.out.println(service.getStaff(id));
+        model.addAttribute("staff", staff);
         return "add-person-to-project-staff";
     }
 
@@ -151,6 +149,25 @@ public class ProjectController {
         model.addAttribute("staff", staff);
         service.addPersonToProjectStaff(staff);
         return "save-person-to-project-staff";
+    }
+
+    //GET-endpoint, der fjerner en person fra projektets staff
+    //Returnere html siden "remove-person-from-project-staff"
+    @GetMapping("/{id}/remove-person-from-project-staff")
+    public String removePersonToProjectStaff(@PathVariable int id, Model model) {
+        model.addAttribute("staff", service.getAllStaffOnProjectById(id));
+        model.addAttribute("id", id);
+        return "remove-person-from-project-staff";
+    }
+
+    //POST-endpoint, der gemmer den nye liste af projektets staff
+    //Returnere html siden "removed-from-project-staff"
+    @PostMapping("/{id}/remove-person-from-project-staff")
+    public String updateProjectStaff(@PathVariable int id, Model model, @ModelAttribute Staff staff) {
+        model.addAttribute("staff", staff);
+        model.addAttribute("id", id);
+        service.removePersonFromProjectStaff(staff);
+        return "removed-from-project-staff";
     }
 
 }

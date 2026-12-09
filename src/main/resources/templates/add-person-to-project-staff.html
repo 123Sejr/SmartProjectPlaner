@@ -1,12 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+>
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
     <title>Tilføj person til projekt staff</title>
 </head>
 <body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
 
-<div class="addPersonToStaff" align="center">
+<div class="box" align="center">
     <h1>Tilføj person til staff</h1>
     <span>Vælg en person fra listen</span>
     <form method="post"
@@ -20,21 +26,19 @@
             </select>
         </label>
         <br />
-        <label for="project_id">Indtast projektets id: </label>
-        <input id="project_id" type="number" name="project_id" required>
+        <label for="project_id" hidden></label>
+        <input id="project_id" type="number" name="project_id" th:value="${projectId}" hidden>
         <br />
-        <label for="work_hours">Indtast personens arbejdstimer: </label>
-        <input id="work_hours" type="number" name="work_hours" required>
+        <label for="workHours">Indtast personens arbejdstimer: </label>
+        <input id="workHours" type="number" name="workHours" required>
         <br />
-        <label for="weeks_hired">Indtast mange uger personen er hyret: </label>
-        <input id="weeks_hired" type="number" name="weeks_hired" required>
+        <label for="weeksHired">Indtast mange uger personen er hyret: </label>
+        <input id="weeksHired" type="number" name="weeksHired" required>
         <br />
         <label for="submit"></label>
         <button id="submit" type="submit">Gem</button>
     </form>
 </div>
-
-<!--person_id, project_id, work_hours, weeks_hired-->
 
 </body>
 </html>

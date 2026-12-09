@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <title>Fjern staff fra task assignee</title>
+</head>
+<body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+
+<div class="removeFromTaskAssignee" align="center">
+    <h1>Fjern fra Task Assignee</h1>
+    <span>Vælg hvem du vil fjerne fra opgaven</span>
+    <form method="post"
+          th:action="@{/{taskId}/remove-staff-from-task-assignee(taskId=${taskId})}">
+        <label for="dropdown">
+            <select id="dropdown" class="dropdown" name="personId">
+                <option th:each="assignee : ${taskAssignee}"
+                        th:value="${assignee.id}"
+                        th:text="${assignee.name}">
+                </option>
+            </select>
+        </label>
+        <br />
+        <label for="submit"></label>
+        <button id="submit" type="submit">Fjern</button>
+    </form>
+</div>
+</body>
+</html>

@@ -4,10 +4,15 @@
 >
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="5 ; http://localhost:8080/1/project-dashboard"> <!--Projekt id skal kunne ændres-->
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <meta th:with="url=@{/{id}/project-dashboard(id=${projectId})}" http-equiv="refresh" th:content="|5; url=${url}|">
     <title>Gem person til staff</title>
 </head>
 <body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+
 <div class="confirmation-box" align="center">
     <span>Person med ID: </span>
     <span th:text="${staff.getPerson_id}"></span>

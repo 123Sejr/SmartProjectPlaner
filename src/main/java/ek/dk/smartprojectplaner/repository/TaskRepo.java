@@ -2,6 +2,7 @@ package ek.dk.smartprojectplaner.repository;
 
 import ek.dk.smartprojectplaner.model.*;
 import ek.dk.smartprojectplaner.utility.PersonRowMapper;
+import ek.dk.smartprojectplaner.utility.StaffRowMapper;
 import ek.dk.smartprojectplaner.utility.TaskRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -111,7 +112,6 @@ public class TaskRepo {
     }
 
     public int getProjectIdByTaskId(int taskId){
-
         String sql = """
                 SELECT project.id
                 FROM sub_project
@@ -124,8 +124,10 @@ public class TaskRepo {
 
         return jdbcTemplate.queryForObject(sql, Integer.class, taskId);
     }
+
+
     //Henter den staff der er tilknyttet et bestemt projekt
-    public List<Person> getStaffFromProject(int projectId) {
+    public List<Staff> getStaffFromProject(int projectId) {
         String sql = """
                 SELECT person.name, person.role, project.name, person_id, project_id, work_hours, weeks_hired, project.id
                 FROM staff
@@ -136,7 +138,7 @@ public class TaskRepo {
                 WHERE project_id = ?
                 ORDER BY person.name
                 """;
-        return jdbcTemplate.query(sql, new PersonRowMapper(), projectId);
+        return jdbcTemplate.query(sql, new StaffRowMapper(), projectId);
     }
 
     //Tilføjer staff til en opgave
@@ -150,6 +152,11 @@ public class TaskRepo {
                 taskAssignee.getPersonId(),
                 taskAssignee.getTaskId()
         );
+    }
+
+    //Fjerner en staff fra task assignee/en opgave
+    public void removeStaffFromTaskAssignee(TaskAssignee taskAssignee) {
+        jdbcTemplate.update("DELETE FROM task_assignee WHERE person_id = ?", taskAssignee.getPersonId());
     }
 
 }

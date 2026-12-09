@@ -1,10 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
     <title>Tilføj staff til task assignee</title>
 </head>
 <body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+
+<div class="addStaffToTaskAssignee" align="center">
+    <h1>Tilføj staff til task</h1>
+    <span>Vælg en person fra listen</span>
+    <form method="post"
+          th:action="@{/{taskId}/save-staff-to-task-assignee(taskId=${projectId})}">
+        <label for="dropdown">
+            <select id="dropdown" class="dropdown" name="personId">
+                <option th:each="s : ${staff}"
+                        th:value="${s.person_id}"
+                        th:text="${s.name}">
+                </option>
+            </select>
+        </label>
+        <br />
+        <label for="task_id" hidden></label>
+        <input id="task_id" type="number" name="task_id" th:value="${taskId}" hidden>
+        <br />
+        <label for="submit"></label>
+        <button id="submit" type="submit">Gem</button>
+    </form>
+</div>
+
 
 </body>
 </html>

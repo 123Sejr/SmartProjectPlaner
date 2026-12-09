@@ -3,10 +3,7 @@ package ek.dk.smartprojectplaner.service;
 import ek.dk.smartprojectplaner.exception.DatabaseOperationException;
 import ek.dk.smartprojectplaner.exception.DuplicateIdException;
 import ek.dk.smartprojectplaner.exception.NotFoundException;
-import ek.dk.smartprojectplaner.model.Person;
-import ek.dk.smartprojectplaner.model.SubProject;
-import ek.dk.smartprojectplaner.model.Task;
-import ek.dk.smartprojectplaner.model.TaskAssignee;
+import ek.dk.smartprojectplaner.model.*;
 import ek.dk.smartprojectplaner.repository.TaskRepo;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -85,7 +82,7 @@ public class TaskService {
         }
     }
 
-    public List<Person> getStaffFromProject(int projectId) {
+    public List<Staff> getStaffFromProject(int projectId) {
         try {
             return repo.getStaffFromProject(projectId);
         } catch (EmptyResultDataAccessException e) {
@@ -100,6 +97,14 @@ public class TaskService {
             throw new NotFoundException("Task assignee blev ikke fundet");
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateIdException("Task assignee med id: " + taskAssignee.getPersonId() + " er allerede tilføjet.", e);
+        }
+    }
+
+    public void removeStaffFromTaskAssignee(TaskAssignee taskAssignee) {
+        try {
+            repo.removeStaffFromTaskAssignee(taskAssignee);
+        } catch (EmptyResultDataAccessException e) {
+            throw new NotFoundException("Task assignee blev ikke fundet");
         }
     }
 }

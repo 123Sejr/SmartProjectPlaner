@@ -35,6 +35,7 @@ public class TaskController {
         model.addAttribute("subTasks", subTasks);
         model.addAttribute("assignee", service.getAssignee(taskId));
         //Skal tilføje projectId her, da den skal bruges til "/{projectId}/add-staff-to-task-assignee"
+        model.addAttribute("projectId", service.getProjectIdByTaskId(taskId));
         return "show-task";
     }
 
@@ -80,23 +81,41 @@ public class TaskController {
 
     //GET-endpoint, der tilføjer project staff til en bestemt task/opgave
     //Returnere html siden "add-staff-to-task-assignee"
-    @GetMapping("/{projectId}/add-staff-to-task-assignee")
-    public String addStaffToTaskAssignee(@PathVariable int projectId, Model model) {
+    @GetMapping("/{taskId}/add-staff-to-task-assignee")
+    public String addStaffToTaskAssignee(@PathVariable int taskId, Model model) {
+        int projectId = service.getProjectIdByTaskId(taskId);
         model.addAttribute("projectId", projectId);
+        model.addAttribute("taskId", taskId);
         model.addAttribute("staff", service.getStaffFromProject(projectId));
-        System.out.println(service.getStaffFromProject(1));
         return "add-staff-to-task-assignee";
     }
 
     //POST-endpoint, der gemmer staff som en task_assignee
     //Returnere html siden "save-staff-to-task-assignee"
-    @PostMapping("/{projectId}/save-staff-to-task-assignee")
-    public String saveStaffToTaskAssignee(@PathVariable int projectId, Model model, @ModelAttribute TaskAssignee taskAssignee) {
-        model.addAttribute("projectId", projectId);
+    @PostMapping("/{taskId}/save-staff-to-task-assignee")
+    public String saveStaffToTaskAssignee(@PathVariable int taskId, Model model, @ModelAttribute TaskAssignee taskAssignee) {
+        model.addAttribute("projectId", service.getProjectIdByTaskId(taskId));
         model.addAttribute("taskAssignee", taskAssignee);
         service.addStaffToTaskAssignee(taskAssignee);
         return "save-staff-to-task-assignee";
     }
 
+    //GET-endpoint, der fjerner en staff fra task assignee
+    //Returnere html siden "remove-staff-from-task-assignee"
+    @GetMapping("/{taskId}/remove-staff-from-task-assignee")
+    public String removeStaffFromTaskAssignee(@PathVariable int taskId, Model model) {
+        model.addAttribute("taskAssignee", service.getAssignee(taskId));
+        model.addAttribute("taskId", taskId);
+        return "remove-staff-from-task-assignee";
+    }
+
+    //POST-endpoint, der gemmer den nye liste af task assignee
+    //Returnere html siden "removed-from-task-assignee"
+    @PostMapping("/{taskId}/remove-staff-from-task-assignee")
+    public String updateTaskAssignee(@PathVariable int taskId, Model model, @ModelAttribute TaskAssignee taskAssignee) {
+        model.addAttribute("taskAssignee", taskAssignee);
+        service.removeStaffFromTaskAssignee(taskAssignee);
+        return "removed-from-task-assignee";
+    }
 
 }

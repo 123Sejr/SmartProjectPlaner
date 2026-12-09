@@ -13,7 +13,10 @@
     <h1>Smart Project Planer</h1>
 </header>
 <main>
-    <h1 th:text="${project.name}"></h1>
+    <div class="project-name">
+        <h1 th:text="${project.name}"></h1>
+    </div>
+
     <div>
         <div class="rawmaterial">
             <h3>
@@ -51,6 +54,9 @@
         </tr>
         </tbody>
     </table>
+    <a th:href="@{/{id}/add-person-to-project-staff(id=${project.id})}">Tilføj person til staff</a>
+    <br />
+    <a th:href="@{/{id}/remove-person-from-project-staff(id=${project.id})}">Fjern person fra staff</a>
     <div class="dashboard-header">
         <h2>Delprojekter</h2>
         <a class="create-button" th:href="@{/{projectId}/create-subproject(projectId=${project.id})}">Opret nyt

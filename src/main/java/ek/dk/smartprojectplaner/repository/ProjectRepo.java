@@ -1,7 +1,9 @@
 package ek.dk.smartprojectplaner.repository;
 
+import ek.dk.smartprojectplaner.model.Person;
 import ek.dk.smartprojectplaner.model.Project;
 import ek.dk.smartprojectplaner.model.Staff;
+import ek.dk.smartprojectplaner.utility.PersonRowMapper;
 import ek.dk.smartprojectplaner.utility.ProjectRowMapper;
 import ek.dk.smartprojectplaner.utility.StaffRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -131,6 +133,7 @@ public class ProjectRepo {
                 INNER JOIN person
                     ON staff.person_id = person.id
                     WHERE staff.project_id= ?
+                ORDER BY person.name
                 """;
 
         return jdbcTemplate.query(sql, staffRowMapper, projectId);
@@ -145,7 +148,7 @@ public class ProjectRepo {
 
         return jdbcTemplate.queryForObject(sql, String.class, id);
     }
-    }
+
     //Tilføjer en person til et projekt
     public void addPersonToProjectStaff(Staff staff) {
         String sql = """
@@ -159,8 +162,12 @@ public class ProjectRepo {
                 staff.getWorkHours(),
                 staff.getWeeksHired()
         );
-
     }
+
+    public void removePersonFromProjectStaff(Staff staff) {
+        jdbcTemplate.update("DELETE FROM staff WHERE person_id = ?", staff.getPerson_id());
+    }
+
 
     //Henter alle personer, der er oprettet i databasen
     public List<Person> getAllPersons() {
@@ -171,34 +178,20 @@ public class ProjectRepo {
         return jdbcTemplate.query(sql, new PersonRowMapper());
     }
 
-    //Henter alt staff der er tilknyttet et projekt
-    public List<Person> getStaff(int projectId) {
-        String sql = """
-                SELECT person.name, person.role, project.name, person_id, project_id, work_hours, weeks_hired, project.id
-                FROM staff
-                JOIN person
-                ON staff.person_id = person.id
-                JOIN project
-                ON staff.project_id = project.id
-                WHERE project_id = ?
-                ORDER BY person.name
-                """;
-        return jdbcTemplate.query(sql, new PersonRowMapper(), projectId);
-    }
 
     //VIRKER IKKE :(
     //Henter alle de personer som ikke er tilknyttet et projekt
     public List<Person> getRemainingPersons(int projectId) {
         List<Person> allPersons = getAllPersons();
-        List<Person> staff = getStaff(projectId);
+        List<Staff> staff = getAllStaffOnProjectById(projectId);
 
-        allPersons.removeAll(staff);
+        //allPersons.removeAll(staff);
 
-        /*for(Person person : allPersons) {
-            if(staff.contains(person)) {
+        for(Person person : allPersons) {
+            if(staff.contains(person.getId())) {
                 allPersons.remove(person);
             }
-        }*/
+        }
 
         return allPersons;
     }
