@@ -61,7 +61,7 @@
                 <!-- her bruges capacityVar til at sætte bredden af baren -->
                 <div class="warning-bar" th:style="${data.capacityVar}">
                     <div class="bar-text">
-                        <span th:text="${data.capacity}"></span>
+                        <span th:text="${data.printableCapacity}"></span>
                         <span>%</span>
                     </div>
                 </div>
@@ -72,19 +72,19 @@
             <p class="warning-text">ADVARSEL! Nødvendige timer overstiger tilgængelige timer!</p>
             <div class="over-capacity-container">
                 <!-- her bruges pixelRequired (hoursRequired) til at sætte bredden af baren -->
-                <div id="over-capacity-bar" class="over-capacity-bar" th:style="${data.pixelRequired}"></div>
-                <label for="capacity-bar">
+                <div class="over-capacity-bar" th:style="${data.pixelRequired}"></div>
+                <div>
                     <span th:text="${data.hoursRequired}"></span>
                     <span> arbejdstimers nødvendige</span>
-                </label>
+                </div>
             </div>
             <div class="over-capacity-container">
                 <!-- her bruges pixelAvailable (hoursAvailable) til at sætte bredden af baren -->
-                <div id="capacity-bar" class="capacity-bar" th:style="${data.pixelAvailable}"></div>
-                <label for="capacity-bar">
+                <div class="capacity-bar" th:style="${data.pixelAvailable}"></div>
+                <div>
                     <span th:text="${data.hoursAvailable}"></span>
                     <span> arbejdstimer tilgængelige</span>
-                </label>
+                </div>
             </div>
         </div>
         <div class="chart-values" th:unless="${data.capacity} >= 100">
@@ -127,8 +127,6 @@
             </div>
         </div>
     </div>
-
 </main>
-
 </body>
 </html>
