@@ -44,8 +44,8 @@
         </div>
         <div class="chart-track" th:unless="${data.percent} > 94">
             <div class="chart-bar" th:style="${data.percentVar}">
-                <div th:unless="${project.rawMaterial} < 1" class="bar-text">
-                    <span th:text="${data.percent}"></span>
+                <div th:unless="${data.percent} < 1" class="bar-text">
+                    <span th:text="${data.printablePercent}"></span>
                     <span>%</span>
                 </div>
             </div>
