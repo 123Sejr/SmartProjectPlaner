@@ -6,9 +6,11 @@
     <title>Redigering af projektet</title>
 </head>
 <body>
-<header>
-    <h1>Smart Project Planer</h1>
-</header>
+<a href="/">
+    <header>
+        <h1>Smart Project Planer</h1>
+    </header>
+</a>
 <main>
     <h2>Her kan du ændre projektet</h2>
     <form method="post" th:action="@{/{id}/edit-project(id=${project.id})}" th:object="${project}">

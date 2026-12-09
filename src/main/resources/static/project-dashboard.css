@@ -17,10 +17,13 @@
     align-items: center;
 }
 
+/* Der er taget udgangspunkt i https://purecss.com/bar-chart/#variant-1-code men fjernet animation (jeg synes den var
+   alt for meget) og ændret en del i både looket (f.eks. tilføjet outline) og strukturen (f.eks. chart-row er et grid)*/
+
 .chart-row {
+    display: grid;
     margin-block: 2rem;
     margin-inline: 1rem;
-    display: grid;
     gap: 7px;
 }
 
@@ -34,8 +37,10 @@
     box-sizing: border-box;
 }
 
+/* Breden af baren er sat til værdien af variablen --w, som så sættes i html med thymeleaf.
+   Hvis advarslen 'cannot resolve '--w' custom property dukker op over (--w) er det sandsynligvis misvisende
+   og bare fordi css er forvirret over thymeleaf. Det virker sandsynligvis stadigvæk.*/
 .chart-bar {
-    /*Breden af baren er sat til værdien af variablen --w, som så sættes i html med thymeleaf*/
     width: var(--w);
     height: 100%;
     border-radius: 1rem;
@@ -49,7 +54,7 @@
 .bar-text {
     font-size: 80%;
     color: white;
-    opacity: 65%;
+    opacity: 75%;
 }
 
 .chart-values {
@@ -58,6 +63,8 @@
     align-items: center;
 }
 
+/* Hver farve bliver gemt i variable --bar-bg til brug i de tre forskellige elementer, der deler farve
+   Starter fra child 3, da de første par børn af chart-row ikke er en del baren, men af label tekst*/
 .chart-row:nth-child(3) { --bar-bg: #078c62}
 .chart-row:nth-child(4) { --bar-bg: #6e33d2}
 .chart-row:nth-child(5) { --bar-bg: #c32659}

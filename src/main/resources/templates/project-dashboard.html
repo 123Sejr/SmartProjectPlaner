@@ -9,9 +9,11 @@
     <title>Projekt dashboard</title>
 </head>
 <body>
-<header>
-    <h1>Smart Project Planer</h1>
-</header>
+<a href="/">
+    <header>
+        <h1>Smart Project Planer</h1>
+    </header>
+</a>
 <main>
     <div>
         <h1 th:text="${project.name}"></h1>
@@ -22,6 +24,7 @@
         </p>
         <p th:text="${project.desc}"></p>
     </div>
+    <br>
     <div>
         <h2>Estimater</h2>
         <div class="rawmaterial">
@@ -32,13 +35,6 @@
             </h3>
             <a class="create-button" th:href="@{/{id}/update-raw-material(id=${project.id})}">Opdater råmateriale</a>
         </div>
-        <p>
-            <span>Til sammenligning med det nuværende råmateriale på</span>
-            <span th:text="${project.rawMaterial}"></span>
-            <span> timer, har holdet sammenlagt </span>
-            <span th:text="${totalWorkHours}"></span>
-            <span> arbejdstimer.</span>
-        </p>
     </div>
     <div class="chart-row" th:each="data : ${staffData}">
         <div class="chart-label">
@@ -64,7 +60,7 @@
         </div>
     </div>
 
-<!--    <table th:unless="${#lists.isEmpty(staffData)}">-->
+    <!--    <table th:unless="${#lists.isEmpty(staffData)}">-->
 
     <div class="dashboard-header">
         <h2>Delprojekter</h2>
