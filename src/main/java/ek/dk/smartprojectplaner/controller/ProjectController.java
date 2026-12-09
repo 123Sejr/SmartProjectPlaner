@@ -95,8 +95,8 @@ public class ProjectController {
 
     @PostMapping("/create-project")
     public String createProject(@ModelAttribute("project") Project project) {
-        service.createProject(project);
-        return "redirect:/create-project-success";
+        int projectId = service.createProject(project);
+        return "redirect:/" + projectId + "/create-subproject";
     }
 
     @GetMapping("/create-project-success")
