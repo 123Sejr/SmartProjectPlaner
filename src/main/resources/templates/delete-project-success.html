@@ -2,13 +2,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="5 ; http://localhost:8080/">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <meta th:with="url=@{/}" http-equiv="refresh" th:content="|5; url=${url}|">
     <title>Project slettet</title>
 </head>
-<h1>Projectet blev slettet</h1>
 <body>
-<p>Du bliver videreført til projektoversigt om 5 sekunder.</p>
-
-
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<main>
+    <h1>Projectet blev slettet</h1>
+    <p>Du bliver videreført til projektoversigt om 5 sekunder.</p>
+</main>
 </body>
 </html>

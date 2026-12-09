@@ -1,21 +1,16 @@
 package ek.dk.smartprojectplaner.controller;
 
-import ek.dk.smartprojectplaner.model.AppUser;
 import ek.dk.smartprojectplaner.model.Project;
-import ek.dk.smartprojectplaner.model.SubProject;
-import ek.dk.smartprojectplaner.model.Task;
-import ek.dk.smartprojectplaner.service.AppUserService;
-import ek.dk.smartprojectplaner.service.ProjectService;
-import ek.dk.smartprojectplaner.service.SubProjectService;
-import ek.dk.smartprojectplaner.service.TaskService;
+import ek.dk.smartprojectplaner.model.Staff;
+import ek.dk.smartprojectplaner.service.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Controller
 public class ProjectController {
@@ -23,13 +18,15 @@ public class ProjectController {
     private final AppUserService appUserService;
     private final SubProjectService subProjectService;
     private final TaskService taskService;
+    private final Calculator calculator;
 
     public ProjectController(ProjectService service, AppUserService appUserService, SubProjectService subProjectService,
-                             TaskService taskService) {
+                             TaskService taskService, Calculator calculator) {
         this.service = service;
         this.appUserService = appUserService;
         this.subProjectService = subProjectService;
         this.taskService = taskService;
+        this.calculator = calculator;
 
     }
 
@@ -38,6 +35,22 @@ public class ProjectController {
         model.addAttribute("project", service.getProjectById(id));
         model.addAttribute("subprojects", subProjectService.getAllSubProjectsByProjectId(id));
         model.addAttribute("tasks", taskService.getAllTasksOfProject(id));
+        double totalWorkHours = calculator.calculateTotalWorkingHoursPerProject(id);
+        model.addAttribute("totalWorkHours", totalWorkHours);
+
+        List<Staff> staffList = calculator.getAllStaffOnProjectById(id);
+        List<Map<String, Object>> staffData = new ArrayList<>();
+
+        for (Staff staff : staffList) {
+            Map<String, Object> data = new HashMap<>();
+            data.put("staff", staff);
+            data.put("workHours", staff.getTotalWorkHours());
+            data.put("requiredHours", calculator.calculateRequiredWorkingHoursPerPerson(staff));
+            data.put("remainingHours", calculator.calculateRemainingWorkingHours(staff));
+            staffData.add(data);
+        }
+
+        model.addAttribute("staffData", staffData);
 
         return "project-dashboard";
     }
@@ -51,8 +64,8 @@ public class ProjectController {
 
     @PostMapping("/create-project")
     public String createProject(@ModelAttribute("project") Project project) {
-        service.createProject(project);
-        return "redirect:/create-project-success";
+        int projectId = service.createProject(project);
+        return "redirect:/" + projectId + "/create-subproject";
     }
 
     @GetMapping("/create-project-success")
@@ -72,6 +85,25 @@ public class ProjectController {
     public String editProject(@ModelAttribute("project") Project project) {
         service.editProject(project);
         return "edit-project-success";
+    }
+
+    //GET-endpoint, til at opdatere antal timer af råmateriale på et bestemt projekt
+    //Returnere html siden "update-raw-material"
+    @GetMapping("{id}/update-raw-material")
+    public String updateRawMaterial(@PathVariable int id, Model model) {
+        Project project = service.getProjectById(id);
+        model.addAttribute("project", project);
+        model.addAttribute("addedMaterial", project.getRawMaterial());
+        return "update-raw-material";
+    }
+
+    //POST-endpointet, der gemmer de nye oplysninger fra GET-endpointet "{id}/update-raw-material"
+    // og lægger dem til de allerede eksisterende værdier fra projektets råmateriale.
+    //Returnere html-siden "update-raw-material-success"
+    @PostMapping("{id}/update-raw-material")
+    public String updateRawMaterial(@ModelAttribute("project") Project project, @RequestParam(required = false) Float raw_material) {
+        service.updateRawMaterial(project, raw_material);
+        return "update-raw-material-success";
     }
 
 

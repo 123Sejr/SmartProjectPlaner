@@ -3,15 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/common.css}">
-    <meta http-equiv="refresh" content="5 ; http://localhost:8080/1/project-dashboard"> <!--Projekt id skal kunne ændres-->
+    <meta th:with="url=@{/{projectId}/project-dashboard(projectId=${subProject.projectId})}"
+          http-equiv="refresh"
+          th:content="|5; url=${url}|">
     <title>Slet delprojekt</title>
 </head>
 <body>
-
-<div class="confirmation-box" align="center">
-    <h2>Delprojektet er nu slettet</h2>
-    <span>Du vil blive ført tilbage til oversigt om få sekunder...</span>
-</div>
-
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<main>
+    <h1>
+        <span th:text="${subProject.name}"></span>
+        <span> blev slettet.</span>
+    </h1>
+    <p>Du vil blive ført tilbage til oversigt om få sekunder...</p>
+</main>
 </body>
 </html>

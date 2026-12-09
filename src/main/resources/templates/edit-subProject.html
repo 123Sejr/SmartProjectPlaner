@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en"
-      xmlns:th="http://www.thymeleaf.org"
->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8" th:href="@{/common.css}">
     <title>Rediger delprojekt</title>
 </head>
 <body>
-
-<div class="editSubprojectBox" align="center">
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<div class="editSubprojectBox">
     <h1 th:text="${subProject.name}"></h1>
     <form method="post"
           th:action="@{/update-subProject}">

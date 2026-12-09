@@ -20,6 +20,9 @@
     </div>
     <div class="wrapper">
         <div class="box" th:each="project : ${projects}">
+            <div class="edit-symbol">
+                <a th:href="@{/{id}/show-project(id=${project.id})}">...</a>
+            </div>
             <h3 th:text="${project.name}"></h3>
             <p>
                 <span>Start:</span>
@@ -31,12 +34,11 @@
                 <span th:text="${project.endDate}"></span>
             </p>
 
-            <a th:href="@{/{id}/show-project(id=${project.id})}">
+            <a th:href="@{/{id}/project-dashboard(id=${project.id})}">
                 View project
             </a>
         </div>
     </div>
-
 
 
 </main>

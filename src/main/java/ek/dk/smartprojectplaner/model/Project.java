@@ -9,7 +9,7 @@ public class Project {
     private String desc;
     private LocalDate startDate;
     private LocalDate endDate;
-    private float rawMaterial;
+    private Float rawMaterial = 0f; //Definerer rawMaterial til 0 hvis intet rawMaterial er givet. Brugt til at oprette et projekt med 0 rawMaterial timer.
     private int postProducerId;
 
     public Project() {
@@ -17,7 +17,7 @@ public class Project {
     }
 
 
-    public Project(int id, String name, String desc, LocalDate startDate, LocalDate endDate, float rawMaterial, int postProducerId) {
+    public Project(int id, String name, String desc, LocalDate startDate, LocalDate endDate, Float rawMaterial, int postProducerId) {
         this.id = id;
         this.name = name;
         this.desc = desc;
@@ -68,11 +68,11 @@ public class Project {
         this.endDate = endDate;
     }
 
-    public float getRawMaterial(){
+    public Float getRawMaterial(){
         return this.rawMaterial;
     }
 
-    public void setRawMaterial(float rawMaterial){
+    public void setRawMaterial(Float rawMaterial){
         this.rawMaterial = rawMaterial;
     }
 
@@ -93,7 +93,8 @@ public class Project {
                 ", desc='" + desc + '\'' +
                 ", startDate=" + startDate +
                 ", endDate=" + endDate +
-                ", postProducer='" + postProducerId + '\'' +
+                ", postProducerId=" + postProducerId +
+                ", rawMaterial=" + rawMaterial +
                 '}';
     }
 }

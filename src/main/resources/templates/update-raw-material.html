@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <title>Opdater råmateriale</title>
+</head>
+<body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<div class="box">
+    <h1 th:text="${project.name}"></h1>
+    <form method="post"
+          th:action="@{/{id}/update-raw-material(id=${project.id})}">
+        <label for="id"></label>
+        <input id="id" type="number" name="id" th:value="${project.id}" hidden>
+
+        <label for="rawMaterial">Indtast de antal timers råmateriale der skal tilføjes til projektet:</label>
+        <input id="rawMaterial" type="number" name="raw_material" required>
+
+        <label for="submit"></label>
+        <button id="submit" type="submit">Opdater</button>
+    </form>
+</div>
+
+</body>
+</html>

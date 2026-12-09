@@ -6,8 +6,6 @@ public class SubTask {
     private int id;
     private String name;
     private String description;
-    private LocalDate startDate;
-    private LocalDate endDate;
     private int taskId;
 
     //Tom konstruktør til Spring
@@ -15,12 +13,10 @@ public class SubTask {
 
     }
 
-    public SubTask(int id, String name, String description, LocalDate startDate, LocalDate endDate, int taskId) {
+    public SubTask(int id, String name, String description, int taskId) {
         this.id = id;
         this.name = name;
         this.description = description;
-        this.startDate = startDate;
-        this.endDate = endDate;
         this.taskId = taskId;
     }
 
@@ -48,22 +44,6 @@ public class SubTask {
         this.description = description;
     }
 
-    public LocalDate getStartDate() {
-        return startDate;
-    }
-
-    public void setStartDate(LocalDate startDate) {
-        this.startDate = startDate;
-    }
-
-    public LocalDate getEndDate() {
-        return endDate;
-    }
-
-    public void setEndDate(LocalDate endDate) {
-        this.endDate = endDate;
-    }
-
     public int getTaskId() {
         return taskId;
     }
@@ -78,8 +58,6 @@ public class SubTask {
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", description='" + description + '\'' +
-                ", startDate=" + startDate +
-                ", endDate=" + endDate +
                 ", taskId=" + taskId +
                 '}';
     }

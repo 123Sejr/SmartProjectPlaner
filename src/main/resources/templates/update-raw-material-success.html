@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <meta th:with="url=@{/{projectId}/project-dashboard(projectId=${project.id})}"
+          http-equiv="refresh"
+          th:content="|3; url=${url}|">
+    <title>Råmateriale opdateret</title>
+</head>
+<body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
+<div class="confirmation-box">
+    <h2>Råmaterialets timer er nu opdateret og gemt</h2>
+    <span>Du vil blive ført tilbage til oversigt om få sekunder...</span>
+</div>
+</body>
+</html>

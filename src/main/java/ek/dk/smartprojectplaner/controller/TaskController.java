@@ -2,6 +2,7 @@ package ek.dk.smartprojectplaner.controller;
 
 import ek.dk.smartprojectplaner.model.SubTask;
 import ek.dk.smartprojectplaner.model.Task;
+import ek.dk.smartprojectplaner.service.SubProjectService;
 import ek.dk.smartprojectplaner.service.SubTaskService;
 import ek.dk.smartprojectplaner.service.TaskService;
 import org.springframework.stereotype.Controller;
@@ -17,10 +18,12 @@ import java.util.List;
 public class TaskController {
     private final TaskService service;
     private final SubTaskService subTaskService;
+    private final SubProjectService subProjectService;
 
-    public TaskController(TaskService service, SubTaskService subTaskService) {
+    public TaskController(TaskService service, SubTaskService subTaskService, SubProjectService subProjectService) {
         this.service = service;
         this.subTaskService = subTaskService;
+        this.subProjectService = subProjectService;
     }
 
     @GetMapping("task/{taskId}")
@@ -29,6 +32,7 @@ public class TaskController {
         model.addAttribute(task);
         List<SubTask> subTasks = subTaskService.getAllSubTasksByTaskId(taskId);
         model.addAttribute("subTasks", subTasks);
+        model.addAttribute("assignee", service.getAssignee(taskId));
         return "show-task";
     }
 
@@ -39,10 +43,11 @@ public class TaskController {
         return "create-task";
     }
 
+    // virker ikke, da den ikke kan få fat i nogle id
     @PostMapping("{subProjectId}/save-task")
     public String saveTask(Model model, @PathVariable int subProjectId, @ModelAttribute Task task){
         model.addAttribute("task", task);
-        model.addAttribute("subProjectId", subProjectId);
+        model.addAttribute("projectId", subProjectService.getProjectIdBySubProjectId(task.getSubProjectId()));
         service.createTask(task, subProjectId);
         return "save-task";
     }
@@ -63,9 +68,11 @@ public class TaskController {
 
     @PostMapping("task/{taskId}/delete")
     public String deleteTask(Model model, @PathVariable int taskId){
+        model.addAttribute("projectId", service.getProjectIdByTaskId(taskId));
         Task task = service.getTaskFromId(taskId);
         model.addAttribute("task", task);
         service.deleteTask(task);
+
         return "delete-task";
     }
 }

@@ -6,6 +6,9 @@
     <title>Vis opgave</title>
 </head>
 <body>
+<header>
+    <h1>Smart Project Planer</h1>
+</header>
 <main>
     <h2 th:text="${task.name}"></h2>
     <div class="dates">
@@ -14,6 +17,19 @@
         <span th:text="${task.endDate}"></span>
     </div>
     <p th:text="${task.description}"></p>
+
+    <div class="assignee-container">
+        <span>Assignee: </span>
+        <span th:if="${#lists.isEmpty(assignee)}">
+            <span>Der er ingen tildelt denne opgave.</span>
+        </span>
+        <div th:each="assignee : ${assignee}">
+            <div>
+                <span th:text="${assignee.name}"></span>
+            </div>
+        </div>
+    </div>
+
     <div>
         <a th:href="@{/task/{taskId}/edit(taskId=${task.id})}">Redigér opgave</a>
     </div>
@@ -31,10 +47,17 @@
             <div>
                 <p th:text="${subTask.name}"></p>
                 <p th:text="${subTask.description}"></p>
-                <div class="dates">
-                    <span th:text="${task.startDate}"></span>
-                    <span> til </span>
-                    <span th:text="${task.endDate}"></span>
+
+                <div class="assignee-container">
+                    <span>Assignee: </span>
+                    <span th:if="${#lists.isEmpty(assignee)}">
+                        <span>Der er ingen tildelt denne delopgave.</span>
+                    </span>
+                    <div th:each="assignee : ${assignee}">
+                        <div>
+                            <span th:text="${assignee.name}"></span>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div>
