@@ -1,14 +1,16 @@
 package ek.dk.smartprojectplaner.repository;
 
-import ek.dk.smartprojectplaner.model.Person;
-import ek.dk.smartprojectplaner.model.Project;
-import ek.dk.smartprojectplaner.model.Staff;
-import ek.dk.smartprojectplaner.utility.PersonRowMapper;
+import ek.dk.smartprojectplaner.model.*;
 import ek.dk.smartprojectplaner.utility.ProjectRowMapper;
 import ek.dk.smartprojectplaner.utility.StaffRowMapper;
+import ek.dk.smartprojectplaner.utility.PersonRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
+import java.sql.PreparedStatement;
+import java.sql.Statement;
 import java.util.List;
 
 @Repository
@@ -17,29 +19,43 @@ public class ProjectRepo {
     private final JdbcTemplate jdbcTemplate;
     private final ProjectRowMapper projectRowMapper;
     private final StaffRowMapper staffRowMapper;
+    private final SubProjectRepo subProjectRepo;
+    private final TaskRepo taskRepo;
+    private final SubTaskRepo subTaskRepo;
 
 
-    public ProjectRepo(JdbcTemplate jdbcTemplate, ProjectRowMapper projectRowMapper, StaffRowMapper staffRowMapper) {
+    public ProjectRepo(JdbcTemplate jdbcTemplate, ProjectRowMapper projectRowMapper, StaffRowMapper staffRowMapper, SubProjectRepo subProjectRepo, TaskRepo taskRepo, SubTaskRepo subTaskRepo) {
         this.jdbcTemplate = jdbcTemplate;
         this.projectRowMapper = projectRowMapper;
         this.staffRowMapper = staffRowMapper;
-
+        this.subProjectRepo = subProjectRepo;
+        this.taskRepo = taskRepo;
+        this.subTaskRepo = subTaskRepo;
     }
 
-    public void createProject(Project project) {
+    public int createProject(Project project) {
         String sql = """
                 INSERT INTO project (name, start_date, end_date, description, raw_material, post_producer)
                 VALUES (?, ?, ?, ?, ?, ?)""";
 
-        jdbcTemplate.update(
-                sql,
-                project.getName(),
-                project.getStartDate(),
-                project.getEndDate(),
-                project.getDesc(),
-                project.getRawMaterial(),
-                project.getPostProducerId()
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+
+        jdbcTemplate.update(connection -> {
+                    PreparedStatement ps = connection.prepareStatement(
+                            sql, Statement.RETURN_GENERATED_KEYS
+                    );
+                    ps.setString(1, project.getName());
+                    ps.setDate(2, java.sql.Date.valueOf(project.getStartDate()));
+                    ps.setDate(3, java.sql.Date.valueOf(project.getEndDate()));
+                    ps.setString(4, project.getDesc());
+                    ps.setFloat(5, project.getRawMaterial());
+                    ps.setInt(6, project.getPostProducerId());
+                    return ps;
+                },
+                keyHolder
         );
+        Number key = keyHolder.getKey();
+        return key.intValue();
 
     }
 
@@ -48,7 +64,6 @@ public class ProjectRepo {
 
         return jdbcTemplate.queryForObject(sql, projectRowMapper, id);
     }
-
 
 
     public void editProject(Project project) {
@@ -90,16 +105,29 @@ public class ProjectRepo {
     }
 
     public void deleteProject(int id) {
-        String sql = "DELETE FROM project WHERE id = ?";
-        jdbcTemplate.update(sql, id);
+        List<SubProject> subProjects = subProjectRepo.getAllSubProjectsByProjectId(id);
+
+        for (SubProject subProject : subProjects) {
+            List<Task> tasks = taskRepo.getAllTasksOfSubProject(subProject.getId());
+
+            for (Task task : tasks) {
+                List<SubTask> subTasks = subTaskRepo.getAllSubTasksByTaskId(task.getId());
+                for (SubTask subTask : subTasks) {
+                    subTaskRepo.deleteSubTask(subTask);
+                }
+                taskRepo.deleteTask(task);
+            }
+            subProjectRepo.deleteSubproject(subProject.getId());
+        }
+        jdbcTemplate.update("DELETE FROM staff WHERE project_id = ?", id);
+        jdbcTemplate.update("DELETE FROM project WHERE id = ?", id);
     }
 
 
-
     public List<Project> getAllProjects() {
-            String sql = "SELECT * FROM project";
+        String sql = "SELECT * FROM project";
 
-            return jdbcTemplate.query(sql, projectRowMapper);
+        return jdbcTemplate.query(sql, projectRowMapper);
 
     }
 
@@ -124,7 +152,7 @@ public class ProjectRepo {
 
     }
 
-    public List<Staff> getAllStaffOnProjectById(int projectId){
+    public List<Staff> getAllStaffOnProjectById(int projectId) {
         String sql = """
                 SELECT
                 person.id, person.name, person.role,

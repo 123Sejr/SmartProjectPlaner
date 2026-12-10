@@ -77,7 +77,7 @@ CREATE TABLE IF NOT EXISTS staff
     weeks_hired FLOAT,
     PRIMARY KEY (person_id, project_id),
     FOREIGN KEY (person_id) REFERENCES person (id),
-    FOREIGN KEY (project_id) REFERENCES task (id)
+    FOREIGN KEY (project_id) REFERENCES project (id)
 );
 
 CREATE TABLE IF NOT EXISTS task_assignee

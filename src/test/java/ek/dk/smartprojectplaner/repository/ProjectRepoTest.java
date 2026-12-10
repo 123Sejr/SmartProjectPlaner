@@ -47,7 +47,7 @@ class ProjectRepoTest {
 
     @Test
     void shouldGetProjectById() {
-      Project project = repo.getProjectById(1);
+        Project project = repo.getProjectById(1);
 
         assertThat(project.getName()).isEqualTo("Reklame");
 
@@ -64,17 +64,17 @@ class ProjectRepoTest {
         assertThat(getAll.get(1).getName()).isEqualTo("Kort film");
     }
 
-    //Lige nu failer den test fordi der ikke eksisterer en delete subproject methode endnu
-//    @Test
-//    void shouldDeleteProject() {
-//        List<Project> getAll = repo.getAllProjects();
-//
-//        repo.deleteProject(getAll.get(0).getId());
-//
-//        List<Project> getAll2 = repo.getAllProjects();
-//
-//        assertThat(getAll2.size()).isEqualTo(1);
-//    }
+
+    @Test
+    void shouldDeleteProject() {
+        List<Project> getAll = repo.getAllProjects();
+
+        repo.deleteProject(getAll.get(0).getId());
+
+        List<Project> getAll2 = repo.getAllProjects();
+
+        assertThat(getAll2.size()).isEqualTo(1);
+    }
 
     @Test
     void shouldUpdateRawMaterial() {

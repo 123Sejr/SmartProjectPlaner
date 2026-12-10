@@ -12,6 +12,7 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -23,14 +24,16 @@ public class ProjectService {
         this.repo = repo;
     }
 
-    public void createProject(Project project) {
+    public int createProject(Project project) {
+        int projectId;
         try {
-            repo.createProject(project);
+            projectId = repo.createProject(project);
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateIdException("Id: " + project.getId() + " eksisterer allerede.", e);
         } catch (DataAccessException e) {
             throw new DatabaseOperationException("Projekt kunne ikke oprettes.", e);
         }
+        return projectId;
     }
 
     public Project getProjectById(int id) {
@@ -57,6 +60,11 @@ public class ProjectService {
         }
     }
 
+    // @Transactional Spring annotation er et forslag fra AI!
+    // Sikrer, at alle sletninger udføres som én samlet transaktion.
+    // Hvis en af sletningerne fejler, rulles alle ændringer tilbage,
+    // så databasen ikke efterlades i en delvist opdateret tilstand.
+    @Transactional
     public void deleteProject(int id) {
         try {
             repo.deleteProject(id);
