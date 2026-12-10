@@ -19,7 +19,8 @@ public class CalculatorTest {
 
     @Test
     void shouldCalculateTotalWorkingHoursPerPerson() {
-        double result = calculator.calculateTotalWorkingHoursPerPerson(1, 1);
+        Staff staff = calculator.getStaffMemberByProject(1, 1);
+        double result = calculator.calculateTotalWorkingHoursPerPerson(staff);
 
         assertEquals(100.0, result);
 

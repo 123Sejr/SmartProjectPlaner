@@ -16,3 +16,150 @@
     justify-content: space-between;
     align-items: center;
 }
+
+/* Der er taget udgangspunkt i https://purecss.com/bar-chart/#variant-1-code men fjernet animation (jeg synes den var
+   alt for meget) og ændret en del i både looket (f.eks. tilføjet outline) og strukturen (f.eks. chart-row er et grid)*/
+
+/* Parent klassen af alt med visualiseringen af udregninger, inklusiv advarsler */
+.chart-row {
+    display: grid;
+    margin-block: 2rem;
+    gap: 7px;
+    margin-inline: 12px;
+
+    h3 {
+        padding: 0;
+    }
+}
+
+.chart-label {
+    margin: 0;
+    padding: 0;
+
+    h3 {
+        padding-block: 0;
+        margin-block: 10px;
+    }
+
+    span {
+        padding-block: 0;
+        margin-block: 0;
+    }
+}
+
+/* Den "ydre" bare, som repræsenterer 100% */
+.chart-track {
+    height: 2rem;
+    border-radius: 1rem;
+    background-color: rgba(from var(--bar-bg) r g b /0.4);
+    /* Sætter farven til variablen --bar-bg med 40% opacity*/
+    overflow: hidden;
+    outline: var(--bar-bg) 5px solid;
+    /* Outlinen har farven fra variablen --bar-bg*/
+    outline-offset: -1px;
+    box-sizing: border-box;
+}
+
+/* Den "indre" bar med en bredde, der repræsenterer den udregnede procent
+   Breden af baren er sat til værdien af variablen --w, som så sættes i html med thymeleaf. */
+.chart-bar {
+    width: var(--w);
+    /* Advarslen 'cannot resolve '--w' custom property dukker op over (--w) er det ofte misvisende.
+       Det virker, css er bare forvirret over thymeleaf.*/
+    height: 100%;
+    border-radius: 1rem;
+    background: rgba(from var(--bar-bg) r g b /0.7);
+    /* Sætter farven til variablen --bar-bg med 70% opacity*/
+    transform-origin: left;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Tekst på selve baren */
+.bar-text {
+    font-size: 80%;
+    font-weight: bold;
+    color: white;
+    opacity: 85%;
+}
+
+/* Tekst under baren */
+.chart-values {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-block: 10px;
+}
+
+/* Alternativ "ydre" bar, der vises, når procenten er over 95 men under 100*/
+.warning-track {
+    height: 2rem;
+    border-radius: 1rem;
+    background: #f59090;
+    overflow: hidden;
+    outline: #7e1a24 5px solid;
+    outline-offset: -1px;
+    box-sizing: border-box;
+}
+
+/* Alternativ "indre" bar, der vises, når procenten er over 95 men under 100*/
+.warning-bar {
+    width: var(--w);
+    height: 100%;
+    border-radius: 1rem;
+    background: #da1d1d;
+    transform-origin: left;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Advarsels tekst over baren */
+.warning-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #bf1515;
+    text-align: center;
+    margin: 10px;
+    padding: 0;
+}
+
+/* Parent af de to barer der vises, når procent er over 100 */
+.over-capacity-container {
+    margin-inline: 2rem;
+    display: flex;
+    justify-content: start;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+/* Bar, hvis bredde er sat til nødvendige arbejdstimer som pixels*/
+.over-capacity-bar {
+    width: var(--w);
+    height: 1rem;
+    border-radius: 1rem;
+    background: #da1d1d;
+    transform-origin: left;
+    display: flex;
+    box-sizing: border-box;
+
+}
+
+/* Bar, hvis bredde er sat til tilgængelige arbejdstimer som pixels*/
+.capacity-bar {
+    width: var(--w);
+    height: 1rem;
+    border-radius: 1rem;
+    background: var(--bar-bg);
+    transform-origin: left;
+    display: flex;
+    box-sizing: border-box;
+
+}
+
+/* Hver farve bliver gemt i variablen --bar-bg til brug i de elementer, der deler farve (indre bar, ydre bar og outline)*/
+.chart-row:nth-child(4) { --bar-bg: #078c62}
+.chart-row:nth-child(5) { --bar-bg: #6e33d2}
+.chart-row:nth-child(6) { --bar-bg: #c32659}
+.chart-row:nth-child(7) { --bar-bg: #0168d9}
