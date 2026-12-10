@@ -2,6 +2,8 @@ package ek.dk.smartprojectplaner.controller;
 
 import ek.dk.smartprojectplaner.model.Project;
 import ek.dk.smartprojectplaner.model.Staff;
+import ek.dk.smartprojectplaner.model.SubProject;
+import ek.dk.smartprojectplaner.model.Task;
 import ek.dk.smartprojectplaner.service.*;
 import ek.dk.smartprojectplaner.service.AppUserService;
 import ek.dk.smartprojectplaner.service.ProjectService;
@@ -38,7 +40,18 @@ public class ProjectController {
     public String showProjectDashboard(@PathVariable int id, Model model) {
         model.addAttribute("project", service.getProjectById(id));
         model.addAttribute("subprojects", subProjectService.getAllSubProjectsByProjectId(id));
-        model.addAttribute("tasks", taskService.getAllTasksOfProject(id));
+        List<SubProject> subProjectTasks = subProjectService.getAllSubProjectsByProjectId(id);
+
+        List<Map<String, Object>> taskData = new ArrayList<>();
+
+        for (SubProject subProject : subProjectTasks) {
+            Map<String, Object> data = new HashMap<>();
+            data.put("tasks", subProjectService.getAllTaskFromSubProject(subProject.getId()));
+            taskData.add(data);
+        }
+
+        model.addAttribute(taskData);
+
         double totalWorkHours = calculator.calculateTotalWorkingHoursPerProject(id);
         model.addAttribute("totalWorkHours", totalWorkHours);
 
