@@ -34,11 +34,11 @@ INSERT INTO task (id, name, start_date, end_date, description, subproject_id)
 VALUES (1, '1. gennemklip', '2026-12-08', '2027-01-14', 'Dette er første gennemklip', 2),
        (2, 'Klip car chase sekvens', '2027-07-08', '2027-09-12', 'Vigtigt at bilmærket er tydeligt pga sponsorship deal', 10),
        (3, 'Flashback scener i sort/hvid', '2027-04-07', '2027-04-12', '',8),
-       (4, 'Klargøring af første materiale', '2026-12-08', '2026-12-10', 'Forbered det første råmateriale til klipperen', 2);
+       (4, 'Klargøring af første materiale', '2026-12-08', '2026-12-10', 'Forbered det første råmateriale til klipperen', 2),
+       (5, 'DETTE ER EN FEJL! SLET MIG!','2027-06-28', '2028-10-12', 'FEJL',9);
 
 INSERT INTO sub_task (name, description, task_id)
 VALUES ('Delopgave til første gennemklip', 'Beskrivelse af delopgave', 1);
-
 
 INSERT INTO person (id, name, role)
 VALUES (1, 'Dan', 'Klipper'),
