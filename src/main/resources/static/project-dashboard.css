@@ -1,3 +1,11 @@
+body {
+    margin-inline: 4em;
+}
+
+main {
+    padding-inline: 0;
+}
+
 .subproject-container {
     display: flex;
     flex-direction: column;
@@ -10,6 +18,8 @@
     background-color: #8bbbff;
     border-radius: 5px;
     margin: 12px;
+    padding: 10px;
+
 }
 
 .task-box-container {
@@ -22,12 +32,22 @@
 
 .task-box {
     background-color: #b9ddff;
-    border-radius: 5px;
+    border-radius: 10px;
     min-height: 6em;
     margin-bottom: 1em;
 }
 
-.rawmaterial{
+/* taget fra box i show-all-projects-style.css */
+.task-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px rgba(105, 123, 160, 0.807);
+
+    h3 {
+        text-decoration: underline;
+    }
+}
+
+.rawmaterial {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -180,7 +200,18 @@
 }
 
 /* Hver farve bliver gemt i variablen --bar-bg til brug i de elementer, der deler farve (indre bar, ydre bar og outline)*/
-.chart-row:nth-child(4) { --bar-bg: #078c62}
-.chart-row:nth-child(5) { --bar-bg: #6e33d2}
-.chart-row:nth-child(6) { --bar-bg: #c32659}
-.chart-row:nth-child(7) { --bar-bg: #0168d9}
+.chart-row:nth-child(4) {
+    --bar-bg: #078c62
+}
+
+.chart-row:nth-child(5) {
+    --bar-bg: #6e33d2
+}
+
+.chart-row:nth-child(6) {
+    --bar-bg: #c32659
+}
+
+.chart-row:nth-child(7) {
+    --bar-bg: #0168d9
+}

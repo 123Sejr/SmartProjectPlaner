@@ -39,18 +39,24 @@ public class ProjectController {
     @GetMapping("/{id}/project-dashboard")
     public String showProjectDashboard(@PathVariable int id, Model model) {
         model.addAttribute("project", service.getProjectById(id));
-        model.addAttribute("subprojects", subProjectService.getAllSubProjectsByProjectId(id));
-        List<SubProject> subProjectTasks = subProjectService.getAllSubProjectsByProjectId(id);
 
-        List<Map<String, Object>> taskData = new ArrayList<>();
+        // Opretter liste af projektets subprojects
+        List<SubProject> subProjects = subProjectService.getAllSubProjectsByProjectId(id);
 
-        for (SubProject subProject : subProjectTasks) {
+        // Opretter liste af maps, der skal indeholder subprojects og en liste af deres associerede tasks
+        List<Map<String, Object>> tasksPerSubProject = new ArrayList<>();
+
+        // går igennem hvert subproject og opretter en map for hver af dem, som indeholder det givne subproject og dets tasks
+        for (SubProject subProject : subProjects) {
             Map<String, Object> data = new HashMap<>();
+            data.put("subProject", subProject);
             data.put("tasks", subProjectService.getAllTaskFromSubProject(subProject.getId()));
-            taskData.add(data);
+            tasksPerSubProject.add(data);
         }
 
-        model.addAttribute(taskData);
+        // tilføjer listen af maps, så den kan loopes igennem i html med thymeleaf. først loopes der på selve mappen,
+        // siden per task
+        model.addAttribute("tasksPerSubProject", tasksPerSubProject);
 
         double totalWorkHours = calculator.calculateTotalWorkingHoursPerProject(id);
         model.addAttribute("totalWorkHours", totalWorkHours);

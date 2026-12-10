@@ -23,7 +23,6 @@ p {
 }
 
 a {
-    margin-top: 12px;
     color: #2764a5;
     text-decoration: none;
     font-size: 0.9rem;
@@ -128,8 +127,9 @@ label {
 .dashboard-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     margin-bottom: 25px;
+    padding-right: 20px;
 }
 
 th, td {

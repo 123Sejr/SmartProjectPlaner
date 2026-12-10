@@ -106,21 +106,21 @@
         <a class="create-button" th:href="@{/{projectId}/create-subproject(projectId=${project.id})}">Opret nyt
             delprojekt</a>
     </div>
-    <div class="subproject-container">
-        <p th:if="${#lists.isEmpty(subprojects)}">
+    <div class="subproject-container" >
+        <p th:if="${#lists.isEmpty(tasksPerSubProject)}">
             <span>Der er ingen delprojekter knyttet til dette projekt.</span>
         </p>
-        <div class="subproject-box" th:each="subproject : ${subprojects}">
+        <div class="subproject-box" th:each="map : ${tasksPerSubProject}">
             <div class="dashboard-header">
-                <a th:href="@{/subProject/{subProjectId}(subProjectId=${subproject.id})}">
-                    <h2 th:text="${subproject.name}"></h2>
+                <a th:href="@{/subProject/{subProjectId}(subProjectId=${map.subProject.id})}">
+                    <h2 th:text="${map.subProject.name}"></h2>
                 </a>
-                <a class="create-button" th:href="@{/{subProjectId}/create-task(subProjectId=${subproject.id})}">Opret
-                    ny opgave</a>
+                <a class="create-button" th:href="@{/{subProjectId}/create-task(subProjectId=${map.subProject.id})}">
+                    Opret ny opgave</a>
             </div>
             <div class="task-box-container">
-                <div class="task-box" th:each="task : ${tasks}">
-                    <div th:if="${task.subProjectId == subproject.id}">
+                <div class="task-box" th:each="task : ${map.tasks}">
+                    <div>
                         <span>
                             <a th:href="@{/task/{taskId}(taskId=${task.id})}">
                                 <h3 th:text="${task.name}"></h3>
