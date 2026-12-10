@@ -30,7 +30,7 @@
                 <span th:text="${assignee.name}"></span>
             </div>
         </div>
-        <a th:href="@{/{projectId}/add-staff-to-task-assignee(projectId=${projectId})}">Tilføj staff</a>
+        <a th:href="@{/{taskId}/add-staff-to-task-assignee(taskId=${task.id})}">Tilføj staff</a>
         <br />
         <a th:href="@{/{taskId}/remove-staff-from-task-assignee(taskId=${task.id})}">Fjern staff</a>
     </div>

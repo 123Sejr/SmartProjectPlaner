@@ -95,6 +95,7 @@ public class TaskController {
     public String saveStaffToTaskAssignee(@PathVariable int taskId, Model model, @ModelAttribute TaskAssignee taskAssignee) {
         model.addAttribute("projectId", service.getProjectIdByTaskId(taskId));
         model.addAttribute("taskAssignee", taskAssignee);
+        model.addAttribute("taskId", taskId);
         service.addStaffToTaskAssignee(taskAssignee);
         return "save-staff-to-task-assignee";
     }

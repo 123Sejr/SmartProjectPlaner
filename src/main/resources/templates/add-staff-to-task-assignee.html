@@ -14,7 +14,7 @@
     <h1>Tilføj staff til task</h1>
     <span>Vælg en person fra listen</span>
     <form method="post"
-          th:action="@{/{taskId}/save-staff-to-task-assignee(taskId=${projectId})}">
+          th:action="@{/{taskId}/save-staff-to-task-assignee(taskId=${taskId})}">
         <label for="dropdown">
             <select id="dropdown" class="dropdown" name="personId">
                 <option th:each="s : ${staff}"
