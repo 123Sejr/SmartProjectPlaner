@@ -210,18 +210,16 @@ public class ProjectRepo {
     //VIRKER IKKE :(
     //Henter alle de personer som ikke er tilknyttet et projekt
     public List<Person> getRemainingPersons(int projectId) {
-        List<Person> allPersons = getAllPersons();
-        List<Staff> staff = getAllStaffOnProjectById(projectId);
+        String sql = """
+                SELECT person.id, person.name, person.role, staff.person_id, staff.project_id
+                FROM person
+                LEFT OUTER JOIN staff
+                    ON person.id = staff.person_id
+                WHERE staff.person_id IS NULL OR staff.project_id != ?
+                ORDER BY name
+                """;
+        return jdbcTemplate.query(sql, new PersonRowMapper(), projectId);
 
-        //allPersons.removeAll(staff);
-
-        for(Person person : allPersons) {
-            if(staff.contains(person.getId())) {
-                allPersons.remove(person);
-            }
-        }
-
-        return allPersons;
     }
 
 
