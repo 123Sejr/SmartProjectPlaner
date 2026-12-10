@@ -88,6 +88,8 @@ public class TaskRepo {
     // Tager imod en task of sletter den
     public void deleteTask(Task task){
 
+        jdbcTemplate.update("DELETE FROM task_assignee WHERE task_id = ?", task.getId());
+
         // Sletter alle subtasks associeret med task
         jdbcTemplate.update("DELETE FROM sub_task WHERE task_id = ?", task.getId());
 
