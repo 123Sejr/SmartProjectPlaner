@@ -118,14 +118,16 @@
                 <a class="create-button" th:href="@{/{subProjectId}/create-task(subProjectId=${subproject.id})}">Opret
                     ny opgave</a>
             </div>
-            <div class="task-box" th:each="task : ${tasks}">
-                <div th:if="${task.subProjectId == subproject.id}">
+            <div class="task-box-container">
+                <div class="task-box" th:each="task : ${tasks}">
+                    <div th:if="${task.subProjectId == subproject.id}">
                         <span>
                             <a th:href="@{/task/{taskId}(taskId=${task.id})}">
                                 <h3 th:text="${task.name}"></h3>
                             </a>
                         </span>
-                    <p th:text="${task.description}"></p>
+                        <p th:text="${task.description}"></p>
+                    </div>
                 </div>
             </div>
         </div>

@@ -1,14 +1,30 @@
+.subproject-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-block: 12px;
+    margin-inline: 8px;
+}
+
 .subproject-box {
     background-color: #8bbbff;
     border-radius: 5px;
-    margin: 10px;
+    margin: 12px;
+}
+
+.task-box-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));;
+    gap: 30px;
+    padding-inline: 40px;
+    padding-bottom: 20px;
 }
 
 .task-box {
     background-color: #b9ddff;
     border-radius: 5px;
-    margin-left: 15px;
-    margin-right: 55em;
+    min-height: 6em;
+    margin-bottom: 1em;
 }
 
 .rawmaterial{
