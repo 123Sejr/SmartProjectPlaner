@@ -69,11 +69,6 @@ public class Staff {
         this.role = role;
     }
 
-//    Skal vi bruge denne eller den i calculator?
-//    public double getTotalWorkHours() {
-//        return workHours * weeksHired;
-//    }
-
     @Override
     public String toString() {
         return "Staff{" +

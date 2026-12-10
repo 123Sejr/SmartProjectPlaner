@@ -23,22 +23,22 @@ VALUES (1, 'Optagelser', '2026-12-01', '2026-12-21', 'Optagelser i december.', 1
        (8, 'Color grading', '2027-04-03', '2027-04-16', 'Flashback scener er i sort/hvid.', 3),
        (9, 'Optagelser', '2027-06-28', '2028-06-07', 'Skydes primært på set.', 3),
        (10, 'Klip', '2027-07-08', '2028-09-08', '', 3),
-       (11, 'VFX', '2028-01-11', '2028-10-08', 'Action scener med greenscreen er et særligt fokus.', 3),
-       (12, 'Conforming', '2028-9-19', '2028-10-12', '', 3),
-       (13, 'Optagelser', '2028-06-02', '2028-12-04', 'Optagelser foregår delvist i Danmark, delvist i Bulgarien.', 3),
-       (14, 'Color grading', '2029-01-13', '2029-02-01', 'Beskrivelse af Color grading perioden', 3),
-       (15, 'Klip', '2028-06-22', '2029-01-29', '', 3);
+       (11, 'VFX', '2028-01-11', '2028-10-08', 'Action scener med greenscreen er et særligt fokus.', 4),
+       (12, 'Conforming', '2028-9-19', '2028-10-12', '', 4),
+       (13, 'Optagelser', '2028-06-02', '2028-12-04', 'Optagelser foregår delvist i Danmark, delvist i Bulgarien.', 4),
+       (14, 'Color grading', '2029-01-13', '2029-02-01', 'Beskrivelse af Color grading perioden', 4),
+       (15, 'Klip', '2028-06-22', '2029-01-29', '', 4);
 
 
 INSERT INTO task (id, name, start_date, end_date, description, subproject_id)
 VALUES (1, '1. gennemklip', '2026-12-08', '2027-01-14', 'Dette er første gennemklip', 2),
        (2, 'Klip car chase sekvens', '2027-07-08', '2027-09-12', 'Vigtigt at bilmærket er tydeligt pga sponsorship deal', 10),
        (3, 'Flashback scener i sort/hvid', '2027-04-07', '2027-04-12', '',8),
-       (4, 'Klargøring af første materiale', '2026-12-08', '2026-12-10', 'Forbered det første råmateriale til klipperen', 2);
+       (4, 'Klargøring af første materiale', '2026-12-08', '2026-12-10', 'Forbered det første råmateriale til klipperen', 2),
+       (5, 'DETTE ER EN FEJL! SLET MIG!','2027-06-28', '2028-10-12', 'FEJL',9);
 
 INSERT INTO sub_task (name, description, task_id)
 VALUES ('Delopgave til første gennemklip', 'Beskrivelse af delopgave', 1);
-
 
 INSERT INTO person (id, name, role)
 VALUES (1, 'Dan', 'Klipper'),
