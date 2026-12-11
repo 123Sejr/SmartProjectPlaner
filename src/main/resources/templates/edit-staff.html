@@ -1,10 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/common.css}">
+
 </head>
 <body>
+<a href="/">
+    <header>
+        <h1>Smart Project Planer</h1>
+    </header>
+</a>
+<main>
+    <form method="post"
+          th:action="@{/edit-staff/{projectId}/{personId}(projectId=${staff.project_id}, personId=${staff.person_id})}"
+          th:object="${staff}">
+
+
+        <input type="number" th:field="*{weeksHired}">
+        <input type="number" th:field="*{workHours}">
+
+        <label for="submit"></label>
+        <button id="submit" type="submit">Gem ændringer</button>
+    </form>
+</main>
 
 </body>
 </html>
