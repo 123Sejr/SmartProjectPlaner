@@ -1,9 +1,7 @@
 package ek.dk.smartprojectplaner.controller;
 
-import ek.dk.smartprojectplaner.model.Project;
-import ek.dk.smartprojectplaner.model.Staff;
-import ek.dk.smartprojectplaner.model.SubProject;
-import ek.dk.smartprojectplaner.model.Task;
+import ek.dk.smartprojectplaner.model.*;
+import ek.dk.smartprojectplaner.repository.TaskRepo;
 import ek.dk.smartprojectplaner.service.*;
 import ek.dk.smartprojectplaner.service.AppUserService;
 import ek.dk.smartprojectplaner.service.ProjectService;
@@ -25,15 +23,16 @@ public class ProjectController {
     private final SubProjectService subProjectService;
     private final TaskService taskService;
     private final Calculator calculator;
+    private final TaskRepo taskRepo;
 
     public ProjectController(ProjectService service, AppUserService appUserService, SubProjectService subProjectService,
-                             TaskService taskService, Calculator calculator) {
+                             TaskService taskService, Calculator calculator, TaskRepo taskRepo) {
         this.service = service;
         this.appUserService = appUserService;
         this.subProjectService = subProjectService;
         this.taskService = taskService;
         this.calculator = calculator;
-
+        this.taskRepo = taskRepo;
     }
 
     @GetMapping("/{id}/project-dashboard")
@@ -50,9 +49,25 @@ public class ProjectController {
         for (SubProject subProject : subProjects) {
             Map<String, Object> data = new HashMap<>();
             data.put("subProject", subProject);
-            data.put("tasks", subProjectService.getAllTaskFromSubProject(subProject.getId()));
+
+            List<Task> tasks = subProjectService.getAllTaskFromSubProject(subProject.getId());
+            data.put("tasks", tasks);
+
+            List<Map<String, Object>> mapInMapList = new ArrayList<>();
+            for (Task task : tasks) {
+                Map<String, Object> mapInMap = new HashMap<>();
+                // for hver task, tilføj en liste af de assignees der er assigned til den task
+                List<Person> assignees = taskRepo.getAssignee(task.getId());
+                mapInMap.put("assignees", assignees);
+                mapInMapList.add(mapInMap);
+            }
+
+            data.put("mapInMapList", mapInMapList);
+
             tasksPerSubProject.add(data);
         }
+
+        System.out.println(tasksPerSubProject);
 
         // tilføjer listen af maps, så den kan loopes igennem i html med thymeleaf. først loopes der på selve mappen,
         // siden per task

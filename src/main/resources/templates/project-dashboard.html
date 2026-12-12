@@ -127,6 +127,9 @@
                             </a>
                         </span>
                         <p th:text="${task.description}"></p>
+                        <div th:each="assigne : ${map.mapInMapList}">
+                            <p th:text="${assignee}"></p>
+                        </div>
                     </div>
                 </div>
             </div>
