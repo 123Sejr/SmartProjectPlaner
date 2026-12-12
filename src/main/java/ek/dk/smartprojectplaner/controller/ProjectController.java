@@ -45,7 +45,7 @@ public class ProjectController {
         // Opretter liste af maps, der skal indeholder subprojects og en liste af deres associerede tasks
         List<Map<String, Object>> tasksPerSubProject = new ArrayList<>();
 
-        // går igennem hvert subproject og opretter en map for hver af dem, som indeholder det givne subproject og dets tasks
+        // går igennem hvert subproject og opretter en map for hver af dem, som indeholder det givne subproject
         for (SubProject subProject : subProjects) {
             Map<String, Object> data = new HashMap<>();
             data.put("subProject", subProject);
@@ -54,6 +54,8 @@ public class ProjectController {
 
             List<Map<String, Object>> taskList = new ArrayList<>();
 
+            // går igennem hver task og tilføjer en map, der indeholder en enkelt task og en liste af assignees tilføjet
+            // til den task
             for (Task task : tasks) {
                 Map<String, Object> mapInMap = new HashMap<>();
                 mapInMap.put("task", task);
@@ -65,8 +67,6 @@ public class ProjectController {
             }
 
             data.put("taskList", taskList);
-
-            System.out.println(taskList);
 
             tasksPerSubProject.add(data);
         }
