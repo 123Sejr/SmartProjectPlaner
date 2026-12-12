@@ -193,6 +193,7 @@ public class ProjectRepo {
     }
 
     public void removePersonFromProjectStaff(Staff staff) {
+        jdbcTemplate.update("DELETE FROM task_assignee WHERE person_id = ?", staff.getPerson_id());
         jdbcTemplate.update("DELETE FROM staff WHERE person_id = ?", staff.getPerson_id());
     }
 
