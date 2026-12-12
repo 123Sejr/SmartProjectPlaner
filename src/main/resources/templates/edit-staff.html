@@ -15,13 +15,19 @@
     <form method="post"
           th:action="@{/edit-staff/{projectId}/{personId}(projectId=${staff.project_id}, personId=${staff.person_id})}"
           th:object="${staff}">
+        <div class="flex-container">
+            <label for="name">Navn</label>
+            <input type="text" id="name" name="name" th:value="${person.name}">
+            <label for="weeksHired">Antal uger hyret:</label>
+            <input type="number" id="weeksHired" th:field="*{weeksHired}">
+            <label for="workHours">Arbejdstimer om ugen:</label>
+            <input type="number" id="workHours" th:field="*{workHours}">
+        </div>
 
 
-        <input type="number" th:field="*{weeksHired}">
-        <input type="number" th:field="*{workHours}">
-
-        <label for="submit"></label>
-        <button id="submit" type="submit">Gem ændringer</button>
+        <button id="submit" type="submit" class="create-button">
+            Gem ændringer
+        </button>
     </form>
 </main>
 
