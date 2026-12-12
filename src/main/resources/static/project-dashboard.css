@@ -1,11 +1,3 @@
-body {
-    margin-inline: 4em;
-}
-
-main {
-    padding-inline: 0;
-}
-
 .subproject-container {
     display: flex;
     flex-direction: column;
@@ -35,6 +27,23 @@ main {
     border-radius: 10px;
     min-height: 6em;
     margin-bottom: 1em;
+}
+
+.assignee-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-inline: 15px;
+}
+.assignee {
+    background-color: #263b5e;
+    color: white;
+    font-size: 0.8rem;
+    align-self: center;
+    padding: 5px 8px;
+    /*margin: 10px;*/
+    border-radius: 5px;
 }
 
 /* taget fra box i show-all-projects-style.css */
@@ -123,6 +132,10 @@ main {
     font-weight: bold;
     color: white;
     opacity: 85%;
+
+    span {
+        color: white;
+    }
 }
 
 /* Tekst under baren */

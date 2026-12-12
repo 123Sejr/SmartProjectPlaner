@@ -51,23 +51,25 @@ public class ProjectController {
             data.put("subProject", subProject);
 
             List<Task> tasks = subProjectService.getAllTaskFromSubProject(subProject.getId());
-            data.put("tasks", tasks);
 
-            List<Map<String, Object>> mapInMapList = new ArrayList<>();
+            List<Map<String, Object>> taskList = new ArrayList<>();
+
             for (Task task : tasks) {
                 Map<String, Object> mapInMap = new HashMap<>();
-                // for hver task, tilføj en liste af de assignees der er assigned til den task
+                mapInMap.put("task", task);
+
                 List<Person> assignees = taskRepo.getAssignee(task.getId());
                 mapInMap.put("assignees", assignees);
-                mapInMapList.add(mapInMap);
+
+                taskList.add(mapInMap);
             }
 
-            data.put("mapInMapList", mapInMapList);
+            data.put("taskList", taskList);
+
+            System.out.println(taskList);
 
             tasksPerSubProject.add(data);
         }
-
-        System.out.println(tasksPerSubProject);
 
         // tilføjer listen af maps, så den kan loopes igennem i html med thymeleaf. først loopes der på selve mappen,
         // siden per task
