@@ -27,8 +27,8 @@ Figma er benyttet til mock-ups og Lucid Charts samt Draw.i til diagrammer. Derud
 
 ## Aktivitetsdiagram
 ![Aktivitetsdiagram 1](diagrams/aktivitetsdiagram1.png)
-![Aktivitetsdiagram 2](diagrams/aktivitetsdiagram2.png)
+![Aktivitetsdiagram 2](diagrams/Aktivitetsdiagram2.png)
 
 ## Mock-Up
-![](diagrams/workflow_mock-up.png)
-![](diagrams/project_dashboard_mock-up.png)
+![mock-up](diagrams/workflow_mock-up.png)
+![mock-up](diagrams/project_dashboard_mock-up.png)
