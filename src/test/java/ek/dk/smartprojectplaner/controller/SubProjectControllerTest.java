@@ -14,13 +14,14 @@ import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(SubProject.class)
+@WebMvcTest(SubProjectController.class)
 class SubProjectControllerTest {
 
     @Autowired
@@ -69,7 +70,7 @@ class SubProjectControllerTest {
                 .andExpect(view().name("save-subproject"));
 
         ArgumentCaptor<SubProject> captor = ArgumentCaptor.forClass(SubProject.class);
-        verify(service).createSubProject(captor.capture(), 1);
+        verify(service).createSubProject(captor.capture(), eq(1));
 
         SubProject captured = captor.getValue();
         assertEquals(1, captured.getId());
@@ -81,15 +82,19 @@ class SubProjectControllerTest {
 
     }
 
-    /*@PostMapping("/{projectId}/save-subproject")
-    public String saveNewSubproject(@PathVariable int projectId, Model model, @ModelAttribute SubProject subProject) {
-        model.addAttribute("projectId", projectId);
-        model.addAttribute("subProject", subProject);
-        service.createSubProject(subProject, projectId);
-        return "save-subproject";
-    }*/
-
+    //Tester om POST requesten til endpointet "/delete-subproject/{subprojectId}" returnerer en 200 OK status
+    // og view'er html siden med navnet "delete-subproject".
     @Test
-    void shouldDeleteSubproject() {
+    void shouldDeleteSubproject() throws Exception {
+        SubProject subProject = new SubProject(1, "Optagelser", "Dette er en beskrivelse af optagelses perioden", LocalDate.of(2027,1,20), LocalDate.of(2027,6,1), 1);
+        when(service.findSubprojectById(subProject.getId())).thenReturn(subProject);
+
+        service.deleteSubproject(subProject.getId());
+
+        mockMvc.perform(post("/delete-subproject/1"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeExists("subProject"))
+                .andExpect(view().name("delete-subproject"));
     }
+
 }
