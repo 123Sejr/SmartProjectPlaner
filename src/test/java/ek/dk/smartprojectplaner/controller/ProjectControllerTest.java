@@ -51,8 +51,8 @@ class ProjectControllerTest {
     private Calculator calculator;
 
 
-    //Tester om GET request til endpointet /{id}/project-dashboard og returnerer en 200 OK status
-    // og viser html siden med navnet "project-dashboard".
+    //Tester om GET request til endpointet /{id}/project-dashboard returnerer en 200 OK status
+    // og view'er html siden med navnet "project-dashboard".
     @Test
     void shouldShowProjectDashboard() throws Exception {
         Project project = new Project (1, "Reklame", "Dette er en detaljeret beskrivelse af projektet.", LocalDate.of(2027,1,20), LocalDate.of(2027,6,1), 10F, 2);
@@ -68,8 +68,8 @@ class ProjectControllerTest {
                 .andExpect(model().attributeExists("staffData"));
     }
 
-    //Tester om GET request til index endpointet og returnerer en 200 OK status
-    // og viser html siden med navnet "show-all-projects".
+    //Tester om GET request til index endpointet returnerer en 200 OK status
+    // og view'er html siden med navnet "show-all-projects".
     @Test
     void shouldGetAllProjects() throws Exception {
         mockMvc.perform(get("/"))
@@ -78,19 +78,20 @@ class ProjectControllerTest {
     }
 
 
+    //Tester om POST requesten til endpointet "/{id}/delete-project" returnerer en 200 OK status
+    // og view'er html siden med navnet "delete-project-success"
     @Test
     void shouldDeleteProject() throws Exception {
         Project project = new Project (1, "Reklame", "Dette er en detaljeret beskrivelse af projektet.", LocalDate.of(2027,1,20), LocalDate.of(2027,6,1), 10F, 2);
         when(projectService.getProjectById(project.getId())).thenReturn(project);
 
-        //projectService.deleteProject()
+        projectService.deleteProject(project.getId());
+
+        mockMvc.perform(post("/1/delete-project"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("delete-project-success"));
 
     }
-    /*@PostMapping("/{id}/delete-project")
-    public String deleteProject(@PathVariable int id) {
-        service.deleteProject(id);
-        return "delete-project-success";
-    }*/
 
 
 }
