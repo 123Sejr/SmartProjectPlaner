@@ -70,9 +70,11 @@ public class Task {
         this.subProjectId = subProjectId;
     }
 
+
+
     @Override
     public String toString() {
-        return "SubTask{" +
+        return "Task{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", description='" + description + '\'' +

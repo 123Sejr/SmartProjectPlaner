@@ -1,7 +1,7 @@
 package ek.dk.smartprojectplaner.controller;
 
-import ek.dk.smartprojectplaner.model.Project;
-import ek.dk.smartprojectplaner.model.Staff;
+import ek.dk.smartprojectplaner.model.*;
+import ek.dk.smartprojectplaner.repository.TaskRepo;
 import ek.dk.smartprojectplaner.service.*;
 import ek.dk.smartprojectplaner.service.AppUserService;
 import ek.dk.smartprojectplaner.service.ProjectService;
@@ -23,22 +23,58 @@ public class ProjectController {
     private final SubProjectService subProjectService;
     private final TaskService taskService;
     private final Calculator calculator;
+    private final TaskRepo taskRepo;
 
     public ProjectController(ProjectService service, AppUserService appUserService, SubProjectService subProjectService,
-                             TaskService taskService, Calculator calculator) {
+                             TaskService taskService, Calculator calculator, TaskRepo taskRepo) {
         this.service = service;
         this.appUserService = appUserService;
         this.subProjectService = subProjectService;
         this.taskService = taskService;
         this.calculator = calculator;
-
+        this.taskRepo = taskRepo;
     }
 
     @GetMapping("/{id}/project-dashboard")
     public String showProjectDashboard(@PathVariable int id, Model model) {
         model.addAttribute("project", service.getProjectById(id));
-        model.addAttribute("subprojects", subProjectService.getAllSubProjectsByProjectId(id));
-        model.addAttribute("tasks", taskService.getAllTasksOfProject(id));
+
+        // Opretter liste af projektets subprojects
+        List<SubProject> subProjects = subProjectService.getAllSubProjectsByProjectId(id);
+
+        // Opretter liste af maps, der skal indeholder subprojects og en liste af deres associerede tasks
+        List<Map<String, Object>> tasksPerSubProject = new ArrayList<>();
+
+        // går igennem hvert subproject og opretter en map for hver af dem, som indeholder det givne subproject
+        for (SubProject subProject : subProjects) {
+            Map<String, Object> data = new HashMap<>();
+            data.put("subProject", subProject);
+
+            List<Task> tasks = subProjectService.getAllTaskFromSubProject(subProject.getId());
+
+            List<Map<String, Object>> taskList = new ArrayList<>();
+
+            // går igennem hver task og tilføjer en map, der indeholder en enkelt task og en liste af assignees tilføjet
+            // til den task
+            for (Task task : tasks) {
+                Map<String, Object> mapInMap = new HashMap<>();
+                mapInMap.put("task", task);
+
+                List<Person> assignees = taskRepo.getAssignee(task.getId());
+                mapInMap.put("assignees", assignees);
+
+                taskList.add(mapInMap);
+            }
+
+            data.put("taskList", taskList);
+
+            tasksPerSubProject.add(data);
+        }
+
+        // tilføjer listen af maps, så den kan loopes igennem i html med thymeleaf. først loopes der på selve mappen,
+        // siden per task
+        model.addAttribute("tasksPerSubProject", tasksPerSubProject);
+
         double totalWorkHours = calculator.calculateTotalWorkingHoursPerProject(id);
         model.addAttribute("totalWorkHours", totalWorkHours);
 

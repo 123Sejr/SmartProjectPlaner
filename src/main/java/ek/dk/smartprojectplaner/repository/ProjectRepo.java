@@ -73,6 +73,7 @@ public class ProjectRepo {
                 start_date = ?,
                 end_date = ?,
                 description = ?,
+                raw_material = ?,
                 post_producer = ?
                 WHERE id = ?""";
 
@@ -83,6 +84,7 @@ public class ProjectRepo {
                 project.getEndDate(),
                 project.getDesc(),
                 project.getPostProducerId(),
+                project.getRawMaterial(),
                 project.getId()
 
         );

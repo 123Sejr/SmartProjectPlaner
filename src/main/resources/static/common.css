@@ -12,18 +12,17 @@ header {
     }
 }
 
-p, h1, h2, h3 {
+p, h1, h2, h3, a {
     padding-inline: 12px;
 }
 
-p {
+p, span {
     font-size: 0.9rem;
     line-height: 1.5;
     color: #666;
 }
 
 a {
-    margin-top: 12px;
     color: #2764a5;
     text-decoration: none;
     font-size: 0.9rem;
@@ -36,13 +35,18 @@ h1 {
 }
 
 h2 {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     color: #263b5e;
 }
 
 h3 {
     font-size: 1.2rem;
     color: #263b5e;
+
+    span {
+        font-size: 1.2rem;
+        color: #263b5e;
+    }
 }
 
 
@@ -67,6 +71,10 @@ textarea {
 label {
     padding-top: 1.5em;
     padding-bottom: 0.5em;
+}
+
+.section {
+    margin-bottom: 5rem;
 }
 
 /*Sætter børnene til at fordele sig vertikalt*/
@@ -128,8 +136,10 @@ label {
 .dashboard-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     margin-bottom: 25px;
+    margin-top: 15px;
+    padding-right: 20px;
 }
 
 th, td {
