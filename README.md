@@ -1,9 +1,20 @@
 # Smart Project Planner
-[Nuværende side](https://smartprojectplanner-chb4aackh8etepbv.germanywestcentral-01.azurewebsites.net/)
+Et projektplanlægningsværktøj, tiltænkt brug til postproduktion af film, tv og reklamer. Siden kan findes [her.](https://smartprojectplanner-chb4aackh8etepbv.germanywestcentral-01.azurewebsites.net/)
 
 ## Features
+* Oprettelse, redigering og sletning af projekter, delprojekter, opgaver og delopgaver.
+* Tilknytning af freelancere til projekt holdet og til specifikke opgaver.
+* Visuel fremvisning af udregnet data om arbejdsbyrden for tilknyttede freelancere.
 
 ## Teknologi
+Webaplikationen er lavet ved brug af 
+* Java
+* Spring Boot
+* JdbcTemplate
+* Thymeleaf
+* MySQL
+
+Figma er benyttet til mock-ups og Lucid Charts samt Draw.i til diagrammer. Derudover er der for frontend'en draget inspiration fra visse [PureCSS](https://purecss.com/) eksempler.
 
 ## Domænemodel
 ![Domæne model](diagrams/domænemodel.png)
@@ -15,4 +26,9 @@
 ![Klassediagram](diagrams/klassediagram.png)
 
 ## Aktivitetsdiagram
-![Aktivitetsdiagram](diagrams/aktivitetsdiagram1.png)
+![Aktivitetsdiagram 1](diagrams/aktivitetsdiagram1.png)
+![Aktivitetsdiagram 2](diagrams/aktivitetsdiagram2.png)
+
+## Mock-Up
+![](diagrams/workflow_mock-up.png)
+![](diagrams/project_dashboard_mock-up.png)
