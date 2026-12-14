@@ -213,18 +213,18 @@
 }
 
 /* Hver farve bliver gemt i variablen --bar-bg til brug i de elementer, der deler farve (indre bar, ydre bar og outline)*/
-.chart-row:nth-child(4) {
-    --bar-bg: #078c62
-}
-
-.chart-row:nth-child(5) {
-    --bar-bg: #6e33d2
-}
-
-.chart-row:nth-child(6) {
-    --bar-bg: #c32659
-}
-
-.chart-row:nth-child(7) {
-    --bar-bg: #0168d9
-}
+.chart-row:nth-child(1) {--bar-bg: #6e33d2}
+.chart-row:nth-child(2) {--bar-bg: #c32659}
+.chart-row:nth-child(3) {--bar-bg: #0168d9}
+.chart-row:nth-child(4) {--bar-bg: #078c62} /* loop start nok her*/
+.chart-row:nth-child(5) {--bar-bg: #6e33d2}
+.chart-row:nth-child(6) {--bar-bg: #c32659}
+.chart-row:nth-child(7) {--bar-bg: #0168d9}
+.chart-row:nth-child(8) {--bar-bg: #078c62}
+.chart-row:nth-child(9) {--bar-bg: #6e33d2}
+.chart-row:nth-child(10) {--bar-bg: #c32659}
+.chart-row:nth-child(11) {--bar-bg: #0168d9}
+.chart-row:nth-child(12) {--bar-bg: #078c62}
+.chart-row:nth-child(13) {--bar-bg: #6e33d2}
+.chart-row:nth-child(14) {--bar-bg: #c32659}
+.chart-row:nth-child(15) {--bar-bg: #0168d9}
