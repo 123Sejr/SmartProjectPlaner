@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <title>Fejl</title>
+</head>
+<body>
+<a href="/">
+    <header>
+        <h1>Smart Project Planer</h1>
+    </header>
+</a><main>
+    <h1>Fejl</h1>
+    <p th:text="${status}"></p>
+    <br>
+    <p th:text="${error}"></p>
+    <br>
+    <p th:text="${message}"></p>
+</main>
+</body>
+</html>
