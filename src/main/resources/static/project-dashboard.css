@@ -1,17 +1,62 @@
+.subproject-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-block: 12px;
+    margin-inline: 8px;
+}
+
 .subproject-box {
     background-color: #8bbbff;
     border-radius: 5px;
-    margin: 10px;
+    margin: 12px;
+    padding: 10px;
+
+}
+
+.task-box-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));;
+    gap: 30px;
+    padding-inline: 40px;
+    padding-bottom: 20px;
 }
 
 .task-box {
     background-color: #b9ddff;
-    border-radius: 5px;
-    margin-left: 15px;
-    margin-right: 55em;
+    border-radius: 10px;
+    min-height: 6em;
+    margin-bottom: 1em;
 }
 
-.rawmaterial{
+.assignee-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-inline: 15px;
+}
+.assignee {
+    background-color: #263b5e;
+    color: white;
+    font-size: 0.8rem;
+    align-self: center;
+    padding: 5px 8px;
+    /*margin: 10px;*/
+    border-radius: 5px;
+}
+
+/* taget fra box i show-all-projects-style.css */
+.task-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px rgba(105, 123, 160, 0.807);
+
+    h3 {
+        text-decoration: underline;
+    }
+}
+
+.rawmaterial {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -87,6 +132,10 @@
     font-weight: bold;
     color: white;
     opacity: 85%;
+
+    span {
+        color: white;
+    }
 }
 
 /* Tekst under baren */
@@ -164,7 +213,18 @@
 }
 
 /* Hver farve bliver gemt i variablen --bar-bg til brug i de elementer, der deler farve (indre bar, ydre bar og outline)*/
-.chart-row:nth-child(4) { --bar-bg: #078c62}
-.chart-row:nth-child(5) { --bar-bg: #6e33d2}
-.chart-row:nth-child(6) { --bar-bg: #c32659}
-.chart-row:nth-child(7) { --bar-bg: #0168d9}
+.chart-row:nth-child(1) {--bar-bg: #6e33d2}
+.chart-row:nth-child(2) {--bar-bg: #c32659}
+.chart-row:nth-child(3) {--bar-bg: #0168d9}
+.chart-row:nth-child(4) {--bar-bg: #078c62} /* loop start nok her*/
+.chart-row:nth-child(5) {--bar-bg: #6e33d2}
+.chart-row:nth-child(6) {--bar-bg: #c32659}
+.chart-row:nth-child(7) {--bar-bg: #0168d9}
+.chart-row:nth-child(8) {--bar-bg: #078c62}
+.chart-row:nth-child(9) {--bar-bg: #6e33d2}
+.chart-row:nth-child(10) {--bar-bg: #c32659}
+.chart-row:nth-child(11) {--bar-bg: #0168d9}
+.chart-row:nth-child(12) {--bar-bg: #078c62}
+.chart-row:nth-child(13) {--bar-bg: #6e33d2}
+.chart-row:nth-child(14) {--bar-bg: #c32659}
+.chart-row:nth-child(15) {--bar-bg: #0168d9}

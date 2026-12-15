@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/common.css}">
+
+</head>
+<body>
+<a href="/">
+    <header>
+        <h1>Smart Project Planer</h1>
+    </header>
+</a>
+<main>
+    <form method="post"
+          th:action="@{/edit-staff/{projectId}/{personId}(projectId=${staff.project_id}, personId=${staff.person_id})}"
+          th:object="${staff}">
+        <div class="flex-container">
+            <label for="name">Navn</label>
+            <input type="text" id="name" name="name" th:value="${person.name}">
+            <label for="weeksHired">Antal uger hyret:</label>
+            <input type="number" id="weeksHired" th:field="*{weeksHired}">
+            <label for="workHours">Arbejdstimer om ugen:</label>
+            <input type="number" id="workHours" th:field="*{workHours}">
+        </div>
+
+
+        <button id="submit" type="submit" class="create-button">
+            Gem ændringer
+        </button>
+    </form>
+</main>
+
+</body>
+</html>

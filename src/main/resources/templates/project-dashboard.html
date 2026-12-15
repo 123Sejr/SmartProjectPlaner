@@ -15,7 +15,7 @@
     </header>
 </a>
 <main>
-    <div>
+    <div class="section">
         <h1 th:text="${project.name}"></h1>
         <p class="dates">
             <span th:text="${project.startDate}"></span>
@@ -24,9 +24,25 @@
         </p>
         <p th:text="${project.desc}"></p>
     </div>
-    <br>
+    <div class="section">
+        <h2>Holdet</h2>
+        <p>De følgende personer er pt tilknyttet projektholdet:</p>
+        <ul th:each="data : ${staffData}">
+            <li>
+                <span th:text="${data.staff.name}"></span>
+                <span> med rollen </span>
+                <span th:text="${data.staff.role}"></span>
+                <a th:href="@{/edit-staff/{projectId}/{personId}(projectId=${project.id}, personId=${data.staff.person_id})}">
+                    Rediger person
+                </a>
+            </li>
+        </ul>
+        <a class="create-button" th:href="@{/{id}/add-person-to-project-staff(id=${project.id})}">Tilføj person til holdet</a>
+
+        <a class="delete-button" th:href="@{/{id}/remove-person-from-project-staff(id=${project.id})}">Fjern person fra holdet</a>
+    </div>
     <div>
-        <h2>Estimater</h2>
+        <h2>Arbejdsbyrde</h2>
         <div class="rawmaterial">
             <h3>
                 <span>Nuværende råmateriale:</span>
@@ -36,7 +52,7 @@
             <a class="create-button" th:href="@{/{id}/update-raw-material(id=${project.id})}">Opdater råmateriale</a>
         </div>
     </div>
-<!-- start af bar charts-->
+    <!-- start af bar charts-->
     <div class="chart-row" th:each="data : ${staffData}">
         <div class="chart-label">
             <h3 th:text="${data.staff.name}"></h3>
@@ -48,7 +64,7 @@
             <!-- her bruges capacityVar til at sætte bredden af baren -->
             <div class="chart-bar" th:style="${data.capacityVar}">
                 <!-- her vises tekst med capacity procent på baren, medmindre capacity er under 1 -->
-                <div th:unless="${data.capacity} < 1" class="bar-text">
+                <div th:unless="${data.capacity} < 3" class="bar-text">
                     <span th:text="${data.printableCapacity}"></span>
                     <span>%</span>
                 </div>
@@ -57,7 +73,7 @@
         <!-- Denne bar vises, hvis capacity er over 94 og under 100 -->
         <div th:if="${data.capacity > 94 && data.capacity < 100}">
             <p class="warning-text">OBS: Nødvendige timer nærmer sig tilgængelige timer.</p>
-            <div class="warning-track" >
+            <div class="warning-track">
                 <!-- her bruges capacityVar til at sætte bredden af baren -->
                 <div class="warning-bar" th:style="${data.capacityVar}">
                     <div class="bar-text">
@@ -98,34 +114,42 @@
             </div>
         </div>
     </div>
-    <a th:href="@{/{id}/add-person-to-project-staff(id=${project.id})}">Tilføj person til staff</a>
-    <br />
-    <a th:href="@{/{id}/remove-person-from-project-staff(id=${project.id})}">Fjern person fra staff</a>
+    <!-- slutning af bar charts-->
+
+    <div class="section"></div>
     <div class="dashboard-header">
         <h2>Delprojekter</h2>
         <a class="create-button" th:href="@{/{projectId}/create-subproject(projectId=${project.id})}">Opret nyt
             delprojekt</a>
     </div>
     <div class="subproject-container">
-        <p th:if="${#lists.isEmpty(subprojects)}">
+        <p th:if="${#lists.isEmpty(tasksPerSubProject)}">
             <span>Der er ingen delprojekter knyttet til dette projekt.</span>
         </p>
-        <div class="subproject-box" th:each="subproject : ${subprojects}">
+        <div class="subproject-box" th:each="map : ${tasksPerSubProject}">
             <div class="dashboard-header">
-                <a th:href="@{/subProject/{subProjectId}(subProjectId=${subproject.id})}">
-                    <h2 th:text="${subproject.name}"></h2>
+                <a th:href="@{/subProject/{subProjectId}(subProjectId=${map.subProject.id})}">
+                    <h2 th:text="${map.subProject.name}"></h2>
                 </a>
-                <a class="create-button" th:href="@{/{subProjectId}/create-task(subProjectId=${subproject.id})}">Opret
-                    ny opgave</a>
+                <a class="create-button" th:href="@{/{subProjectId}/create-task(subProjectId=${map.subProject.id})}">
+                    Opret ny opgave</a>
             </div>
-            <div class="task-box" th:each="task : ${tasks}">
-                <div th:if="${task.subProjectId == subproject.id}">
+            <div class="task-box-container">
+                <div class="task-box" th:each="taskMap : ${map.taskList}">
+                    <div>
                         <span>
-                            <a th:href="@{/task/{taskId}(taskId=${task.id})}">
-                                <h3 th:text="${task.name}"></h3>
+                            <a th:href="@{/task/{taskId}(taskId=${taskMap.task.id})}">
+                                <h3 th:text="${taskMap.task.name}"></h3>
                             </a>
                         </span>
-                    <p th:text="${task.description}"></p>
+                        <p th:text="${taskMap.task.description}"></p>
+                        <div class="assignee-container">
+                            <div th:each="assignee : ${taskMap.assignees}">
+                                <p class="assignee" th:text="${assignee.name}"></p>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
             </div>
         </div>
