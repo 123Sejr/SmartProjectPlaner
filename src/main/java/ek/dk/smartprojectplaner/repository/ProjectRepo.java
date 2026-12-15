@@ -195,6 +195,7 @@ public class ProjectRepo {
     }
 
     public void removePersonFromProjectStaff(Staff staff) {
+        jdbcTemplate.update("DELETE FROM task_assignee WHERE person_id = ?", staff.getPerson_id());
         jdbcTemplate.update("DELETE FROM staff WHERE person_id = ?", staff.getPerson_id());
     }
 
@@ -209,19 +210,15 @@ public class ProjectRepo {
     }
 
 
-    //VIRKER IKKE :(
     //Henter alle de personer som ikke er tilknyttet et projekt
+    //Nummer to SELECT finder alle de personers id, som er på projektet. Den er i parantes, så den bliver afviklet først.
+    //Derefter henter den første SELECT de personer ud og returnere de personer, som ikke er på den liste.
     public List<Person> getRemainingPersons(int projectId) {
         String sql = """
-                SELECT person.id, person.name, person.role, staff.person_id, staff.project_id
-                FROM person
-                LEFT OUTER JOIN staff
-                    ON person.id = staff.person_id
-                WHERE staff.person_id IS NULL OR staff.project_id != ?
-                ORDER BY name
+                SELECT * FROM Person
+                WHERE id NOT IN (SELECT person_id FROM Staff WHERE project_id = ?)
                 """;
         return jdbcTemplate.query(sql, new PersonRowMapper(), projectId);
-
     }
 
 
