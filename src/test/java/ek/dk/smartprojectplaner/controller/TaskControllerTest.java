@@ -18,19 +18,13 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
-@WebMvcTest(ProjectController.class)
+@WebMvcTest(TaskController.class)
 class TaskControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
 
-    @MockitoBean
-    private ProjectController projectController;
-
     //Stand-in for vores service-lag
-    @MockitoBean
-    private ProjectService projectService;
-
     @MockitoBean
     private SubProjectService subProjectService;
 
@@ -42,12 +36,6 @@ class TaskControllerTest {
 
     @Test
     void shouldShowCreateTask() throws Exception {
-//        SubProject subProject = new SubProject(
-//                1, "Delprojekt", "Beskrivelse",
-//                LocalDate.of(2025, 11, 10),
-//                LocalDate.of(2026, 10, 20), 1);
-//        model.addAttribute("subProjectId", subProject.getId());
-
         mockMvc.perform(get("/1/create-task"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("create-task"));
@@ -55,20 +43,13 @@ class TaskControllerTest {
 
     @Test
     void shouldShowSaveTask() throws Exception {
-        Task task = new Task(1, "opgave", "beskrivelse",
-                LocalDate.of(2025, 11, 10),
-                LocalDate.of(2026, 10, 20), 1);
-
-        mockMvc.perform(post("/attractions/save")
+        mockMvc.perform(post("/1/save-task")
                         .param("id", "1")
                         .param("name", "opgave")
-                        .param("desc", "beskrivelse")
+                        .param("description", "beskrivelse")
                         .param("startDate", "2025-11-10")
                         .param("endDate", "2026-10-20")
                         .param("subProjectId", "1"))
                 .andExpect(status().isOk());
-
-//        when(taskService.createTask(task, task.getSubProjectId())).thenReturn(task);
-
     }
 }
