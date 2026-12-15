@@ -32,11 +32,14 @@
                 <span th:text="${data.staff.name}"></span>
                 <span> med rollen </span>
                 <span th:text="${data.staff.role}"></span>
+                <a th:href="@{/edit-staff/{projectId}/{personId}(projectId=${project.id}, personId=${data.staff.person_id})}">
+                    Rediger person
+                </a>
             </li>
         </ul>
-        <a th:href="@{/{id}/add-person-to-project-staff(id=${project.id})}">Tilføj person til holdet</a>
-        <br/>
-        <a th:href="@{/{id}/remove-person-from-project-staff(id=${project.id})}">Fjern person fra holdet</a>
+        <a class="create-button" th:href="@{/{id}/add-person-to-project-staff(id=${project.id})}">Tilføj person til holdet</a>
+
+        <a class="delete-button" th:href="@{/{id}/remove-person-from-project-staff(id=${project.id})}">Fjern person fra holdet</a>
     </div>
     <div>
         <h2>Arbejdsbyrde</h2>

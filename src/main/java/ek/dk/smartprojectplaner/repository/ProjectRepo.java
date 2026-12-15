@@ -60,9 +60,9 @@ public class ProjectRepo {
     }
 
     public Project getProjectById(int id) {
-        String sql = "SELECT * FROM project WHERE id = ?";
+            String sql = "SELECT * FROM project WHERE id = ?";
 
-        return jdbcTemplate.queryForObject(sql, projectRowMapper, id);
+            return jdbcTemplate.queryForObject(sql, projectRowMapper, id);
     }
 
 
