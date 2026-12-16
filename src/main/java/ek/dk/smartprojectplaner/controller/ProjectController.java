@@ -23,16 +23,14 @@ public class ProjectController {
     private final SubProjectService subProjectService;
     private final TaskService taskService;
     private final Calculator calculator;
-    private final TaskRepo taskRepo;
 
     public ProjectController(ProjectService service, AppUserService appUserService, SubProjectService subProjectService,
-                             TaskService taskService, Calculator calculator, TaskRepo taskRepo) {
+                             TaskService taskService, Calculator calculator) {
         this.service = service;
         this.appUserService = appUserService;
         this.subProjectService = subProjectService;
         this.taskService = taskService;
         this.calculator = calculator;
-        this.taskRepo = taskRepo;
     }
 
     @GetMapping("/{id}/project-dashboard")
@@ -60,7 +58,7 @@ public class ProjectController {
                 Map<String, Object> mapInMap = new HashMap<>();
                 mapInMap.put("task", task);
 
-                List<Person> assignees = taskRepo.getAssignee(task.getId());
+                List<Person> assignees = taskService.getAssignee(task.getId());
                 mapInMap.put("assignees", assignees);
 
                 taskList.add(mapInMap);
