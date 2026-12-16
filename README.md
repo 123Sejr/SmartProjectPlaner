@@ -24,6 +24,7 @@ Figma er benyttet til mock-ups og Lucid Charts samt Draw.i til diagrammer. Derud
 
 ## Klassediagram
 ![Klassediagram](diagrams/klassediagram.png)
+![Klassediagram](diagrams/klassediagram_final_16.png)
 
 ## Aktivitetsdiagram
 ![Aktivitetsdiagram 1](diagrams/aktivitetsdiagram1.png)
