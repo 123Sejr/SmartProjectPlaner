@@ -2,7 +2,6 @@ package ek.dk.smartprojectplaner.repository;
 
 import ek.dk.smartprojectplaner.model.Person;
 import ek.dk.smartprojectplaner.model.SubTask;
-import ek.dk.smartprojectplaner.model.Task;
 import ek.dk.smartprojectplaner.utility.PersonRowMapper;
 import ek.dk.smartprojectplaner.utility.SubTaskRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;

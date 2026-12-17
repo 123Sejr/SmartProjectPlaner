@@ -1,7 +1,5 @@
 package ek.dk.smartprojectplaner.model;
 
-import java.time.LocalDate;
-
 public class SubTask {
     private int id;
     private String name;

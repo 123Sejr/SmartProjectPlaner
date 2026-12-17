@@ -9,15 +9,13 @@
 <body>
 <a href="/">
     <header>
-        <h1>Smart Project Planer</h1>
+        <h1>Smart Project Planner</h1>
     </header>
 </a>
 <main>
     <div class="dashboard-header">
         <h2>Her kan du tilføje et projekt</h2>
     </div>
-
-
     <!--
     Dette html kode er en stærkt modificeret og Thymeleaf tilpasset version af "CSS Multi Step Form" herfra:
     https://purecss.com/multi-step-form/
@@ -38,6 +36,7 @@
             <div class="msf-body">
                 <div class="msf-panel msf-panel-1">
                     <h3>Projektnavn</h3>
+                    <label for="name"></label>
                     <input type="text" id="name" th:field="*{name}" placeholder="Projektnavn" required>
                     <div class="msf-actions">
                         <label for="step2" class="msf-btn">Next →</label>
@@ -45,7 +44,9 @@
                 </div>
                 <div class="msf-panel msf-panel-2">
                     <h3>Datoer</h3>
+                    <label for="startDate"></label>
                     <input type="date" id="startDate" th:field="*{startDate}" placeholder="Startdato" required>
+                    <label for="endDate"></label>
                     <input type="date" id="endDate" th:field="*{endDate}" placeholder="Slutdato" required>
                     <div class="msf-actions">
                         <label for="step1" class="msf-btn msf-btn-back">← Back</label>
@@ -54,6 +55,7 @@
                 </div>
                 <div class="msf-panel msf-panel-3">
                     <h3>Beskrivelse</h3>
+                    <label for="desc"></label>
                     <textarea id="desc" th:field="*{desc}" placeholder="Beskrivelse"></textarea>
                     <div class="msf-actions">
                         <label for="step2" class="msf-btn msf-btn-back">← Back</label>
@@ -63,6 +65,7 @@
                 <div class="msf-panel msf-panel-4">
                     <h3>Post Producer</h3>
                     <div class="msf-actions">
+                        <label for="postProducer"></label>
                         <select id="postProducer" th:field="*{postProducerId}" required>
                             <option th:each="user : ${postProducers}"
                                     th:value="${user.id}"
@@ -73,28 +76,16 @@
                     <div class="msf-actions">
                         <label for="step3" class="msf-btn msf-btn-back">← Back</label>
                     </div>
-
                     <input type="submit" value="Tilføj projekt og opret delprojekt">
                 </div>
-
             </div>
-
         </div>
         <div>
             <a class="create-button" th:href="@{/}">
                 Tilbage til projekter oversigt
             </a>
         </div>
-
-        </div>
-
-
     </form>
 </main>
-
-
-
-
 </body>
-
 </html>

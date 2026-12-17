@@ -72,8 +72,12 @@ class TaskControllerTest {
     // Tester GET-endpointet for add staff formen og hvorvidt de relevante attributes tilføjes
     @Test
     void shouldShowAddStaffToTaskAssignee() throws Exception {
-        Task task = new Task(1, "task", "dette er en task", LocalDate.of(2026, 10, 28), LocalDate.of(2026, 12, 22), 2);
-        SubProject subProject = new SubProject(1, "delprojekt", "beskrivelse", LocalDate.of(2026, 2, 3), LocalDate.of(2026, 12, 31), 1);
+        Task task = new Task(1, "task", "dette er en task",
+                LocalDate.of(2026, 10, 28),
+                LocalDate.of(2026, 12, 22), 2);
+        SubProject subProject = new SubProject(1, "delprojekt", "beskrivelse",
+                LocalDate.of(2026, 2, 3),
+                LocalDate.of(2026, 12, 31), 1);
         when(taskService.getProjectIdByTaskId(task.getId())).thenReturn(subProject.getProjectId());
 
         List<Staff> staffList = new ArrayList<>(List.of(
