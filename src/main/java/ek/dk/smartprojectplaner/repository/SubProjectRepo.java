@@ -13,11 +13,9 @@ import java.util.List;
 @Repository
 public class SubProjectRepo {
     private final JdbcTemplate jdbcTemplate;
-    private final SubTaskRepo subTaskRepo;
 
-    public SubProjectRepo(JdbcTemplate jdbcTemplate, SubTaskRepo subTaskRepo) {
+    public SubProjectRepo(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
-        this.subTaskRepo = subTaskRepo;
     }
 
     //Metode der henter alle delprojekterne, der er tilknyttet til et bestemt projekt/projektId
@@ -111,7 +109,6 @@ public class SubProjectRepo {
         for(SubProject subProject : allSubprojects) {
             allTasks = getAllTaskFromSubProject(subProject.getId());
         }
-        System.out.println(allTasks);
 
         return allTasks;
     }
