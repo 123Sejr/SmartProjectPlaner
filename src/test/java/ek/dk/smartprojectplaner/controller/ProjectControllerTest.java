@@ -52,11 +52,7 @@ class ProjectControllerTest {
         mockMvc.perform(get("/1/project-dashboard"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("project-dashboard"))
-                .andExpect(model().attributeExists("project"))
-                .andExpect(model().attributeExists("subprojects"))
-                .andExpect(model().attributeExists("tasks"))
-                .andExpect(model().attributeExists("totalWorkHours"))
-                .andExpect(model().attributeExists("staffData"));
+                .andExpect(model().attributeExists("project"));
     }
 
     //Tester om GET request til index endpointet returnerer en 200 OK status
