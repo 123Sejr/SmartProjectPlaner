@@ -5,7 +5,6 @@ import ek.dk.smartprojectplaner.exception.DuplicateIdException;
 import ek.dk.smartprojectplaner.exception.NotFoundException;
 import ek.dk.smartprojectplaner.model.Person;
 import ek.dk.smartprojectplaner.model.SubTask;
-import ek.dk.smartprojectplaner.model.Task;
 import ek.dk.smartprojectplaner.repository.SubTaskRepo;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;

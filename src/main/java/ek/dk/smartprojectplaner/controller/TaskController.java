@@ -41,11 +41,9 @@ public class TaskController {
     @GetMapping("{subProjectId}/create-task")
     public String createTask(Model model, @PathVariable int subProjectId){
         model.addAttribute("subProjectId", subProjectId);
-        // find navnet på subproject og tilføj også det til modelen
         return "create-task";
     }
 
-    // virker ikke, da den ikke kan få fat i nogle id
     @PostMapping("{subProjectId}/save-task")
     public String saveTask(Model model, @PathVariable int subProjectId, @ModelAttribute Task task){
         model.addAttribute("task", task);

@@ -6,19 +6,14 @@ import ek.dk.smartprojectplaner.utility.StaffRowMapper;
 import ek.dk.smartprojectplaner.utility.TaskRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
-
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 @Repository
 public class TaskRepo {
     private final JdbcTemplate jdbcTemplate;
-    private final SubTaskRepo subTaskRepo;
 
-    public TaskRepo(JdbcTemplate jdbcTemplate, SubTaskRepo subTaskRepo){
+    public TaskRepo(JdbcTemplate jdbcTemplate){
         this.jdbcTemplate = jdbcTemplate;
-        this.subTaskRepo = subTaskRepo;
     }
 
     public Task getTaskFromId(int id){
